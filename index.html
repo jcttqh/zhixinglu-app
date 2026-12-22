@@ -318,6 +318,33 @@ body:has(.zx-reader[open]){overflow:hidden;overscroll-behavior:none}
  .zr-tools label{gap:4px}
 }
 @media(max-height:500px){.zr-foot{display:grid;column-gap:8px;grid-template-columns:1.15fr 1fr}.zx-reader .zr-track{height:18px}.zr-tools{gap:3px}.zr-top{padding:2px 6px}}
+
+.daily-life>.section{margin-top:6px}
+.daily-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.daily-tip{position:relative;display:flex;flex-direction:column;border-radius:19px;border:1px solid var(--line);padding:20px 22px 12px;background:var(--page);--accent:var(--leaf)}
+.daily-tip[data-kind="1"]{--accent:var(--red)}
+.daily-art{width:100px;height:54px;position:absolute;right:20px;top:10px;color:var(--accent);pointer-events:none}
+.daily-kind{display:flex;align-items:center;gap:10px;color:var(--accent);font-weight:650;font-size:.89rem;margin-bottom:10px}
+.daily-kind span{border-left:1px solid var(--line);padding-left:10px;font-size:.82rem;line-height:1.2;font-weight:400;color:var(--dim)}
+.daily-title{font-family:Georgia,"Songti SC","Source Han Serif CN",SimSun,serif;font-weight:bold;color:var(--ink);font-size:1.18rem;margin:0 90px 5px 0;line-height:1.5;text-wrap:balance}
+.daily-tip p{font-size:.95rem;line-height:1.7;color:var(--dim);margin:0 0 12px}
+.daily-buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.daily-check,.daily-change{padding:7px 12px;min-height:40px;line-height:1.3;font-size:.89rem}
+.daily-check{color:var(--leaf);border:1px solid var(--line);background:var(--page);border-radius:24px}
+.daily-circle{display:inline-block;width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%}
+.daily-check[aria-pressed="true"]{background:var(--quiet);border-color:var(--quiet)}
+.daily-change{color:var(--dim);font-weight:400;border-color:transparent;background:transparent;padding-right:4px}
+.daily-tip[data-done="true"]{border-color:var(--leaf)}
+@media(max-width:800px){
+ .daily-life>.section{margin-top:16px}
+ .daily-grid{grid-template-columns:1fr;gap:12px}
+ .daily-art{right:14px;width:86px;height:46px;top:8px}
+ .daily-tip{border-radius:16px;padding:15px 16px 9px}
+ .daily-title{font-size:1.1rem;margin-right:0;margin-top:5px}
+ .daily-tip p{font-size:.9rem;margin-bottom:8px}
+ .daily-check,.daily-change{min-height:42px}
+}
+@media(max-width:370px){.daily-art{width:72px}.daily-tip{padding-inline:13px}.daily-kind{gap:7px}}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -383,9 +410,14 @@ function checkData(o){const arr=(x,l,fn)=>Array.isArray(x)&&x.length===l&&x.ever
 return validate(o)&&(o.reflection==null||str(o.reflection))&&(o.draft.rel==null||id(Number(o.draft.rel),20))&&arr(o.booknotes,10,str)&&arr(o.states,10,n=>id(n,4))&&arr(o.read,10,n=>id(n,8))&&arr(o.studied,12,v=>typeof v==='boolean')&&arr(o.answers,20,str)&&arr(o.history,20,v=>Array.isArray(v)&&v.every(x=>x&&str(x.at)&&str(x.text)))&&Array.isArray(o.fav)&&o.fav.every(v=>id(v,20))&&id(o.pin,20)&&Array.isArray(o.log)&&o.log.every(x=>x&&str(x.at)&&str(x.note))&&o.pred.every(x=>x.link==null||id(x.link,20))}
 
 function validPosition(x){return !!x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===2&&typeof x.tag==='string'&&x.tag.length>0&&x.tag.length<=512&&Number.isSafeInteger(x.page)&&x.page>=0}
+function dailyEntry(x){
+  return x===null||(x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===4&&
+    typeof x.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&new Date(x.day+'T00:00:00Z').toISOString().slice(0,10)===x.day&&
+    Number.isSafeInteger(x.tip)&&x.tip>=0&&x.tip<10000&&typeof x.done==='boolean'&&Number.isSafeInteger(x.at)&&x.at>=0)
+}
 function valid(o){
  try{
-   return !!checkData(o) && (o.locations===undefined||(Array.isArray(o.locations)&&o.locations.length===10&&o.locations.every(x=>x===null||validPosition(x)))) && (o.progress===undefined || (Array.isArray(o.progress)&&o.progress.length===10&&o.progress.every(x=>Number.isInteger(x)&&x>=0&&x<8))) && !Object.keys(o).some(k=>!['version','week','done','draft','notes','pred','dec','memo','booknotes','states','read','fav','history','answers','log','pin','reflection','studied','progress','locations'].includes(k));
+   return !!checkData(o) && (o.daily===undefined||(Array.isArray(o.daily)&&o.daily.length===2&&o.daily.every(dailyEntry))) && (o.locations===undefined||(Array.isArray(o.locations)&&o.locations.length===10&&o.locations.every(x=>x===null||validPosition(x)))) && (o.progress===undefined || (Array.isArray(o.progress)&&o.progress.length===10&&o.progress.every(x=>Number.isInteger(x)&&x>=0&&x<8))) && !Object.keys(o).some(k=>!['version','week','done','draft','notes','pred','dec','memo','booknotes','states','read','fav','history','answers','log','pin','reflection','studied','progress','locations','daily'].includes(k));
  } catch {return false}
 }
 
@@ -411,7 +443,19 @@ function reconcile(base,local,remote){
  }
  for(const key of Object.keys(base)){
    const b=base[key],l=local[key],r=remote[key];
-   if(['done','fav'].includes(key)){
+   if(key==='daily'){
+     // Independent, transient choices should never block syncing notes.
+     value.daily=b.map((prev,i)=>{
+       const a=l?.[i],c=r?.[i];
+       if(same(a,c)||same(c,prev))return a??null;
+       if(same(a,prev))return c??null;
+       if(!a||!c)return a||c||null;
+       if(a.day!==c.day)return a.day>c.day?a:c;
+       if(a.at!==c.at)return a.at>c.at?a:c;
+       if(a.done!==c.done)return a.done?a:c;
+       return a.tip>=c.tip?a:c
+     })
+   } else if(['done','fav'].includes(key)){
      value[key]=[...new Set([...l,...r])].filter(i=>scalar(b.includes(i),l.includes(i),r.includes(i),key));
    } else if(['read','progress'].includes(key)){
      value[key]=b.map((mask,i)=>mask ^ ((mask^l[i])|(mask^r[i])));
@@ -475,7 +519,7 @@ function cover(i){const [bg,fg,ink]=colors[i],b=books[i];let motifs=[
 
 let key;
 const tabs=['今日','书架','问题库','实验室','成长'],icons=['home','shelf','questions','lab','growth'],topics=['财富与经济','权力与政治','商业与竞争','AI 与未来社会'],states=['待读','在读','已读','重读'];
-const init=()=>({...fresh(),booknotes:Array(10).fill(''),states:Array(10).fill(0),read:Array(10).fill(0),fav:[],answers:Array(20).fill(''),history:Array.from({length:20},()=>[]),studied:Array(12).fill(false),log:[],pin:18,reflection:"",progress:Array(10).fill(0),locations:Array(10).fill(null)});
+const init=()=>({...fresh(),booknotes:Array(10).fill(''),states:Array(10).fill(0),read:Array(10).fill(0),fav:[],answers:Array(20).fill(''),history:Array.from({length:20},()=>[]),studied:Array(12).fill(false),log:[],pin:18,reflection:"",progress:Array(10).fill(0),locations:Array(10).fill(null),daily:[null,null]});
 let db=init(),page='today',index=0,tab=0,timer,filter=0,group=-1,search='',queue=[],mode=2,problemSource=null,storage=true;
 const locations=['today','books','questions','lab','growth'];
 function showAlert(t){$('#alert').hidden=false;$('#alert').textContent=t}
@@ -526,8 +570,104 @@ function home(){
  </section><section>${dueN+dueD?section('到期复盘')+panel(item('有 '+(dueN+dueD)+' 条记录待复盘','核对原来的判断和现在的结果','clock','go('+(dueN?2:3)+')')):''}
  ${section('长期追问',btn('全部问题','jump(2)'))}
  <div class="panel focusbox"><button class="stem" onclick="switchPage('question',${db.pin})"><span class="quote">${topics[Math.floor(db.pin/5)]}　·　${num(db.pin+1)}</span><h2>${qs[db.pin].title}</h2><span class="meta">${icon('pen',16)} ${db.history[db.pin].length?'回看 '+db.history[db.pin].length+' 版判断':'记录第一版观点'}</span></button></div>
- </section></div>`
+ </section></div>${DailyLife.panel()}`
 }
+
+// Indices are part of saved choices. Append new ideas without reordering old ones.
+const DailyLife=(()=>{
+ const groups=[
+  [
+   [5,'散步找三种绿','出门走一小圈，留意树叶、招牌或窗台上不同的绿色。'],
+   [2,'起身接一杯水','下次等编译或加载时，离开椅子，走去接杯水再回来。'],
+   [3,'跟着一首歌走','挑一首喜欢的歌，在房间里跟着节奏慢慢走，歌停就收工。'],
+   [1,'让肩膀松下来','坐稳，双手自然垂下。轻轻耸肩再放松几次，最后缓慢向后绕肩。'],
+   [10,'给散步换条路线','在熟悉的街区选一条少走的平路，往前走五分钟，再原路折返。'],
+   [2,'坐着动动脚踝','坐稳，双脚平放。脚跟着地抬脚尖，再让脚尖着地抬脚跟，慢慢交替。'],
+   [5,'把通话变成散步','下一通不用看屏幕的语音电话，试着在空旷平坦的地方边走边聊。'],
+   [3,'在窗边踏步','找块平整的空地，双臂自然摆动，按自己的节奏原地踏步。'],
+   [1,'让手指离开键盘','放下鼠标，手掌轻轻张开再合拢。放松手指，慢慢转动手腕。'],
+   [8,'晚饭后一起走走','约家人或朋友到附近散步。选一段能边走边聊天的路。'],
+   [2,'坐着交替伸腿','坐在稳固的椅子上，慢慢伸直一条腿再放下。两边轮换，幅度以舒服为准。'],
+   [5,'走到下一个路口','选一个看得见的路标，沿人行道走到那里再回来。路上把手机收好。'],
+   [3,'给身体换个节奏','挑一段熟悉的游戏配乐，在空地上跟着拍子左右侧步。步子小一点也可以。'],
+   [2,'靠墙做几次推撑','面向墙站稳，双手平放在墙上。轻轻屈肘靠近墙，再慢慢推回，量力而行。'],
+   [5,'收拾时多走几步','找三样离开原位的东西，每次拿一样，分别走过去放好。']
+  ],
+  [
+   [3,'给朋友发张近照','从相册里找一张让你想到某位朋友的照片，发给对方，顺便聊聊近况。'],
+   [5,'清出一块桌面','只收拾鼠标垫旁边那一小块。把用完的杯子带走，收好散落的线。'],
+   [10,'留一顿饭的开场','下一顿饭的前十分钟，把手机留在包里，专心尝尝第一道菜。'],
+   [3,'听完一首歌','放一首熟悉的歌，暂时不切换页面。听听平常容易忽略的那件乐器。'],
+   [5,'给明早省一次寻找','把明天出门要带的钥匙、耳机和随身物品放在一起。'],
+   [2,'说一句具体的谢谢','想想今天谁帮你省了点事，把那件小事和你的感谢一起告诉对方。'],
+   [10,'用现有食材配一道菜','看看冰箱里哪样食材该先用，想一道能搭配它的家常菜，定下明天的一餐。'],
+   [5,'挑一张今天的照片','给今天值得留住的一个瞬间拍张照，再给它起一个只有你看得懂的名字。'],
+   [3,'让通知安静一点','选一个经常打断你的应用，关掉一类不需要的推送，保留重要提醒。'],
+   [10,'听听家里的新鲜事','给家里人打个电话，问问今天有什么好玩的事，留点时间慢慢听。'],
+   [5,'换一处小风景','把桌边的一件摆设挪到新位置，或换一张喜欢的桌面背景。'],
+   [2,'记下一件有意思的小事','回想今天让你笑了一下的瞬间，给它写一句像游戏成就一样的标题。'],
+   [10,'给周末留点空白','在日历里挑一段空闲时间，留给自己一直想做却总往后推的小事。'],
+   [5,'让睡前少一件事','把明早要穿的衣服搭好，再把要用的充电线放到顺手的位置。'],
+   [3,'重听一段旧配乐','找一段小时候喜欢的游戏音乐，闭上眼，想想当时坐在哪儿、身边有谁。'],
+   [5,'给自己泡一杯喜欢的饮品','用最喜欢的杯子，找个能看到窗外的位置，慢慢喝上几口。']
+  ]
+ ];
+ const names=['运动','生活'];
+ const art=[
+  '<circle cx="80" cy="19" r="11" fill="var(--red)" opacity=".6"/><path d="M1 58 38 21 65 48 87 29 124 59Z" fill="currentColor" opacity=".16"/><path d="M0 59 42 36 66 52 91 42 124 60Z" fill="currentColor" opacity=".27"/><path d="M36 64q-5-6 16-8t3-9q33 6 10 11t8 6" fill="var(--page)"/><path d="M20 60V41m-6 10 6-8 6 8m-15 5 9-9 9 9M107 60V35m-7 11 7-10 7 10m-17 7 10-12 10 12m-20 5 10-12 10 12" stroke="currentColor" opacity=".75"/>',
+  '<circle cx="67" cy="33" r="28" fill="currentColor" opacity=".10"/><path d="M20 58H115M36 55Q37 42 45 36L43 26H56L54 36Q64 45 63 55Z" stroke="currentColor" fill="var(--page)"/><path d="M50 31Q50 17 37 7M50 23Q52 13 66 10" stroke="var(--leaf)"/><path d="M44 16Q31 17 29 5Q41 4 44 16M54 17Q54 4 73 8Q66 17 54 17M44 18Q34 25 26 15Q36 12 44 18" fill="var(--leaf)" opacity=".8"/><path d="M71 38H99Q99 55 87 55H83Q71 55 71 38" fill="currentColor" opacity=".65"/><path d="M99 40Q112 38 102 47L96 49M84 32C78 26 88 23 84 17M90 31Q86 29 92 24" stroke="currentColor"/>'
+ ];
+ function selection(k,day){
+   const entry=db.daily?.[k],list=groups[k];
+   if(entry?.day===day&&entry.tip<list.length)return entry;
+   const ordinal=Date.parse(day+'T00:00:00Z')/86400000;
+   return {day,tip:(ordinal+7*k)%list.length,done:false}
+ }
+ function card(k,day){
+   const {tip,done}=selection(k,day),[minutes,title,body]=groups[k][tip];
+   return `<article class="daily-tip" data-kind="${k}" data-done="${done}">
+    <svg class="daily-art" viewBox="0 0 124 65" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art[k]}</svg>
+    <div class="daily-kind">${names[k]}<span>约 ${minutes} 分钟</span></div>
+    <div aria-live="polite" aria-atomic="true"><h3 class="daily-title">${title}</h3><p>${body}</p></div>
+    <div class="daily-buttons">
+    <button type="button" class="daily-check" aria-pressed="${done}" aria-label="${done?'撤销完成':'标记完成'}，${title}" onclick="DailyLife.act(${k},'check')">${done?icon('check',16)+'已完成 · 撤销':'<span class="daily-circle" aria-hidden="true"></span>标记完成'}</button>
+    <button type="button" class="daily-change" aria-label="换一条${names[k]}建议" onclick="DailyLife.act(${k},'change')" ${done?'hidden':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3L4 9m0-5v5h5M4 14a8 8 0 0 0 14 3l2-2m0 5v-5h-5"/></svg>换一条</button>
+    </div></article>`
+ }
+ function panel(){
+   const day=date();
+   return `<section class="daily-life" data-day="${day}" aria-label="学习之外">
+     ${section('学习之外','<span class="meta">每天两条小建议</span>')}
+     <div class="daily-grid">${card(0,day)}${card(1,day)}</div>
+   </section>`
+ }
+ function rollover(){
+   const root=document.querySelector('.daily-life');
+   if(root&&root.dataset.day!==date()){redraw();return true}
+   return false
+ }
+ function act(k,what){
+   if(!Account.enabled()||!(k===0||k===1)||!['check','change'].includes(what)||rollover())return;
+   const node=document.querySelector('.daily-life [data-kind="'+k+'"]');
+   if(!node)return;
+   const day=date(),now=selection(k,day),change=what==='change';
+   if(change&&now.done)return;
+   const onKey=node.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');
+   db.daily[k]={day,tip:change?(now.tip+1)%groups[k].length:now.tip,done:change?false:!now.done,at:Date.now()};
+   save();node.outerHTML=card(k,day);
+   if(onKey)document.querySelector('.daily-life [data-kind="'+k+'"] .daily-'+what).focus({preventScroll:true})
+ }
+ function start(){
+   let timer;
+   const update=()=>{
+     clearTimeout(timer);rollover();
+     timer=setTimeout(update,86400000-(Date.now()+8*3600000)%86400000+100)
+   };
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+   addEventListener('pageshow',update);update()
+ }
+ return Object.freeze({panel,act,start})
+})();
 
 function examples(){const data=[163,193,209,206,183,205];return '<div class="hero"><div class="tag">实地材料　/　从规则到结果</div><h1>读懂一条政策，做一次可检验的预测</h1><p>第一个案例练习决策，第二个练习判断。历史练习与正式预测分别保存。</p></div><div class="two"><article class="box"><div class="tag">01　/　政策与商业</div><h2>活动能拿补贴，是否值得做？</h2><p>深圳 2026 年数字创意产业扶持规程第八条要求，申报单位须为主办方或有承办权，项目须在深圳举办，并在申报通知发布前一个年度内完成。另有规模、类别等条件。</p>'+links('rule apply notice')+'<div class="call"><b>先读第八条，再做预算</b><p>假设全部支出符合资助范围，且其余条件均满足。输入活动投入，比较资助上限和活动前需要准备的现金。</p><label>假设投入（万元）<input id="cost" type="number" min="0" max="1000000" step="any" value="200" oninput="calc()"></label><div id="answer" aria-live="polite">'+costs(200)+'</div></div><p>仅按“不超过投入的 30%、最高 500 万元”计算上限。若没有其他资金来源且费用均需预付，举办时仍须准备全部投入。此为历史规则练习。</p><details><summary>政策、商业和经济各问一次</summary><p>谁有权申报，谁被门槛挡在外面？没有资助时，门票和赞助能否覆盖成本？如果没有这项政策，活动本来会不会举办？</p><p>申报通知证明申报环节，拟资助公示证明拟资助阶段。要说政策创造了额外活动，还需找条件相近、未受支持项目对照，并考虑入选差异。</p></details><button class="primary" onclick="go(3)">用这个思路写一条决策</button></article><article class="box"><div class="tag">02　/　预测与核验</div><h2>12 月国产游戏审批会达到 200 条吗？</h2><p>先看 2026 年 6 至 11 月的国产网络游戏审批名单，点击月份可逐一核对。只数该月官方国产名单的条目，进口和变更等其他栏目不计入。</p><table><thead><tr><th>2026 年</th><th>名单条目</th><th>达到 200 条</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td><a href="'+rootURL+monthly[i]+'" target="_blank" rel="noopener noreferrer">'+(i+6)+' 月</a></td><td>'+v+'</td><td>'+(v>=200?'是':'否')+'</td></tr>').join('')+'</tbody></table><div class="call"><b>朴素基准　3 / 6 = 50%</b><p>预先固定 6 个月的窗口。若只取最近 3 个月，结果会变成 2 / 3。选择窗口的理由必须写在看到结果之前。</p></div><p>以国家新闻出版署对应月份首次公示为准。未发布时保持待定。条目数无法告诉你申请总量、实际发行量或政策松紧。</p>'+links('nppa')+'<button class="primary" onclick="sample()">载入第一个预测草稿</button><p class="quiet spacer">先查是否已公布。若已知答案，只做回看练习，或换至尚未公布的月份，重算基准。</p></article></div>'}
 function costs(n){return '<div class="spread spacer"><span>资助上限</span><b>'+Math.min(n*.3,500).toFixed(2)+' 万元</b></div><div class="spread"><span>若未收到资助，需自筹</span><b>'+n.toFixed(2)+' 万元</b></div>'}
@@ -1563,14 +1703,21 @@ function startStudy(uid){
  loadStudy();Sync.load();
  $('#symbol').innerHTML=icon('book',23);
  $('#planOpen').insertAdjacentHTML('afterbegin',icon('cal',19));
- function openShelf(){
-   if(!Account.enabled()||!['#books','#core','#core-1-2'].includes(location.hash))return false;
+ function openSection(){
+   if(!Account.enabled())return false;
+   if(location.hash==='#daily'){
+     jump(0);
+     requestAnimationFrame(()=>document.querySelector('.daily-life')?.scrollIntoView({block:'center'}));
+     return true
+   }
+   if(!['#books','#core','#core-1-2'].includes(location.hash))return false;
    jump(1);
    if(location.hash!=='#books')CoreReader.show(location.hash==='#core'?'first':'hockey');
    return true
  }
- addEventListener('hashchange',openShelf);
- if(!openShelf())display();
+ addEventListener('hashchange',openSection);
+ if(!openSection())display();
+ DailyLife.start();
  Sync.begin()
 }
 
@@ -1791,7 +1938,7 @@ const Sync=(()=>{
  }catch{invalid=true;status='本机同步信息异常 · 请先导出备份'}}
  function panel(){
    return `<section class="box spacer"><div class="spread"><h2>设备同步</h2>${network?btn('立即同步','Sync.run(true)','soft'):''}</div>
-   <p class="meta" data-sync-label></p><div class="meta">${network?'学习进度、笔记、判断和实验记录自动同步。书架里的 10 本原书登录后点封面即可阅读，页码和页内位置会随笔记同步。同一处的不同修改会请你选择。':'当前是独立文件。请在手机和电脑上打开同一个已部署的私有地址，以启用自动同步。'}</div>
+   <p class="meta" data-sync-label></p><div class="meta">${network?'学习进度、笔记、判断、实验记录和当天的生活建议选择会自动同步。书架里的 10 本原书登录后点封面即可阅读，页码和页内位置会随笔记同步。同一处的不同笔记会请你选择。':'当前是独立文件。请在手机和电脑上打开同一个已部署的私有地址，以启用自动同步。'}</div>
    <div id="sync-actions"></div><div id="safety-action"></div></section>`;
  }
  function paint(){
