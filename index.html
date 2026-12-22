@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="app-id" content="zhixinglu"><meta name="theme-color" content="#f6f7f1">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="知行录">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src https://opiaomlztxlmnwuljqwz.supabase.co wss://opiaomlztxlmnwuljqwz.supabase.co; img-src 'self' data: blob:; object-src blob:; frame-src blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><title>知行录 · 个人研习室</title><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAHKklEQVR42u3dr67iTBjH8b2FvQGugAtY1AaDANvgECBwgIUERTAEgyAoUCRFkhMUpgJ50AgkZhUXsHLFJH15+TNtn85M+fNNfu7kpNB+mM5Mn5n++Pn7FyF384NTQMBBwEHAQcBBwEHAQcBBwEHAQcBBCDgIOAg4CDgIOAg4CDgIOAg4CDgIAQcBBwEHAQcBBwEHAQcBBwEHAQch4CDgIOAg4CDgIOAg4CDgIOAg4CDgIAQcBBzkXXAUGp7Xa/bng9lm+vXtf337x/Puz9/9ZfanrfrTaDXuzwelVi1fLT//+c1Xy6VWrT8fjFZj9fn3p+3VVzued+pPs820Px94vWah4X00DnXKvr79qzOVKMfzbhks2pPuk5zN0Hp70l0Gi1viifL17aufwafgqA876c/a3exP29Fq7PWaWZ1Kr9ccrca3DUP6qN9Afdh5WxyFhhcc1sZP3CMlzm46+WrZkonbBIe1yzbSHQ43Mq6aZasNiddrprwtyny8G45Cw3N8Ei8bEuMNcn3YcdNU3I2zxuOHs+5nVqfSLJFsWag466J+Co6wTRaf2VKr5v7OCI7/xvrhHMbdXM6FpDm5y2CRqLuar5aXwSJl7yecw3j07cK5kMih3KfgUK29bGQRTifIBoftSTfOUdqTrmzgnWYCJl8ta+5fn4Lj69s3NXCYbaZJr6J+ZCgYex/Pu9lmamqI9KiBBIckuUqxPuwkvaJ3m5D2pJvUWX3YyVWKBr8OOHxLh0vUL/n69sPrmqsUk/6vpasFDt/qQeNf5uN5pzqG8e9N9liAwzoOe0PQNENicDwRjnDyysjTvuN55+wBGDgc4VCdiZTTFctgYbbLCY5nwRF+EkETonokjj8qOFzjEDQhjhsMcGSJI/7UZ/yJVHC8FQ41B6p5xLo/bbOtPgRHljjULeYRjkxuJeB4Ihw/f/96hCPzDwYOcIADHOAABzjAAQ5wgOOZcRQa3jJYqIWy/fnAxvDSGY5cpahWgO5P22WwiJxEAYef6L+O551xIg5wKBa3E7L6ywwOHY5H05dmiVjF8YhFOAkLDgmOyEVypohYwqFnEWf5Gjj8lOug0hMxjiMmi8grDQ5f8NTDLBGDOBKxiHyCAw5dn6M/HyQtyREQMYJDwOLP331/PqDPIR/KJvUhIJISh4xFpAxwxJoEy1fLs83UHhExDjGL2WYaZwUoOOLOkIqJRBaLy3DIytljsgCHZPpcRkS/eFWAw+s1rbIAh/zZSlIi+qMIcCRaLylgAY60D94SETGLwzYLcJh5KhuHiH6WWoAjcuenlCzAYfKRvZ6IftAowKEZYBthAQ7z9Rx3iQSHtX5AK8CRqxRvF2cbZAEOW8U+atdYtZt4nCVJ4nmO9qQbbsduY09ccPjxr7Sl5e0uK8Hqw058T+Dw9WVgVxNNNnacdYPjdgO443mnLwYDh6TYxywR2zg0+wJS7GOr2McUEXs44mx3TLGPxWKf9ERs4Ii/CzbFPtaLfdIQMYsj6eboFPsI+xyj1djB7vemcAj2zB+txvQ55EPZpD4ERNLjkL1KQS8DHBaLfeITSYNDxoJin6co9tmftpE7kctweL2mPRbgcFfsoz+bAhyC18dQ7POkxT7LYGEWR6LNCCn2odiHYp/XLPY5nndmcUSWFlPs8zLFPrPN1CwO/bEo9qHYh2Kf1yz2mW2m+9M2OKzjrGuSDWXViqbgsN6ftsZZgINtn8ABDnCAAxzgAAc4wAEOcIADHOAABzjAAQ5wgOP/c9KlVs3rNfvzQX8+CBdChlkGC/Wn/nxQatWMvIPNHo5Cwyu1auEHXgaLq68zWo3Vn7xes9SqXc30fzqO4LD2ek2FQPzGaLXPvOKSLQ5FQe3kL37jtULj9ZqP3rL+KThsRC2uj9+opMRRaHhqub2zLwgOA9mftqPVOFKJDEeh4Y1WY3ELAY6McVwqaU+6j57dJ8KRqxTbk24mJsBhN3cLL2LikBW+g+NlcISdksvzG4mj1Kq57FKA44mIaHA8G4v3xJGvluN/+eCwvpwDuI2aMDBy49dceyMs1NvpLqdnrqKG8Y9GrXdjoyQxSxz6im31cj+v1xR87VKr1p50VdHoM/ysVUlpe9IV/L7z1bKaANS41FfSvyqOqyXzapwZuZA16cmtDzuJlqOZyjJY1Icds79pNT14iT5yYf4L4wgnyI1Me+uP4kaJMmHjhaa30/C2j5I9DsfJV8uyV6LEeZmLs3t/VnlzHCk30rC9kSE43oTIR7H4RBwyIh/I4nNxxH89m423o4PjZbqrmhHNMli8fZcTHNHTCVdNyPG8MzsBA46Xv8uo0r1Pvo+Ag4CDgIOAg4CDgIOAg4CDgIOAgxBwEHAQcBBwEHAQcBBwEHAQcBBwEHBwCgg4CDgIOAg4CDgIOAg4CDgIOAg4CAEHAQcBBwEHAQcBBwEHAQcBBwEHIeAg4CDy/ANBMGEJltAl+gAAAABJRU5ErkJggg==">
+<style>*{box-sizing:border-box}html{color-scheme:light;scroll-padding:84px}body{--ink:#173b33;--leaf:#17624d;--dim:#587068;--red:#ab512d;--line:#dce3da;--cream:#f6f7f1;--quiet:#e5eee6;--page:#fffefa;margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;-webkit-text-size-adjust:100%;padding-bottom:calc(38px + env(safe-area-inset-bottom))}*{min-width:0}button,select,input,textarea{font:inherit;color:inherit;max-width:100%}button,summary{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{font-weight:550;min-height:44px;font-size:.93rem;padding:9px 15px;background:var(--page);border:1px solid var(--line);border-radius:12px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:active{transform:scale(.985)}button:focus-visible,input:focus,summary:focus-visible,select:focus,textarea:focus,a:focus-visible{outline:3px solid #b57439;outline-offset:2px}@media(hover:hover){button:hover,a:hover{filter:brightness(.95);border-color:#8bad9c}.item:hover,.qlink:hover{background:#f3f6ef}}button svg,.icon{display:inline-block;flex:none;vertical-align:middle}button[data-active=true],button.primary,.primary{color:white;background:var(--leaf);border-color:var(--leaf)}button.flat{background:none;border:0;padding:5px 3px;color:var(--leaf)}button.soft{color:var(--leaf);background:var(--quiet);border-color:transparent}a{color:var(--leaf);text-underline-offset:3px;text-decoration-color:#8eb8a7;overflow-wrap:anywhere}.row,.spread,.links,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}.right{margin-left:auto}.full{width:100%}.chrome{position:sticky;top:0;z-index:9;background:#fffefaed;backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}.shell,main{max-width:1136px;margin:auto;padding:0 34px}.shell{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 26px 'Songti SC',SimSun,serif;letter-spacing:.1em;gap:10px;border:0;padding:0;background:transparent;white-space:nowrap}.brand i{display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#124f43;color:#e7d9a9}.brand em{width:7px;height:7px;border-radius:50%;background:#b65535;margin:14px 0 0 -6px}nav{display:flex;gap:8px;align-items:center}nav button{border:0;background:none;color:var(--dim);font-size:1rem;font-weight:500}nav [aria-current=page]{background:#e7f0e8;color:#135740;font-weight:700}.planBtn{background:transparent;border-color:#cfdcd1;border-radius:22px;color:#245e4e;padding:7px 15px}main{padding-top:30px}.box,.panel{padding:22px;border:1px solid var(--line);border-radius:19px;background:var(--page);margin-bottom:17px}.panel{padding:0;overflow:hidden}.dual,.two,.homegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}.widecol{max-width:820px;margin:auto}.homegrid{grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);gap:25px}.serif,h1,h2,.cover strong,.topic,.title{font-family:Georgia,"Songti SC","Source Han Serif CN",SimSun,serif;font-weight:700}h1,h2,h3,h4,p{margin:0 0 11px}h1,.title{font-size:clamp(26px,3vw,34px);line-height:1.45}h2{font-size:23px;line-height:1.55}h3{font-size:17px}p{overflow-wrap:anywhere}p:last-child{margin-bottom:0}.spread h2,.spread h1,.spread h3{margin:0}.quiet,small,.meta,.muted,.desc{color:var(--dim);font-weight:400;font-size:.9rem;line-height:1.6}.quiet{font-size:.95rem}.kicker,.tag{font-size:.86rem;color:var(--red);font-weight:600;letter-spacing:.055em;display:inline-flex;align-items:center;gap:7px}.tag{margin-bottom:6px}.head{margin-bottom:21px}.head .desc{margin-top:5px}.section{margin:20px 0 10px}.mast{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:#123f39;color:#fffdf3;padding:34px;margin-bottom:8px}.land{position:absolute;inset:0 0 0 auto;height:100%;width:74%;z-index:-2}.mast:after{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(90deg,#123f39 27%,rgba(18,63,57,.84) 40%,transparent 77%)}.mast h1{font-size:clamp(28px,3.2vw,40px);line-height:1.35;margin:14px 0 12px;max-width:58%;text-wrap:balance}.mast .tag{color:#e7dba5;margin:0;letter-spacing:.09em}.mast .intro{color:#d0e5d8;font-size:15px;margin-bottom:22px;max-width:48%}.mast .start{background:#f8edce;border:none;color:#234636;font-weight:650;padding:10px 21px}.mast .steps{display:flex;gap:5px;align-items:center}.steps i{display:block;width:16px;height:4px;border-radius:8px;background:#ffffff40}.steps i.filled{background:#c1dcb6}.steps i.focus{background:#e9c581}.underhero{margin-left:8px;font-size:14px;color:#f2f1d8}.hero{border-radius:18px;background:var(--quiet);padding:22px;margin-bottom:18px}.hero h1{font-size:25px}.introline{margin:0 0 14px;font-size:15px;color:var(--dim)}.num{font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-weight:400;color:var(--leaf)}.item,.qlink{width:100%;border:0;border-radius:0;justify-content:flex-start;text-align:left;padding:17px;gap:14px;font-size:1rem;background:transparent;display:flex;align-items:center}.panel .item+.item,.qrow+.qrow,.step+.step{border-top:1px solid #e6e9e1}.item .content,.qlink .content{flex:1}.content .meta{display:block;margin-top:4px;font-size:.865rem}.medal{height:42px;width:42px;background:#e3eee6;color:#226750;border-radius:12px;flex:none;display:grid;place-items:center}.medal.tint1{background:#f5e9d9;color:#a55730}.medal.tint2{background:#e3eaf0;color:#3c6581}.medal .num{font-size:1.12rem}.ring{border:1.5px solid #b6c6bc;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none}.ring.checked{background:var(--leaf);border-color:var(--leaf);color:white}.entry{font-weight:600}.panel .stem{padding:21px 20px;display:block;text-align:left;border:0;background:transparent;font-size:1rem;width:100%}.stem h2{font-size:22px;margin:9px 0 14px}.stem .meta{display:flex;align-items:center;gap:7px}.focusbox{background:linear-gradient(112deg,#fffdf7,#f3ecdf);border-color:#e7dbc6;position:relative}.quote{display:block;font-size:14px;letter-spacing:.05em;color:#98502b}.chip,.pill{background:#e8f1eb;color:#245940;border-radius:8px;display:inline-block;font-size:.84rem;padding:4px 10px;font-weight:500}.warm{color:#934522;background:#f7e9d6}.qrow{display:flex;align-items:center;padding-right:7px}.qlink{padding:16px 10px 16px 18px;flex:1}.pin{width:44px;flex:none;border:0;background:transparent;color:#597568;padding:0}.pin.yes{color:#a74d2b}.pin.yes svg{fill:#bb6039;stroke:#bb6039}.qrow .num{align-self:flex-start;padding-top:1px;font-size:1.05rem}.question{font-size:1rem;line-height:1.6}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 19px}.tabs button{padding:7px 15px;border-radius:24px;font-size:.94rem;color:#446259}.tabs button[data-active=true]{background:var(--ink);color:white}.bookgrid{align-items:start;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:27px 32px}.bookbtn{background:transparent;border:none;border-radius:2px;padding:0;text-align:left;display:block}.cover{--bg:#305849;--fg:#efcc81;--papertext:#fff6e0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;overflow:hidden;position:relative;isolation:isolate;aspect-ratio: .73;width:100%;border-radius:3px 8px 8px 3px;background:var(--bg);color:var(--papertext);box-shadow:1px 2px 0 #efebdd,1px 3px 0 #b4b1a5,2px 7px 12px #193c321a;container-type:inline-size}.cover:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,#0002,#fff2 3%,#0001 4%,transparent 6%,transparent 94%,#0001)}.cover strong{margin:13% 9% 0 13%;font-size:14cqw;line-height:1.28;position:relative;z-index:1;letter-spacing:.005em}.cover strong.long{font-size:13.4cqw}.homegrid .meta,.mast h1,.qrow .entry{ text-wrap:balance }.step b{display:inline-block;color:var(--leaf);font-size:.8rem;padding:1px 6px;border-radius:6px;background:var(--quiet);margin-left:9px}.cover .art{position:absolute;width:100%;height:61%;bottom:0;left:0;color:var(--fg)}.cover small{color:inherit;font-size:6.9cqw;padding:4% 8% 0 13%;opacity:.8}.bookbtn .meta{display:block;text-wrap:balance;margin-top:6px;font-size:.85rem}.bookbtn .entry{display:block;text-wrap:balance;margin-top:12px;line-height:1.5}.mini{width:50px;flex:none}.mini .cover{border-radius:1px 4px 4px 1px}.bookhero{display:grid;grid-template-columns:minmax(84px,135px) 1fr;align-items:center;gap:23px}.bookhero h1{font-size:26px;margin:4px 0 6px}.bookhero select{margin-top:12px;width:auto}.bookhero+.quiet{margin-top:22px;color:var(--ink);font-size:1rem}.step{display:flex;gap:12px;padding:14px 0}.step:first-child{padding-top:0}.step:last-child{padding-bottom:0}.step input{flex:none;margin-top:3px}.step .meta{display:block;margin-top:4px}.pageback{margin:-9px 0 8px}.gridhead{display:flex;align-items:center;gap:8px;margin:16px 0}.gridhead input{flex:1}.gridhead select{width:42%;margin-top:5px}.label,label{display:block;font-size:.94rem;font-weight:600;margin:13px 0 6px}.label span{font-weight:400}input,textarea,select{display:block;border:1px solid #c7d6cd;border-radius:11px;padding:11px 12px;width:100%;font-size:1rem;font-weight:400;background:#fff;color:#173b33;margin-top:6px;line-height:1.55}input[type=checkbox]{display:inline-block;vertical-align:middle;width:20px;height:20px;accent-color:var(--leaf);margin:0 6px 0 0}input[type=date]{-webkit-appearance:none;min-height:48px}select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='12' viewBox='0 0 15 12'%3E%3Cpath d='M2 3l5 5 5-5' stroke='%23245243' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") center right 12px no-repeat;padding-right:32px}textarea{min-height:106px;resize:vertical}.copy,.note{white-space:pre-wrap;overflow-wrap:anywhere}.copy{margin:.5rem 0}.call,.quoteBox{background:#eaf2e9;padding:16px 17px;border-radius:12px;margin:14px 0}.call b{color:var(--leaf)}.quoteBox{background:#f7efe0}.note{margin-top:9px}.softline{border:0;border-top:1px solid var(--line);margin:19px 0}.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 18px}.stat{padding:15px 16px;border-radius:13px;background:#e7efe5}.stat strong{font:500 27px/1.5 Georgia,serif;display:block}.links{gap:9px;margin:10px 0 14px}.links a{font-size:14px;padding:9px 12px;border:1px solid #cddacf;background:#fafcf8;text-decoration:none;border-radius:10px}.empty{padding:17px 18px;border-radius:13px;border:1px dashed #c9d7cd;color:var(--dim);margin-bottom:17px}.formend,.spacer{margin-top:18px}.progress{height:5px;border-radius:4px;background:#d8e4d9;margin:9px 0 20px;overflow:hidden}.progress div{height:100%;background:var(--leaf)}details{margin:12px 0 14px}summary{padding:9px 0;color:var(--leaf);font-size:.95rem;min-height:44px}details[open]>summary{margin-bottom:7px}details.box:not([open]){padding-block:9px}.box details{border-top:1px solid var(--line);padding-top:5px}table{font-size:15px;border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}.flash{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#123b33;color:white;font-size:14px;padding:10px 18px;box-shadow:0 7px 25px #123b3321;max-width:92%;width:max-content;border-radius:12px;z-index:20;pointer-events:none}.flash:empty{display:none}#alert{color:#924129;background:#fcedd0;text-align:center;padding:9px;font-size:14px}.stamp{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--dim);font-size:.84rem;padding:18px 0 4px}.history{border-left:2px solid #aac5b7;padding:0 0 5px 15px;margin:18px 0 0 3px}.hist{position:relative;padding-bottom:17px}.hist:before{content:'';position:absolute;top:8px;left:-20px;width:8px;height:8px;background:var(--leaf);border-radius:50%}.hist p{margin:5px 0 0}.hist:last-child{padding-bottom:0}
+@media(max-width:960px){.shell,main{padding-inline:22px}.shell{gap:10px}nav{gap:2px}nav button{padding-inline:10px}.bookgrid{gap:23px}.mast .intro{max-width:54%}.homegrid{gap:16px}.brand{font-size:24px}}
+@media(max-width:800px){body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.shell,main{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}.shell{height:63px}.chrome{background:var(--cream);border:0;backdrop-filter:none}main{padding-top:7px}.brand{font-size:24px}.brand i{height:31px;width:31px;border-radius:9px}.planBtn{font-size:14px;border:0;background:none;min-height:44px;padding:5px 0 5px 6px}.bookgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 17px}.bookbtn .entry{font-size:14px}.bookbtn .meta{font-size:13px}.dual,.two,.homegrid{grid-template-columns:1fr;gap:0}.spread h2,h2{font-size:20px}.mast{border-radius:19px;padding:21px 18px;margin:2px 0 1px}.land{height:100%;width:100%;right:0}.mast:after{background:linear-gradient(90deg,#103f39ee 0%,#113f39b8 43%,#113f3905 94%)}.mast h1{font-size:clamp(23px,5.9vw,29px);max-width:79%;margin:13px 0 10px}.mast .intro{font-size:14px;max-width:74%;margin-bottom:15px}.mast .start{padding:8px 15px}.mast .tag{font-size:13px}.section{margin:16px 0 7px}.box{padding:17px;margin-bottom:13px;border-radius:16px}.head{margin:5px 0 13px}.panel{border-radius:16px;margin-bottom:6px}.statrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:11px 13px}.title,h1{font-size:26px}.item{padding:14px;gap:11px}.medal{width:38px;height:38px}.hero{padding:17px}.hero h1{font-size:23px}.stem h2{font-size:20px}.bookhero{grid-template-columns:minmax(88px,30%) 1fr;gap:17px}.bookhero h1{font-size:23px}.bookhero select{margin-top:8px}.tabs{gap:6px}.tabs button{padding:7px 12px;font-size:14px}.qrow .num{font-size:1rem}.qlink{padding:15px 6px 15px 13px;gap:10px}.gridhead{gap:6px;margin:6px 0 12px}.gridhead select{padding-left:8px;padding-right:25px;background-position:center right 6px}.gridhead select,.gridhead input{letter-spacing:-.3px}.pageback{margin:0 0 3px}nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fffefa;border-top:1px solid #dfe5dc;box-shadow:0 -5px 24px #15372b05;gap:0;padding:7px max(7px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))}nav button{flex-direction:column;font-size:13px;gap:3px;min-height:52px;padding:4px 0;line-height:1.45;font-weight:500}nav [aria-current=page]{background:transparent}nav [aria-current=page] svg{stroke-width:2.2}.two label{margin:8px 0}.content .meta{font-size:13px}.underhero{font-size:13px}.tabs .primary{padding-inline:12px}.flash{bottom:calc(82px + env(safe-area-inset-bottom))}}
+@media(max-width:365px){.shell,main{padding-inline:12px}.tabs{gap:4px}.tabs button{padding-inline:9px}.item{font-size:15px}.bookgrid{gap:17px 13px}.box{padding:14px}.mast h1{max-width:87%}.bookbtn .meta{font-size:12px}.bookhero h1{font-size:21px}.gridhead{display:grid;grid-template-columns:1fr}.gridhead select{width:100%}}
+.stem h2,.box h1,.call p,.quoteBox p{ text-wrap:balance }
+
+.bf-panel{margin:18px 0;padding:15px 16px;border-radius:14px;background:var(--cream);border:1px solid var(--line)}
+.bf-panel .meta{display:block;margin:5px 0;overflow-wrap:anywhere}
+.bf-panel input[hidden]{display:none!important}
+.bf-panel .row{gap:8px;margin-top:9px;flex-wrap:wrap}
+.bf-panel .row.bf-cloud{border-top:1px solid var(--line);padding-top:9px}
+.bf-panel button{padding-inline:11px;overflow-wrap:anywhere}
+.bf-panel .bf-cloud button{flex:1 1 107px}
+.bf-panel [data-bf-notice]:not(:empty),.bf-panel [role="alert"]:not(:empty){display:block;overflow-wrap:anywhere;line-height:1.55;margin:10px 0 6px}
+.bf-panel [data-bf-notice]{color:var(--leaf);font-size:.9rem}
+.bf-panel [data-bf-action="delete"]{color:var(--red);margin-left:auto}
+.bf-panel [role="alert"]{color:var(--red);font-size:.93rem}
+.bf-panel button:disabled,.bf-reader button:disabled{opacity:.55;cursor:default}
+body:has(.bf-reader[open]){overflow:hidden}
+dialog.bf-reader{margin:auto;padding:0;border:1px solid var(--line);border-radius:21px;background:var(--page);color:var(--ink);height:min(92vh,970px);height:min(92dvh,970px);width:min(840px,96vw);max-width:100%;max-height:100%;overflow:hidden}
+dialog.bf-reader::backdrop{background:rgb(6 26 23 / .5)}
+dialog.bf-reader[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bf-top,.bf-bottom{display:flex;align-items:center;gap:9px;padding:12px 20px;background:var(--cream)}
+.bf-top{border-bottom:1px solid var(--line)}
+.bf-title{flex:1;line-height:1.5}
+.bf-title strong,.bf-title small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.bf-top button,.bf-bottom button{flex:none;min-width:44px;padding:7px 11px}
+.bf-paper{overflow:auto;overscroll-behavior:contain;padding:clamp(20px,5vw,48px);scroll-padding:0;touch-action:pan-y pinch-zoom;background:var(--page)}
+.bf-text{font-family:Georgia,"Songti SC","Source Han Serif CN",SimSun,serif;line-height:2.04;letter-spacing:.025em;white-space:pre-wrap;overflow-wrap:anywhere;margin:auto;max-width:36em}
+.bf-bottom{border-top:1px solid var(--line);justify-content:space-between}
+.bf-locate{display:flex;justify-content:center;align-items:center;gap:7px;font-size:.92rem;flex:1;color:var(--dim)}
+.bf-locate input{display:inline-block;margin:0;width:5em;text-align:center;padding:7px 4px;line-height:1.4;min-height:44px;border-color:var(--line);color:var(--ink);background:var(--page);appearance:textfield;-moz-appearance:textfield}
+.bf-locate input::-webkit-inner-spin-button,.bf-locate input::-webkit-outer-spin-button{appearance:none}
+.bf-pdf{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.bf-pdf .bf-box{display:flex;flex:1;min-height:240px}
+.bf-pdf object{display:block;flex:1;width:100%;min-height:240px;border:none}
+.bf-hint{padding:6px 16px;font-size:.83rem;line-height:1.5;color:var(--dim);background:var(--quiet)}
+@media(max-width:700px){
+ dialog.bf-reader{height:100vh;height:100dvh;width:100vw;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .bf-top,.bf-bottom{padding:9px 12px;gap:5px}
+ .bf-top button,.bf-bottom button{font-size:.9rem;padding:6px 8px}
+ .bf-locate{gap:4px;font-size:.84rem}
+ .bf-locate input{width:3.8em}
+ .bf-title small{font-size:.8rem}
+}
+
+.install-box [hidden]{display:none!important}
+.install-box .install-state{margin-bottom:0}
+.install-box .install-button{margin-top:12px}
+.install-box .install-help{margin:12px 0 0}
+.install-help p{font-size:.94rem;line-height:1.75}
+.install-help p.meta{font-size:.87rem}
+.install-help b{display:block;color:var(--leaf);margin-bottom:3px}
+
+/* The default study retains the original design. Only the selector below
+   is visible in all themes. Theme values are defined in skins.js. */
+.skin-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr));gap:10px}
+.skin-options button{display:flex;flex-direction:column;padding:5px 5px 7px;gap:6px;font-size:.89rem;font-weight:500}
+.skin-options [aria-pressed="true"]{border-color:var(--leaf);box-shadow:0 0 0 1px var(--leaf);background:var(--quiet);color:var(--leaf);font-weight:650}
+.skin-note{margin-top:12px}
+.skin-scene{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:7px;height:clamp(49px,12vw,67px);width:100%;background:linear-gradient(144deg,var(--sw-mid),var(--sw-sky) 74%)}
+.skin-scene i{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--sw-sun);top:18%;right:20%;box-shadow:0 0 0 4px #fff2,0 0 12px #fff3}
+.skin-scene:before,.skin-scene:after{content:"";position:absolute;inset:0}
+.skin-scene:before{background:var(--sw-mid);clip-path:polygon(0 42%,14% 25%,26% 53%,33% 48%,46% 64%,62% 45%,80% 61%,100% 29%,100% 100%,0 100%)}
+.skin-scene:after{background:var(--sw-low);clip-path:polygon(0 32%,15% 60%,27% 55%,40% 69%,57% 80%,72% 70%,83% 72%,100% 53%,100% 100%,0 100%)}
+.skin-scene b{display:none;position:absolute;bottom:5px;right:5px;border-radius:50%;width:18px;height:18px;font:700 13px/18px system-ui;background:var(--sw-sun);color:var(--sw-low);z-index:1;text-align:center}
+.skin-options [aria-pressed="true"] b{display:block}
+@media(max-width:365px){.skin-options{gap:7px}.skin-options button{font-size:.83rem}}
+
+/* App surfaces and interactive elements. */
+[data-themed] .chrome,[data-themed] nav{background:var(--page);border-color:var(--line)}
+[data-themed] .brand i{background:var(--hill);color:var(--moon);box-shadow:inset 0 0 0 1px var(--line)}
+[data-themed] .brand em{background:var(--red)}
+[data-themed] .planBtn{border-color:var(--line);color:var(--leaf)}
+[data-themed] nav [aria-current=page]{background:var(--quiet);color:var(--leaf)}
+@media(max-width:800px){
+  [data-themed] .chrome{background:var(--cream)}
+  [data-themed] nav [aria-current=page]{background:transparent}
+}
+[data-themed] .tabs button{color:var(--dim)}
+[data-themed] .tabs button[data-active=true],
+[data-themed] button[data-active=true],
+[data-themed] .primary,
+[data-themed] .ring.checked{background:var(--leaf);border-color:var(--leaf);color:var(--onLeaf)}
+[data-themed] .ring:not(.checked){border-color:var(--edge)}
+[data-themed] .progress{background:var(--line)}
+[data-themed] .chip,[data-themed] .pill,[data-themed] .medal{background:var(--quiet);color:var(--leaf)}
+[data-themed] .medal.tint1,[data-themed] .warm,[data-themed] #alert{background:var(--warm);color:var(--red)}
+[data-themed] .medal.tint2{background:var(--cool);color:var(--second)}
+[data-themed] .medal .num{color:inherit}
+[data-themed] .stat,[data-themed] .call{background:var(--quiet)}
+[data-themed] .quoteBox{background:var(--warm)}
+[data-themed] .focusbox{background:linear-gradient(112deg,var(--page),var(--warm));border-color:var(--line)}
+[data-themed] .quote,[data-themed] .pin.yes{color:var(--red)}
+[data-themed] .pin{color:var(--dim)}
+[data-themed] .pin.yes svg{fill:currentColor;stroke:currentColor}
+[data-themed] .panel .item+.item,[data-themed] .qrow+.qrow,[data-themed] .step+.step,
+[data-themed] .empty,[data-themed] .history{border-color:var(--line)}
+[data-themed] a{text-decoration-color:var(--edge)}
+[data-themed] .links a{background:var(--field);border-color:var(--line)}
+[data-themed] .cover{box-shadow:1px 2px 0 var(--page),1px 3px 0 var(--edge),2px 7px 12px #0002}
+[data-themed] .flash{background:var(--ink);color:var(--cream)}
+[data-themed] dialog{background:var(--page);color:var(--ink);border-color:var(--line)}
+[data-themed] dialog::backdrop{background:#0714219c}
+[data-themed] input,[data-themed] textarea,[data-themed] select,[data-themed] option{
+  background-color:var(--field);color:var(--ink);border-color:var(--edge);accent-color:var(--leaf)
+}
+[data-themed] select{appearance:auto;background-image:none;padding-right:8px}
+[data-themed] input::placeholder,[data-themed] textarea::placeholder{color:var(--dim);opacity:1}
+[data-themed] :is(button,summary,a):focus-visible,[data-themed] :is(select,textarea,input):focus{outline-color:var(--red)}
+[data-themed] ::selection{background:var(--leaf);color:var(--onLeaf)}
+@media(hover:hover){
+  [data-themed] :is(button,a):hover{filter:none;border-color:var(--leaf)}
+  [data-themed] :is(.item,.qlink):hover{background:var(--quiet)}
+}
+
+/* Preserve the original landscape geometry and tint each depth layer. */
+[data-themed] .mast{background:var(--hill);color:#fffdf7}
+[data-themed] .mast:after{background:linear-gradient(90deg,var(--hill) 27%,var(--hillFade) 45%,transparent 81%)}
+@media(max-width:800px){
+  [data-themed] .mast:after{background:linear-gradient(90deg,var(--hill) 0%,var(--hillFade) 44%,transparent 98%)}
+}
+[data-themed] .mast .tag,[data-themed] .underhero{color:var(--moon)}
+[data-themed] .mast .intro{color:#f7f4f2}
+[data-themed] .mast .start{background:var(--moon);color:var(--hill)}
+[data-themed] .land #sky stop:first-child{stop-color:var(--hill)}
+[data-themed] .land #sky stop:nth-child(2){stop-color:var(--grove)}
+[data-themed] .land #sky stop:last-child{stop-color:var(--sky)}
+[data-themed] .land #fog stop:first-child{stop-color:var(--water)}
+[data-themed] .land #fog stop:last-child{stop-color:var(--ridge)}
+[data-themed] .land circle[fill]:not([fill="none"]){fill:var(--moon)}
+[data-themed] .land circle[stroke],[data-themed] .land [stroke="#f6e4b1"]{stroke:var(--moon)}
+[data-themed] .land [stroke="#287163"]{stroke:var(--ridge)}
+[data-themed] .land [fill="#729c86"]{fill:var(--peak)}
+[data-themed] .land [fill="#4d8877"]{fill:var(--ridge)}
+[data-themed] .land :is([fill="#2f6f62"],[fill="#1e5a4f"]){fill:var(--grove)}
+[data-themed] .land :is([fill="#205d50"],[fill="#123f39"]){fill:var(--hill)}
+[data-themed] .land :is([fill="#17443a"],[fill="#103e35"]){fill:var(--boat)}
+[data-themed] .land [stroke="#133f36"]{stroke:var(--boat)}
+
+#syncbar:not([hidden]){display:block;width:100%;background:var(--quiet);color:var(--ink);border:0;border-radius:0;text-align:center;font-size:.9rem}
+#syncbar[hidden]{display:none}
+#sync-actions .copy{max-height:200px;overflow:auto}
+.essay>p{font-size:1.09rem;line-height:2;letter-spacing:.015em;margin:1.2rem 0}
+.essay h1{margin-top:.6rem}
+.bf-panel .row{margin:6px 0}
+.stamp{display:flex;justify-content:center;align-items:center;gap:6px}
+.bf-panel input[hidden]{display:none}
+[hidden]{display:none!important}
+:root{overflow-wrap:anywhere}
+
+body.locked{padding:0}
+#access{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at top left,var(--quiet),transparent 82%)}
+#access .gate{width:min(100%,825px);display:grid;grid-template-columns:1fr 1.1fr;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 45px #12372610;background:var(--page)}
+#access .welcome{padding:32px;min-height:466px;margin:0;border-radius:0;display:flex;flex-direction:column;align-items:start;justify-content:start}
+#access #login-art{position:absolute;inset:0;z-index:-2}
+#access .welcome:after{background:linear-gradient(90deg,#103f39df 0%,#113f3985 42%,#113f3903 93%)}
+#access .land{height:100%;width:100%}
+#access .sign-mark{display:flex;align-items:center;color:#fff7dc;position:relative;z-index:2;font-size:24px}
+#access h1{margin:56px 0 10px;max-width:100%;font-size:34px}
+#access .sign-box{padding:40px 36px 24px;align-self:center}
+#access h2{font-size:1.55rem}
+#access label{margin-top:18px}
+#access input{width:100%;min-height:48px;font-size:16px}
+#access .gate-note{text-align:center;margin:12px 0 0}
+#signin-message{font-size:.9rem;min-height:24px;color:var(--red);margin:9px 0}
+#access button:disabled{opacity:.65}
+@media(max-width:700px){
+ #access .gate{grid-template-columns:1fr;max-width:420px}
+ #access .welcome{min-height:188px;padding:23px}
+ #access h1{margin:16px 0 0;font-size:25px}
+ #access .welcome p{display:none}
+ #access .sign-box{padding:24px 22px 19px}
+ #access .sign-mark{font-size:21px}
+}
+
+#access .password-wrap{display:flex;position:relative;align-items:center}
+#access .password-wrap input{padding-right:4rem}
+#access #login-show{position:absolute;right:4px;min-width:3.3rem;min-height:44px;font-size:.88rem}
+#access #signin-message:empty{min-height:0;margin:20px 0 0}
+#access #login-secret{margin-top:6px}
+#access #login-show{top:8px}
+</style></head><body class="locked"><section id="access" aria-labelledby="welcome">
+ <div class="gate">
+ <section class="mast welcome">
+ <div id="login-art"></div>
+ <div class="brand sign-mark"><i id="login-symbol"></i>知行录<em></em></div>
+ <h1 id="welcome">读有所思，<br>行有所证。</h1>
+ <p>个人研习室</p>
+ </section>
+ <section class="sign-box">
+ <h2>登录知行录</h2>
+ <p class="meta">在自己的设备上验证，之后可自动登录。</p>
+ <form id="login-form">
+ <label>邮箱<input id="login-email" autocomplete="username" type="email" required placeholder="登录邮箱" maxlength="254"></label>
+ <label for="login-secret">密码</label>
+ <div class="password-wrap"><input type="password" id="login-secret" autocomplete="current-password" placeholder="知行录密码" required><button id="login-show" class="flat" type="button" aria-label="显示密码" aria-pressed="false">显示</button></div>
+ <p id="signin-message" role="status" aria-live="polite"></p>
+ <button id="login-submit" class="primary full" type="submit">登录</button>
+ </form>
+ <p class="meta gate-note">仅限本人使用 · 不开放注册</p>
+ </section></div>
+</section>
+<div id="app" hidden>
+<header class="chrome"><div class="shell"><button class="brand" onclick="jump(0)" aria-label="知行录首页"><i id="symbol"></i>知行录<em></em></button><nav aria-label="主要功能"></nav><button class="planBtn" onclick="switchPage('plan')" id="planOpen">12 周计划</button></div><div id="alert" hidden role="alert"></div><button type="button" id="syncbar" onclick="jump(4);document.querySelector('#sync-actions').closest('section').scrollIntoView({block:'center'})" hidden></button></header>
+<main id="main"></main><input id="file" type="file" hidden accept=".json,application/json" style="display:none"><div id="flash" class="flash" role="status"></div>
+</div><script>'use strict';
+const PROJECT={"url":"https://opiaomlztxlmnwuljqwz.supabase.co","key":"sb_publishable_IQ-4xr7cAiyuPVtuoJRwFA_dmR_SFsr"};
+const $=q=>document.querySelector(q),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=(n=0)=>new Date(Date.now()+8*3600000+n*86400000).toISOString().slice(0,10),now=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T',' ');
+const num=n=>String(n).padStart(2,'0'),fixed=n=>n.toFixed(3);
+const rootURL='https://www.nppa.gov.cn/bsfw/jggs/yxspjg/gcwlyxspxx/',monthly=["202606/t20260630_996870.html","202607/t20260723_1000636.html","202608/t20260831_1005702.html","202609/t20260930_1011281.html","202610/t20261029_1015044.html","202611/t20261130_1018154.html"],sz=["https://ocw.aca.ntu.edu.tw/courses/101S111/2","https://ocw.aca.ntu.edu.tw/courses/101S111/22","https://www.sz.gov.cn/zfgb/2026/gb1410/content/post_12759052.html","https://wtl.sz.gov.cn/xxgk/qt/tzgg/content/post_12897459.html","https://wtl.sz.gov.cn/gkmlpt/content/13/13109/post_13109489.html"];
+const rs={
+p1:['台大政治学 · 第 2 讲',sz[0]],p2:['台大政治学 · 第 22 讲',sz[1]],rule:['深圳市政府公报 · 第八条',sz[2]],apply:['申报通知 · 附件 2-2',sz[3]],notice:['拟资助公示',sz[4]],
+gdp:['国家统计局 · 如何正确解读 GDP 数据','https://www.stats.gov.cn/zs/tjws/zytjzbqs/gnsczz/202502/t20250226_1958799.html'],
+cpi:['国家统计局 · 什么是 CPI','https://www.stats.gov.cn/zs/tjws/zytjzbqs/jmxxggzs/202409/t20240910_1956353.html'],
+yoy:['国家统计局 · 同比与环比','https://www.stats.gov.cn/zs/tjws/tjbk/202301/t20230101_1912960.html'],
+money:['IMF · 货币政策和中央银行业务','https://www.imf.org/zh/about/factsheets/sheets/2023/monetary-policy-and-central-banking'],
+acct:['对外经贸大学 · 财务报表分析','https://www.icourse163.org/course/UIBE-1003252013?from=searchPage'],
+tx:['腾讯 2025 年报 · 印刷页 8','https://static.www.tencent.com/uploads/2026/04/09/5c38a9ec3c5695da42c1534d63e4be0b.pdf#page=9'],
+tx2:['腾讯 2025 年业绩 · 简体中文','https://static.www.tencent.com/uploads/2026/03/18/559e5d480a4411165e6c7367d61fefbd.pdf#page=2'],
+nppa:['国家新闻出版署 · 国产审批目录',rootURL],
+score:['Brier 评分公式 · 英文','https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html']};
+const links=ids=>'<div class="links">'+ids.split(' ').filter(k=>rs[k]).map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+rs[k][1]+'">'+rs[k][0]+'</a>').join('')+'</div>';
+const course=[
+['机会成本','微观经济','这个周末的 8 小时，最值得花在哪里？','机会成本是放弃的最佳替代方案的价值。比较下一段时间能换回什么，已经花掉而无法收回的成本不改变这个比较。','op','只选两项，例如继续做独立游戏、访谈潜在客户。分别写下可交付成果、能消除的一个疑问、最坏损失。给你的选择写一条停止规则。','如果最大的未知是有没有人愿意付钱，访谈客户可能比再加一张地图更有价值。若已有付费订单且交付在即，结论可能反转。机会成本只取最佳备选，不累加所有放弃的选项。'],
+['成本与定价','微观经济','AI 把制作费砍半，谁能留下这笔钱？','先拆开固定成本、每新增一位顾客带来的成本和顾客愿意付的价格。对手能否跟进，决定了降本能保留多久。','price','假设开发固定成本 6 万元，每份扣除渠道和可变成本后剩 30 元。固定成本降为 3 万元，同时每份只剩 12 元。比较两次回本销量。','原来需要 2,000 份，后来需要 2,500 份。固定成本减半仍可能更难回本。每份只剩 12 元是练习假设，需要从实际售价、退款和变动成本验证。'],
+['竞争与博弈','微观经济','两家工作室为什么会同时买量？','一个选择的回报可能取决于对手的选择。把每个参与者的可选行动和收益列出来，先找各自的最佳回应。','game','假设双方都不投广告各得 6，单方投则投放者得 9、另一方得 2，双方都投各得 4。分别回答对手投和不投时你会怎么办。','在给定的一次博弈中，9 大于 6，4 大于 2，双方都有动力投放。最后各得 4，低于都不投的 6。若投放成本再加 4，最佳回应就会改变。'],
+['增长与物价','宏观经济','行业收入涨了，玩家买得更多了吗？','先核对基期和统计范围。名义金额受价格和数量共同影响。同比对比上年同期，环比对比相邻上一期。','gdp cpi yoy','假设同一款商品销售额增长 8%，成交均价涨 5%。推算销量增幅。再写一句为什么不能用全国 CPI 直接替代这款商品的价格。','1.08 ÷ 1.05 − 1 ≈ 2.86%。全国 CPI 追踪一篮子消费品与服务。单品价格、消费结构和人群都可能不同。'],
+['利率与需求','宏观经济','融资变便宜，游戏公司就会扩招吗？','从政策工具到企业行为，中间隔着实际融资条件和需求预期。把每一段传导都当成要验证的假说。','money','写一条从利率变化到工作室招聘的路径。每一步配一个可以观察的指标，再找一条反向机制。','尝试核对贷款报价、实际融资额、项目立项数和招聘名额。若管理层看弱玩家需求，即使借款成本下降也可能冻结招聘。同步发生无法排除共同原因。'],
+['权力与制度','政治学','谁能改变平台的分成规则？','权力可以来自正式规则，也可以来自控制关键资源。比较各方谈不拢时的替代方案，区分实际影响力、正式权限与正当性。','p1 power','从第 2 讲 12 分 06 秒开始。选开发者、平台、玩家和公共部门，逐一写下目标、可动用的工具、受谁约束，以及哪一项信息仍然未知。','平台能调整站内规则，头部开发者可能拥有其他发行渠道。个人玩家的退出和玩家集体迁移的影响不同。平台商业规则和公共权力应分栏记录。'],
+['利益与集体行动','政治学','谁的诉求更容易被听到？','共同受益并不保证大家都会参与。组织成本、信息和收益集中程度会改变参与意愿。不要把受益者直接当作政策发起者。','p2 rule','围绕游戏活动扶持，分别替主办方、小团队、观众、纳税人写一个最强理由。再写一条你认为公平的标准和一条可查事实。','主办方的利益较集中，零散参展商协调更难。这只是解释之一。要证明谁影响了政策，还需征求意见、采纳说明或其他过程证据。公平标准应注明是价值判断。'],
+['公共政策执行','政治学','一项扶持计划离实际到账还有多远？','把政策目标、资格条件、申报、评审、公示、拨款、最终效果分开。不同材料只能证明部分环节。','rule apply notice','看第八条，追踪 2026 年申报通知和拟资助公示。比较主办方与普通参赛队的资格。再算一场合规投入 200 万元的活动在零资助下需要多少钱。','上限 60 万元，申报针对此前完成的项目。项目没有其他资金来源且全部费用先付时，要准备 200 万元。看到拟资助公示仍需继续核实拨款和最终效果。'],
+['三张财务报表','商业分析','账上赚钱，为什么还发不出工资？','利润表看期间损益，资产负债表看某一时点的资源和债务，现金流量表看钱在期间如何流动。练习只追一笔交易。','acct tx','假设服务已交付并确认收入 10 万元，客户尚未付款，相关成本 6 万元已付清并计入当期损益。忽略税和其他事项。写出三张表的变化。','利润增加 4 万，经营现金净流出 6 万。应收账款增加 10 万、现金减少 6 万，净资产增加 4 万。待收款时再增加现金、减少应收。'],
+['商业模式与分成','商业分析','游戏业务增长，谁拿到了新增收入？','区分公司合并收入、业务收入和产品利润。读管理层讨论时，把报表数字、公司解释和自己的推测写在不同的行。','tx2 tx','找到腾讯 2025 年本土与国际市场游戏收入，计算国际市场游戏收入占两者合计的比例。列出两条年报无法直接回答的问题。','按披露的取整数，国际市场约 774 亿元，本土约 1,642 亿元，占比约 32.0%。分母是两项游戏收入之和。不能由此得出单款利润率或独立团队的回报率。'],
+['概率与证据','方法训练','多读几条消息，预测就会更准吗？','基准概率来自事先选定的可比样本。先写基准，再说明你掌握了哪些新证据，足以让概率偏离它。','nppa score','完成「案例演练」中的国产游戏审批题。若该月已公示，改用下一未公布月份，并同步滚动前六个月的数据。','短窗口容易波动。先承诺对同一系列沿用阈值和窗口。未发布标待定，事后练习不纳入预测成绩。单次命中不能说明你掌握了审批过程。'],
+['一页决策备忘录','综合实践','未来四周，要不要继续投入一个副业？','把可选行动、成功标准和可以承担的最大损失写清楚。只收集会改变选项排序的证据。','op power price','在「决策笔记」写两种选择。经济上算机会成本，政治上看规则和议价权，商业上找出付款人和回款时间。限定一次测试的时间，约好复盘日。','例如先用四小时访谈三位真实主办方。若有人提供具体任务、预算和期限，再投入下一周。若没有，先检查客群与问题，再决定停止还是换方向。访谈数不能证明市场规模。']
+];
+const fresh=()=>({version:1,done:[],notes:Array(12).fill(''),pred:[],dec:[],draft:{},memo:{},week:0});
+
+function validate(x){let valid=n=>Number.isInteger(n)&&n>=0&&n<12,ss=v=>typeof v==='string',fields=(o,k)=>o&&k.every(p=>ss(o[p])),pct=n=>Number.isFinite(n)&&n>=0&&n<=100,plain=o=>o&&Object.getPrototypeOf(o)===Object.prototype&&Object.values(o).every(ss);
+return x&&x.version===1&&valid(x.week)&&Array.isArray(x.notes)&&x.notes.length===12&&x.notes.every(ss)&&Array.isArray(x.done)&&x.done.every(valid)&&new Set(x.done).size===x.done.length&&plain(x.draft)&&plain(x.memo)&&Array.isArray(x.pred)&&x.pred.every(p=>fields(p,['title','due','reason','source','counter','baseWhy','at'])&&pct(p.p)&&pct(p.base)&&[0,1,null,'void'].includes(p.y)&&(p.y===null||fields(p,['evidence','review','finish'])))&&Array.isArray(x.dec)&&x.dec.every(d=>fields(d,['q','a','b','rule','due','at','risk','choose'])&&(!d.closed||fields(d,['closed','process','actual','next'])))}
+
+function checkData(o){const arr=(x,l,fn)=>Array.isArray(x)&&x.length===l&&x.every(fn),str=s=>typeof s==='string',id=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
+return validate(o)&&(o.reflection==null||str(o.reflection))&&(o.draft.rel==null||id(Number(o.draft.rel),20))&&arr(o.booknotes,10,str)&&arr(o.states,10,n=>id(n,4))&&arr(o.read,10,n=>id(n,8))&&arr(o.studied,12,v=>typeof v==='boolean')&&arr(o.answers,20,str)&&arr(o.history,20,v=>Array.isArray(v)&&v.every(x=>x&&str(x.at)&&str(x.text)))&&Array.isArray(o.fav)&&o.fav.every(v=>id(v,20))&&id(o.pin,20)&&Array.isArray(o.log)&&o.log.every(x=>x&&str(x.at)&&str(x.note))&&o.pred.every(x=>x.link==null||id(x.link,20))}
+
+function validPosition(x){return !!x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===2&&typeof x.tag==='string'&&x.tag.length>0&&x.tag.length<=512&&Number.isSafeInteger(x.page)&&x.page>=0}
+function valid(o){
+ try{
+   return !!checkData(o) && (o.locations===undefined||(Array.isArray(o.locations)&&o.locations.length===10&&o.locations.every(x=>x===null||validPosition(x)))) && (o.progress===undefined || (Array.isArray(o.progress)&&o.progress.length===10&&o.progress.every(x=>Number.isInteger(x)&&x>=0&&x<8))) && !Object.keys(o).some(k=>!['version','week','done','draft','notes','pred','dec','memo','booknotes','states','read','fav','history','answers','log','pin','reflection','studied','progress','locations'].includes(k));
+ } catch {return false}
+}
+
+// A three-way merge keeps changes in different fields and independent list additions.
+// Return no merged snapshot if any edit would discard a competing change.
+const same=(a,b)=>a===b||!!(a&&b&&typeof a==='object'&&typeof b==='object'&&Array.isArray(a)===Array.isArray(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>Object.hasOwn(b,k)&&same(a[k],b[k])));
+function reconcile(base,local,remote){
+ const conflicts=[],value={};
+ function scalar(b,l,r,field){
+   if(same(l,r)||same(r,b))return l;
+   if(same(l,b))return r;
+   conflicts.push(field);
+   return l;
+ }
+ function list(b,l,r,field){
+   if(same(l,r)||same(r,b))return l;
+   if(same(l,b))return r;
+   if(l.length>=b.length && r.length>=b.length && same(l.slice(l.length-b.length),b) && same(r.slice(r.length-b.length),b)){
+     const a=l.slice(0,l.length-b.length),c=r.slice(0,r.length-b.length);
+     return [...a,...c.filter(x=>!a.some(y=>same(x,y)))].sort((x,y)=>String(y.at).localeCompare(String(x.at))).concat(b);
+   }
+   return scalar(b,l,r,field);
+ }
+ for(const key of Object.keys(base)){
+   const b=base[key],l=local[key],r=remote[key];
+   if(['done','fav'].includes(key)){
+     value[key]=[...new Set([...l,...r])].filter(i=>scalar(b.includes(i),l.includes(i),r.includes(i),key));
+   } else if(['read','progress'].includes(key)){
+     value[key]=b.map((mask,i)=>mask ^ ((mask^l[i])|(mask^r[i])));
+   } else if(['booknotes','answers','studied','states','notes','history','locations'].includes(key)){
+     value[key]=b.map((v,i)=>(key==='history'?list:scalar)(v,l[i],r[i],key+'.'+i));
+   } else if(['log','pred','dec'].includes(key)){
+     value[key]=list(b,l,r,key);
+   } else value[key]=scalar(b,l,r,key);
+ }
+ return {value:conflicts.length?null:value,conflicts};
+}
+
+const books=[{"title":"经济学原理","author":"N. 格里高利·曼昆","topic":"稀缺与取舍","intro":"给一张地图再加一条支路，代价可能是少做一轮新手测试。带着这个选择去读，留意经济学家怎样比较下一小时的收益，又怎样从个人选择推到市场变化。","steps":[{"name":"列出备选","task":"给自己四小时，写下两项互斥的工作，以及各自能解决的一个具体问题。"},{"name":"比较增量","task":"假设地图已经有三条路线，第四条能带来什么额外体验？找一条可验证的指标。"},{"name":"改变约束","task":"如果招募玩家的时间缩短一半，你会改变周末计划吗？写出改变选择的临界点。"}],"prompt":"制作成本降低，玩家与开发者各能得到什么？"},{"title":"牛奶可乐经济学","author":"罗伯特·弗兰克","topic":"日常经济推理","intro":"为什么有些游戏出售整套外观，有些却把帽子和鞋分开卖？练习从看似琐碎的差异出发，提出几种合理的成本或需求解释，再找一个能把它们区分开的例子。","steps":[{"name":"观察差异","task":"找两家出售类似商品的店，记下单件价、组合价和展示位置，先不猜原因。"},{"name":"提出两种解释","task":"分别从节省打包成本和吸引不同顾客出发，解释为何会出现组合折扣。"},{"name":"设计验证","task":"假如明天打包成本变为零，两种解释各自预期折扣如何变化？再找一个数字商品对照。"}],"prompt":"找一个看似反常的定价，列两种解释。"},{"title":"博弈论与生活","author":"兰·费雪","topic":"合作与冲突","intro":"两名陌生玩家在撤离口相遇，都想安全离开，也都怕对方先开火。读书时试着从两边看这场相遇，想想哪些规则会让率先合作的人少担一点风险。","steps":[{"name":"画出局面","task":"把开火和停火列成两行两列，分别给四种结果下的双方收益排一个次序。"},{"name":"交换立场","task":"假设对方已决定停火，你的最佳选择是什么？再假设对方开火，重新回答。"},{"name":"改一条规则","task":"加入可验证的停火承诺，找出收益表中发生变化的格子，再判断合作能否维持。"}],"prompt":"如果另一家公司会跟进，我还会先创新吗？"},{"title":"政治学","author":"安德鲁·海伍德","topic":"权力与正当性","intro":"一套规则有人制定、有人执行，也有人提出异议。读到权力、权威和代表性时，试着分别解释一条规则为什么能生效，人们又为什么愿意承认它。","steps":[{"name":"辨认角色","task":"选一项身边的公共政策，查原文并标记谁提出、谁决定、谁执行、谁受影响。"},{"name":"区分两类问题","task":"写一句能核实的事实，再写一句你对公平的判断，说明判断采用了什么标准。"},{"name":"追踪异议","task":"查找一条正式反馈渠道。谁能提出异议，谁负责回应，又怎样看出意见被采纳？"}],"prompt":"谁能修改规则，谁能制约修改者？"},{"title":"集体行动的逻辑","author":"曼瑟尔·奥尔森","topic":"公共品与参与","intro":"全服玩家都能查免费攻略，真正维护攻略的可能只有几个人。跟着作者思考，个人参加和旁观各有什么得失，组织规模与专属激励又会怎样改变这个选择。","steps":[{"name":"盘点贡献","task":"选一个共享攻略库，记录最近十次修改来自多少人，并列出维护者承担的成本。"},{"name":"识别搭便车","task":"设想每个人都等别人更新。哪些好处还能享受，哪些信息会最先失去价值？"},{"name":"设计小实验","task":"分别试行贡献署名和轮值更新，事先约定比较有效修改数与参与人数，留意质量变化。"}],"prompt":"为什么少数人更愿意为共同利益付出成本？"},{"title":"国家为什么会失败","author":"戴伦·艾塞默鲁、詹姆斯·罗宾森","topic":"制度与长期发展","intro":"作者从政治权力和经济制度解释各地长期发展差距。阅读历史案例时，把这套解释当成可以检验的观点，追问制度变化如何影响普通人的投资和创新。","steps":[{"name":"还原时间线","task":"选书中的一组地区，按时间列出规则变化、个人行为和经济结果，标注证据出处。"},{"name":"提出替代解释","task":"试从地理条件、贸易机会或外部冲击中选一个因素，解释同一组地区的发展差异。"},{"name":"寻找区分证据","task":"两种解释在哪个时期会给出不同预期？写出需要补查的一份资料和可能推翻的判断。"}],"prompt":"挑一个反例，检验制度解释的边界。"},{"title":"竞争战略","author":"迈克尔·波特","topic":"行业竞争结构","intro":"一家工作室能做出好游戏，能否留住利润还取决于发行渠道、替代娱乐、竞争对手等力量。用五力框架检查项目，找出最值得投入的差异和最该放弃的市场。","steps":[{"name":"界定市场","task":"选一款独立游戏，写下谁在什么场景下付费，以及玩家还有哪两种替代选择。"},{"name":"逐项检查五力","task":"分别举出同行、新进入者、替代品、供应方和买方如何影响利润的一个例子。"},{"name":"模拟快速跟进","task":"假设两周后竞品复制核心玩法，写出玩家继续留下的理由，以及验证它的最低成本。"}],"prompt":"同一种 AI 工具人人可用时，哪一方最难被替代？"},{"title":"置身事内","author":"兰小欢","topic":"地方政府与经济","intro":"把地方政府放进一项具体工程或产业计划里，跟着资金去向读。留意谁承担支出、谁筹集资金、谁享受收益，以及这些安排如何影响地方政府和企业的选择。","steps":[{"name":"找一份原文","task":"找本地一项产业扶持计划，把主管部门、申请资格、支出范围和时间要求摘成四行。"},{"name":"追踪资金","task":"以一场游戏展会为例，区分前期垫款、资助上限和实际拨付，缺少证据的地方留空。"},{"name":"评估政策效果","task":"若没有扶持，展会还会举办吗？选一个相似活动作对照，说明两者还有哪些差异。"}],"prompt":"把一条产业政策拆成出资者、执行者与受益者。"},{"title":"思考，快与慢","author":"丹尼尔·卡尼曼","topic":"直觉与认知偏差","intro":"刚看完一款爆红的独立游戏，你会不会高估下一个项目的成功率？从直觉和审慎思考的差异入手，观察鲜明案例、最初听到的数字和表述方式怎样影响判断。","steps":[{"name":"记录直觉","task":"看到新游戏预告后，先独立估计它达到某个销量门槛的概率，并记下第一印象。"},{"name":"寻找参照组","task":"事先限定同平台、同品类和同一发行期，再查可得的同类数据，标记缺失的失败案例。"},{"name":"检查偏差","task":"比较直觉和参照组数据。哪些新证据值得调整概率，哪些只是让你印象格外深刻？"}],"prompt":"你最近一次高估概率，受到了哪条消息的影响？"},{"title":"超预测","author":"菲利普·泰洛克、丹·加德纳","topic":"概率与预测校准","intro":"把模糊看法写成有期限、有公开核验依据的问题。保留每次调整概率的理由，等结果揭晓后再比较自己与简单基准的误差，逐渐了解自己在哪些问题上过于自信。","steps":[{"name":"写清判定规则","task":"选一个尚未公布的月度指标，写下阈值、核对日期、数据来源和延期公布的处理办法。"},{"name":"从基准出发","task":"用前六期发生频率作基准，单列新增证据，解释为什么据此调整概率或保留原值。"},{"name":"复盘一组预测","task":"对同一批已结算事件比较个人和基准的平均平方误差，单列一条下轮想改进的规则。"}],"prompt":"把一个大判断改成一个月后能核对的问题。"}],qs=[{"title":"为什么财富容易越来越集中？","refs":[0,5],"week":4,"probes":["两家人年薪相同，起初的存款相差十倍，十年后差距会怎样？","如果其中一户中途失业一年，哪笔开销最可能改变结局？"],"action":"假设两户起存十万和一百万，分别按相同年存款和相同年回报率推算十年。"},{"title":"为什么央行增加货币供给，消费品不一定涨价？","refs":[0,1],"week":5,"probes":["一家超市新借到一笔钱，会拿它补库存、还旧债，还是开新店？","如果顾客买菜的预算不变，超市会在什么情况下提高菜价？"],"action":"选连续六个月，对照央行公布的广义货币同比增速与国家统计局的居民消费价格同比涨幅。"},{"title":"为什么高收入群体有时更容易借到低成本资金？","refs":[1,0],"week":5,"probes":["同样年入三十万，固定月薪和不定期项目款会得到相同报价吗？","若两人每月已有不同金额的房贷，银行会怎样比较还款能力？"],"action":"查一家银行两款贷款的公开说明，对照担保条件、还款期限和年化利率口径。"},{"title":"为什么通缩可能比温和通胀更难处理？","refs":[0,9],"week":5,"probes":["如果预计半年后汽车降价一成，你会怎样安排买车和买菜？","一家餐馆的营业收入与食材价格同时下降，旧贷款该怎么还？"],"action":"给月营收十万、月还贷两万的餐馆算三种收入情境下的还款占比。"},{"title":"为什么经济增长和个人财富增长会不同步？","refs":[0,8],"week":4,"probes":["一座城市新建芯片厂后，附近租房者和房东会有哪些不同感受？","如果你的工资上涨但房屋估值下跌，该怎样计算这一年的净财富？"],"action":"从一份城市统计公报摘出经济增速和居民收入增速，标明各自是否扣除了价格变化。"},{"title":"为什么人数少的利益集团有时能影响更多政策？","refs":[4,3],"week":7,"probes":["商场调整停车费时，十家店主和一万名顾客各愿花多少时间提意见？","若街道只在工作日召开听证会，哪些人的意见最难被记录？"],"action":"找一份公开听证报告，列出参会者、主要诉求和缺席但可能受影响的人群。"},{"title":"为什么有些行业需要行政许可？","refs":[3,7],"week":6,"probes":["如果一家新餐馆无需事先审批，顾客能在点餐前查证哪些风险？","若同一项要求用于连锁店和夫妻店，两者分别需要付出多少成本？"],"action":"找当地食品经营许可办事指南，挑两项材料，分别写下要防范的风险与替代办法。"},{"title":"为什么地方政府会相互竞争招商引资？","refs":[7,4],"week":8,"probes":["两座相邻城市同时争取一家工厂，各自希望五年后获得什么？","若新厂招聘主要来自外地，当地居民怎样评价这笔招商支出？"],"action":"对读两座城市同一行业的招商文件，记录奖励条件、履约期限和出资部门。"},{"title":"为什么低效率的制度也能长期存在？","refs":[5,3],"week":6,"probes":["公司报销要经五人签字，谁有权取消其中一步，谁承担出错责任？","如果改成抽查，财务和一线员工分别会用什么标准判断成效？"],"action":"画出一项熟悉的审批流程，估算各环节耗时，并找出一项可小范围试改的步骤。"},{"title":"政府如何在就业、增长和分配之间取舍？","refs":[3,0],"week":8,"probes":["同一笔预算用于企业设备更新或失业者培训，你会怎样比较成效？","若只观察一年和连续追踪五年，你会分别选哪些结果来评价？"],"action":"选一份地方预算报告中的就业项目，为增长、就业和分配各写一项可核对的指标。"},{"title":"为什么技术最先进的公司不一定最赚钱？","refs":[6,2],"week":10,"probes":["一家游戏引擎厂商率先把渲染速度翻倍，客户愿意多付多少钱？","若同行半年后免费提供相近功能，原厂商怎样收回研发支出？"],"action":"选两家同类软件公司，对照公开报价和研发支出，列出还缺哪些证据才能比较盈利。"},{"title":"为什么平台可能比内容生产者更有议价权？","refs":[6,4],"week":6,"probes":["一家发行平台提高抽成，独立工作室能带走多少愿意付费的玩家？","如果一款头部游戏宣布独家发行，平台和工作室各能承受多久谈判？"],"action":"查两家游戏平台公开的发行条款，列出同一款游戏迁移时必须重新争取的资源。"},{"title":"为什么部分企业能持续亏损多年？","refs":[0,6],"week":9,"probes":["一个订阅软件团队年费一次收齐，当年亏损时账上还可能有多少钱？","如果下一轮融资推迟半年，它靠现有资金能否按时发工资？"],"action":"从一家亏损企业年报摘出净利润、经营现金流和筹资现金流，解释现金余额变化。"},{"title":"为什么有些行业规模越大，利润率反而越低？","refs":[6,0],"week":3,"probes":["假设同城两家咖啡店同时开分店，新增顾客会从哪里来？","若两家都降价抢订单，需要多卖多少杯才能维持原来的利润？"],"action":"假设每杯成本八元、原价二十元，测算降价四元后维持原有毛利额所需的销量。"},{"title":"什么生意会随着时间推移越来越容易经营？","refs":[6,1],"week":12,"probes":["一家维修店接到第一百单时，哪些步骤可能比第一单更费时间？","若店主离开一个月，老顾客还会找这家店处理同样的问题吗？"],"action":"向一位熟悉的店主了解新客和老客各一单的获客时间、服务成本与售后负担。"},{"title":"如果 AI 替代一半劳动力，谁来支撑消费？","refs":[0,7],"week":4,"probes":["假设一座工厂裁掉一半员工，周边餐馆会怎样估算下月客流？","若产品售价也减半，哪些家庭仍能维持原来的消费数量？"],"action":"给一个虚构小镇编制两份家庭收支表，分别模拟工时减半和半数居民失业。"},{"title":"如果知识获取接近免费，教育的价值如何变化？","refs":[1,8],"week":1,"probes":["同一门编程课有免费录像和付费小班，你愿为什么差异付钱？","假设申请游戏策划岗位时不能写学历，你会怎样证明学习成果？"],"action":"挑同一主题的免费课和付费课，比较十二小时内可交付的作品与获得的反馈。"},{"title":"数字产品生产成本接近零，什么会更稀缺？","refs":[6,2],"week":11,"probes":["假如今晚有一千款免费新游戏，你会用什么方法选出第一款？","若商店撤下所有推荐榜，玩家会到哪里发现没听过的新作品？"],"action":"先预测五位朋友中几人靠熟人推荐选游戏，再询问他们上次下载的真实来源。"},{"title":"AI 提高生产效率，谁会拿走更多收益？","refs":[6,0],"week":2,"probes":["假设游戏工作室的美术成本减少十万元，下一轮发行报价会怎么变？","如果玩家支付相同价格，但更新频率翻倍，怎样衡量他们获得的收益？"],"action":"给一款游戏列两份降本后的收支表，分别模拟原价销售与降价促销，核算各方所得。"},{"title":"如果传统岗位减少，收入分配会怎样变化？","refs":[3,5],"week":7,"probes":["工作室改用自动化生产后，原员工、股东和外包方各会提出什么诉求？","若地方财政只能负担一项转岗计划，谁有资格决定受助顺序？"],"action":"假设有十万元转岗预算，写出两套分配规则，分别列出受益者与未覆盖的人。"}],chapters=[[{"title":"周六的四小时究竟值什么","text":"周六下午，你可以把一张旧地图改得更漂亮，也可以请三位新玩家来试玩。两项都要四小时。你给美术改造列了一张清单，发现素材已经买过，于是把成本写成零。这张清单漏掉了你自己的时间。\n\n选择美术改造，就放弃了这次观察新手如何迷路的机会。如果试玩还可以挪到周日，代价就变成周日被挤掉的那项安排。沿着日历追问下去，找到真正需要放弃的最佳可行选择，才能说清机会成本。已经支付且拿不回的素材费，不会因为你今天多画一笔而减少。\n\n打开日历，圈出本周唯一空闲的四小时。给每个选项补一句「做完后，我能少猜哪件事？」再试着删掉其中一个选项，看你最舍不得失去的具体结果是什么。把它记进你最终选择的那项工作的成本栏里。下周再看，你还会做同样的决定吗？"},{"title":"第四条路线能改变哪场战斗","text":"一张撤离地图原先只有一条路，狙击手守住桥头就能控制全局。新增渡船后，玩家有了绕行的可能。第三条路通向仓库，吸引一部分队伍提前分流。现在你准备再添一条山道。前三条路合起来多重要，解释不了山道值不值得做。\n\n估计边际收益时，可以先做一条只有灰色方块的临时路。让两组水平相近的队伍随机体验有山道和没有山道的版本。假设每组打了四十局，桥头遭遇从二十四局降到二十局。那么目前看到的差异是十个百分点。局数有限，别急着把差异全记在山道头上。尤其要留意两组人对旧地图的熟悉程度是否相近。\n\n还要查山道出口有没有变成新的埋伏点。给自己定个继续投入的条件，写明你愿意为减少多少次被迫交战，放弃几小时的其他开发工作。"},{"title":"省下的制作费流向哪里","text":"假设一款数字游戏原本需要十万元完成美术制作，新工具把它降到五万元。每多卖出一份游戏，团队仍要承担原有的分成和服务费用。这里下降的是做出第一份成品的投入。只看这笔节省，推不出零售价也会减半。\n\n一家已经签好发行合同的工作室，可能先把节省的钱留作下一轮开发费。半年后，若许多新团队也能进入同一市场，竞争就可能迫使大家降价、延长售后或丰富内容。若玩家发现新游戏仍靠同一个稀缺的推荐位，推广报价又可能上升。谁得到好处，还得看哪些环节难以替代。\n\n回到你的周末。如果招募玩家原本耗时三小时，现在只需一小时，空出的两小时能完成什么？列出刚好能让你改变选择的招募时长。这个临界点比笼统地说「效率提高了」更有用。"}],[{"title":"两张价签之间藏着什么","text":"午餐时，面馆把十六元的面和四元的饮料合卖十八元。晚上打开游戏，商店把两件标价各十元的外观合卖十八元。两家都便宜了两元，你可能会把它们归为同一种促销。先停一下，看看这两元是相对哪一种购买行为省下来的。\n\n原本打算两件都买的人，确实少花了两元。只想吃面的人若临时加购，实际多付了两元。还有一些顾客本来会去隔壁，现在整单都留在这家店。三种变化可以同时发生，单凭套餐销量很难知道营业额增加了多少。\n\n找两家售卖相似商品的店，记下单件总价、套餐价、有效时间和最显眼的位置。给自己补一个购买前的问题，假如套餐消失，我会原价买齐、只买一件，还是转身离开？保留这个答案，再看折扣。过一周回想一次，买回来的东西是否都真正用上了？"},{"title":"把两类顾客放进同一张账单","text":"两名玩家都喜欢搭配服装。小岚愿为帽子最多付十四元，为鞋付五元。小陆正好相反。假设他们对两件商品的评价可以直接相加，且拿到的价值高于价格就会购买。每件单卖十三元，两人各买一件，商店共收二十六元。\n\n现在保留单卖，再加一个十八元的套装。两人心里都觉得整套值十九元。单买喜欢的那件也只多得一元价值，两种方案打平，结局取决于他们怎样选择。若套装改为十七元，两人都会更倾向买套装，共付三十四元。即使打包没有节约一分钱，这个折扣也可能成立。\n\n换到面馆，提前装好的套餐还能缩短排队时间。把两类解释并排写下。假如两人都只喜欢帽子，原来的套装策略还有效吗？如果柜台不再排队，哪一种解释会先失去支撑？"},{"title":"怎样让两种解释分出胜负","text":"你猜咖啡店推出早餐组合，是为了减少早高峰取餐次数。朋友却认为，顾客对咖啡和面包的偏好不同，组合价能让更多人两样都买。两种说法都能解释眼前的海报。要向前走一步，需要找一处它们预期不同的变化。\n\n设想门店切换到自动取餐柜，单买两件和购买一份套餐占用的操作时间变得相同。如果节省工时很重要，组合折扣可能缩小。如果顾客偏好仍有差异，组合价依然可能保留。现实中更换设备也可能改变客流，所以最好再观察一家暂未更换设备的相似门店。\n\n你也可以从游戏商店入手。找一组可以一键购买的数字商品，记录套装折扣是否长期存在。它能帮助你质疑「所有套餐都靠省打包费赚钱」，但不能单独证明任何一家店的动机。"}],[{"title":"撤离口的四种结局","text":"背包里装着战利品，出口突然出现一名陌生人。你有两个动作，开火或停火。假设两人同时决定，无法先观察对方。把你的动作写在纸的左边，把对方的动作写在上方。每格先记你得到的分数，再记对方的分数。\n\n先试一套虚构的偏好。双双停火，各得三分。若只有一人开火，开火者拿走更多物资得四分，另一人空手离开得零分。若同时开火，两人都得消耗昂贵的药品，各得一分。这里的分数只表示各自对四种结局的排序，暂时不用于计算钱或快乐。\n\n现在换一个身份。假如你刚拿到稀有任务物品，只要安全离开就能完成任务，先开火却可能耽误时间。重新排列自己的四个结果。即使地图完全相同，玩家带进撤离口的目标也能改变这场博弈。试着用一句话向队友说明你的目标。"},{"title":"两个人都选对了，为何结局更差","text":"沿用一局相遇的假设。对方停火时，你开火得四分，停火得三分。对方开火时，你还击得一分，停火得零分。在这套排序里，无论对方做什么，开火都是你更偏好的选择。换到对面的座位，他也面对同样的比较。\n\n两人开火后各得一分。此时任何一方单独停火，自己的分数都会降到零。这个局面满足纳什均衡的条件。可要是两人都能停火，各自就能得到三分。谈论一个结果是否稳定，和谈论双方是否还有改进空间，需要分别回答。\n\n把故事换成两家在同一天推出新作的工作室。各自可以买更多广告，也可以维持原预算。先填一家公司在对手两种预算下的选择，再替对方填一次。找一格双方都不想独自改变的结果，看看它是否也是双方最喜欢的结果。如果每个格子都有人想改变自己的行动，也写下原因。"},{"title":"承诺要让哪一格发生变化","text":"两名陌生玩家可以按键喊出「别开火」，喊完却仍能立刻射击。如果背信能拿到额外物资，也不会留下记录，谨慎的玩家很难据此放下武器。承诺能否改变行为，取决于背信的代价和兑现的可信程度。\n\n试着给出口加一座双人闸门。双方都确认后，系统同时收起两人的武器，并在他们离场前维持锁定。只有一方确认时，武器照常可用，玩家也能取消等待。原本最令人担心的单方面缴械风险因此降低。不过，闸门外若有第三支队伍埋伏，等待又会带来新成本。\n\n把这条规则移到合作开发。两家工作室都怕交出素材后对方撤回承诺，可以先约定互相验收一小批素材，再扩大交付量。写清每一方最怕失去什么、谁能核实交付、出错时能收回多少。再想想，谁来承担双方共同验收的时间成本？"}],[{"title":"谁有权把选项摆上桌","text":"假设一个创作平台准备修改推荐规则。运营团队列出三个选项，创作者投票决定其一，技术团队负责上线。大家都在讨论哪一项最公平。一名小团队成员提出，可否保留旧规则再观察一个月？他发现投票页上根本没有这个选项。\n\n研究权力时，可以先追踪一个提议怎样走到表决。谁能发起讨论，谁决定哪些方案符合条件，谁能要求补充数据，谁可以推迟执行？掌握议程的人即使没有最后一票，也能影响参与者面对的选择。要判断这份影响有多大，还得看其他人能否要求重开议程。\n\n挑一项社区正在讨论的停车方案，依次写下提议者、筛选者、决定者、执行者和受影响的人。再找一个曾经被提出却没有进入最终名单的选项。查不到筛选过程时，先把这一栏标为未知。"},{"title":"同一套规则，三种公平标准","text":"假设社区活动室每周有十个晚间时段，却有二十个社团申请。有人主张先到先得，有人要求公开抽签，还有人希望优先安排去年一次都没有用过活动室的社团。三方都愿意使用「公平」这个词，背后想保护的东西却有差别。\n\n先到先得看重申请顺序，但有固定工作的人未必能及时打开系统。抽签可以给每个合格社团相同的机会，仍可能连续两年让同一批人落选。优先照顾过去的落选者有利于轮流使用，却需要可靠的历史记录。每一种选择都要面对另一种标准提出的质疑。\n\n把场景换成游戏测试名额。写下一句可以核对的描述，例如「上次开放后五分钟内名额已满」。再写一句你希望采用的分配原则。最后给反对你的人一次机会，说说什么证据会令他的主张更有说服力。"},{"title":"意见送到之后，还能追踪吗","text":"一款游戏准备调整交易限制，公告下有数千条留言。运营团队后来撤回其中一条限制，玩家把这视为评论区的胜利。不过，开发团队也可能在测试时发现了技术问题，或者早就计划分阶段推出。单凭留言早、改动晚，还无法知道变化经过哪条路径。\n\n更有信息量的材料包括初稿、正式征求意见的渠道、修改说明和最终文本。把同一条建议放进这些材料里比对。如果修改说明明确提到某个群体提出的问题，并解释了对应的改动，就比只看评论数量更接近决策过程。没有留下公开记录，也只能说暂时无从确认。\n\n挑一份你关心的公共服务调整方案。记下谁能反馈、截止到哪天、由谁答复、在哪里查看结果。试着替一位没有智能手机的人走完这个流程，看看他会在哪一步被挡住。"}],[{"title":"免费攻略由谁付出时间","text":"假设一张玩家共建的资源地图每天有一千人查看。一个人读取坐标，通常不会妨碍另一个人同时读取。地图一旦公开，维护者也很难只让贡献过资料的人看到更新。这两点使公开地图具备公共品的一些特征。地图标出的稀有宝箱却可能只能由一人取走，二者要分开分析。\n\n一次看起来简单的更新，可能需要跑图、截图、排查随机刷新、核对不同版本，最后还要处理争议。读者每人省下几分钟，维护者却在同一个晚上承担全部工作。只统计浏览量，很难判断它下周还能不能更新。\n\n打开一个你常用的共享资料库，数一数最近十次有效修改由多少人完成。把提交记录看不见的工作也列出来，例如验证报错和指导新人。再问一句，如果最活跃的那个人停更，哪块信息最先出问题？"},{"title":"明明人人受益，为何没人接手","text":"设想一份新版材料表需要一小时才能整理好。整理完之后，包括整理者在内的二十名队友每人能省五分钟。合计节约一百分钟，超过整理所需的六十分钟。可要是大家只关心自己节省的时间，又没有其他回报，任何一人独自承担整理都显得不划算。\n\n这时，一名需要反复带队的玩家可能站出来。他每周要用这份表二十次，自己就能省下一百分钟。组织中受益特别集中、同时有能力采取行动的人，即使其他成员继续旁观，也可能愿意提供共享成果。人数和行动能力之间还隔着利益分布与协调成本。\n\n换到小区议事。某项改造会显著影响门口几家商铺，却只给每户居民带来一点点便利。分别估计两边愿意花多少时间收集资料、出席会议。最后列出一个可能让居民更容易参与的安排。"},{"title":"让新维护者愿意再来一次","text":"攻略库里只有两名老玩家负责审核。你准备给每位投稿者公开署名，期待更多人加入。署名能把一种好处留给真正参与的人，但它也可能鼓励把一条完整修订拆成十次小提交。想知道激励是否有效，先约定什么成果值得计数。\n\n可以把一条经独立验证、能纠正过时信息的修改算作一次有效贡献。找两个活跃程度相近的栏目，经参与者同意，一个尝试自愿署名，另一个尝试轮值更新。先记录原先两周的数据，再观察试行期。遇到版本大改，单独标注突然增加的工作量。\n\n比较贡献人数、有效修改数、退回比例和审核总时长。若投稿翻倍，老玩家审核时间却变成三倍，瓶颈可能只是移到了下游。再追踪一次新人下个月是否回来，别让短暂的新鲜感替你作决定。"}],[{"title":"从一纸承诺追到一笔投入","text":"两座虚构的小镇都想吸引工坊。甲镇把摊位租期从一年延长到五年，约定租期内不会随意调整费用。乙镇仍然逐年协商。如果一台新设备需要三年才能收回投入，工坊会怎样看待这两份合同？先站到经营者的位置，想想能不能保留未来的经营收入。\n\n甲镇也许会出现更多长期投资。这个推断依赖几层条件，经营者知道新规则、相信它会兑现、确实能借到钱，而且设备很难搬走。任何一层缺失，写在纸上的期限变化都可能没有预期中的效果。如果设备搬迁十分方便，摊位租期的重要性也会降低。\n\n选一项现实中的制度变化，按时间记下公布日期、实施日期、第一批人的行为变化和较晚出现的经济结果。每一行附上证据。若投资早在新规之前就增加了，先查清人们是否提前得到了消息。"},{"title":"也许是新公路带来了订单","text":"继续想象刚刚延长租期的甲镇。三年过去，甲镇工坊购置的设备更多，用工人数也增加了。此时你发现，同一年还有一条公路通车，把货物运到港口的时间缩短了一半。原来那份关于租期的解释，现在多了一位竞争者。\n\n如果运输成本起主要作用，依赖大宗原料、经常外运成品的工坊可能率先扩张。若经营保障更重要，装修昂贵、迁移困难的门店即使只服务本地顾客，也可能增加投入。两种力量还可能互相增强，新增订单让设备有利可图，稳定租期让店主敢于下单。\n\n挑一个你熟悉的创作平台。它宣布延长分成保障后，创作者数量上升。同期有没有新流量入口、热门作品或制作工具上线？写出一个同样能解释增长的变化，并说出哪类创作者应该最先对它作出反应。"},{"title":"哪种观察会让你改口","text":"如果新公路和租期调整总在同一天发生，只对照甲镇前后两年的收入，两种解释很难分开。你可以去找第三座镇，看看有没有地方也接入了这条公路，却没有修改租约。还可以在甲镇内部比较需要续租的工坊和早已拥有铺面的工坊。\n\n找到对照之后，先查变化发生以前的走势。若两组店主过去几年就在以不同速度扩张，之后的差距可能延续了原有趋势。新公路也可能让附近城镇同时受益，或把邻镇的生意吸过来。记录这些影响，比给某一方贴上成功或失败的标签更有用。\n\n动笔补完这句话，「如果我发现某类店主在某段时间里没有增加投入，我就会降低对租期解释的信心。」接下来只选一份最值得补查的资料。让查证行动有机会推翻自己的原判断。"}],[{"title":"谁在争夺玩家的这半小时","text":"你打算做一款每局二十五分钟的双人合作游戏。列竞品时，你搜出几十款同题材作品。一位潜在玩家却说，他和朋友通常只有睡前半小时可以语音聊天，如果匹配和教学太慢，他们宁愿开着语音各自刷视频。这个回答改变了你寻找对手的方向。\n\n同行竞争者可能提供相似的玩法，替代品却可以用完全不同的方式满足同一个需要。要界定市场，可以追问谁付钱、什么时候用、希望完成什么、如果今天买不到会去做什么。同一个玩家周五晚上想和朋友放松，周日独处时却愿意钻研困难关卡，选择范围也会随之变化。\n\n约三位目标玩家回忆最近一次相似的真实经历。请他们讲清是哪天、和谁在一起、最后打开了什么。用答案写一条可以检验的承诺，例如「从发出邀请到第一次合作，控制在三分钟内」。"},{"title":"一份销量背后的五股力量","text":"设想你的游戏每卖一份收到三十元。已有同行打折，会压低玩家愿意接受的价格。新工具让更多工作室能快速进入，也可能抬高争夺曝光的成本。与此同时，免费的多人派对活动可以满足相同的社交需求，给你的售价划出另一道边界。\n\n再看交易两端。假如你依赖的联机服务只有一家供应商，临时提价时你要花多久才能迁移？如果主要收入来自一家批量采购游戏的订阅平台，对方能否用撤下推荐位来压低采购价？五力分析的用处，在于把这些压力落到收入、支出和谈判选择上。\n\n为自己的项目写五行，每行放一个真实参与者或替代方案，再写它能改变的数字。假设联机费每份多两元，一万份销量就会多出两万元成本。把这个数字同迁移服务所需的工时比较，决定先研究哪一个风险。"},{"title":"假如两周后就有人复刻玩法","text":"把你的核心机制写成一句话，再假设竞争者两周内就能做出相近版本。此时玩家回来，是因为朋友已经约好周五开局，因为每周都有值得讨论的新关卡，还是因为你的编辑器里存着他亲手做的地图？每一种理由对应不同的长期投入。\n\n先选一条最便宜的假设去试。如果你猜朋友间的约定很重要，可以暂时靠手工发邀请、安排两次小型挑战，观察第二次有多少队伍主动凑齐原班人马。记下每队需要你提醒几次。若你一停催促，活动就办不起来，未来的运营成本可能比原来估计的更高。\n\n再给实验设个上限。比如只投入两个周末，不做完整公会系统。事先写下什么样的重复参与值得继续，什么结果会让你转去打磨单人体验。即使项目停下，也保留招募方式、测试记录和玩家愿意回来的具体理由。"}],[{"title":"从一句扶持口号读到申报条件","text":"设想一条消息写着「鼓励数字创意产业发展，优秀展会可获支持」。你正在筹办一场独立游戏试玩会，第一反应是把这笔钱加进预算。先把消息拆开。它可能只说明政策方向，具体哪类活动可以申报、谁有资格递交材料、什么期间发生的费用算数，还要查看相关文件。\n\n拿一张纸分四行。第一行记主管部门和实际受理单位。第二行记谁能申请，尤其留意主办方与承办方的区别。第三行列允许计入的支出和凭证。第四行写下活动举办期、费用发生期和申报截止日。这几个时间未必重合。\n\n用一场虚构的展会演练。你的团队只租了展位，发票在代理公司名下。请找出哪两行需要优先核实。读现实材料时，把文件名称、公布日期和对应条款一起记下，遇到没写明的事项就留空。"},{"title":"四万元资助为何救不了开幕日","text":"假设一场展会要付八万元场租、四万元搭建费和两万元宣传费。虚构的资助方案只认可前两项支出，按核定金额的一半计算，最多四万元。即使所有申请条件都满足、十二万元全部通过核定，按比例算出的六万元仍要受上限约束。\n\n再把预算按日期展开。开幕前要付清十四万元，门票收入八万元在闭幕后才结算，资助还要更晚才能到账。如果没有其他收支，开幕前就要准备十四万元。最终拿到四万元资助，整场活动仍差两万元。若资助没有获批，缺口将是六万元。\n\n画三条时间线，分别假设足额拨付、只拨两万元和完全没有拨付。给每个时间点写下累计流入与流出。再把场地方愿意推迟收取的金额加进去，观察什么时候最缺现金，以及最终还要承担多少成本。"},{"title":"活动办成了，新增了多少价值","text":"假设某地支持了一场游戏展，主办方公布有两万人入场。你想知道这笔支持是否有效，需要先问政策希望改变什么。吸引外地游客、帮助小团队接触发行商、改善本地居民文化体验，对应的证据各不相同。总入场人数很难同时回答三件事。\n\n如果目标是让更多小团队参展，先估计没有支持时会有多少团队到场。假设这场展的小团队从四十家增到六十家，另一场规模相近、没有获得同类支持的展会从三十家增到四十二家。两边增量相差八家。这是值得追查的线索，尚不足以直接归因。\n\n再查两场展原先的增长趋势、档期、交通和展位报价。若同期有头部发行商只参加了第一场，它也会吸引更多团队。写出一个可能高估政策效果的原因，再写出一个可能低估效果的原因。"}],[{"title":"第一印象替你回答了什么","text":"一支预告片有漂亮的手绘场景，最后十秒还展示了让人意外的战斗机制。有人问你，游戏上线后三十天能卖到一万份吗？你几乎立刻想到「七成」。这个数字里，可能有一部分来自你对画面的喜欢，也有一部分来自你刚看到的几条热烈评论。\n\n直觉善于迅速组织一个连贯的故事。遇到难回答的问题时，人也可能顺手回答一个更容易的问题，例如「我愿不愿意转发这支预告片？」转发意愿与购买行为可能有关，但中间还隔着售价、设备要求、发售时机和实际体验。\n\n下次看预告片，先关掉评论，独立写下判断、概率和最打动你的一个画面。再写一条可能使销售不及预期的理由。等看过试玩反馈后，再保存一版判断。保留最初那句话，日后你才有机会分辨自己当时真正知道什么。"},{"title":"把没有上榜的游戏也算进去","text":"你搜集了十款公开庆祝销量的独立游戏，八款在首月达到一万份。拿这个比例预测下一款游戏，会遇到一个麻烦。没有达到目标的团队，可能更少发布销量消息。你观察到的是愿意公布成绩的那一批作品，无法直接代表整个发行期。\n\n换一种方式，先列出同平台、同品类、价格接近、同一季度发售的全部作品。假设共四十款，能确认十二款达到目标、十八款未达到，另十款缺少资料。若缺失的作品全未达标，比例是三成。若全部达标，则是五成半。这个范围比随意补上一个平均值更诚实。\n\n给自己的参照组写一条事先确定的筛选规则。若删去一款大制作，记下理由，别等看到销量才决定是否剔除。再换一个相邻发行期重算一次，看判断对分组方式有多敏感。"},{"title":"新消息值得你改多少","text":"你根据同类项目的记录，估计一款新作达到销售目标的机会约为四成。随后连续看到三条好消息，媒体报道试玩排长队，主播转发了现场照片，制作人又分享了那篇报道。看似有三次印证，追到源头，可能都来自同一张照片。\n\n先问这条证据在两种结果下出现的机会。若最后卖得好的作品常常排队，卖得一般的作品因为展台只有两台机器也常排队，那么这条消息区分两者的能力就很有限。若另有一批首次接触游戏的玩家在一周后主动回访，这可能提供不同角度的信息。\n\n把近期让你兴奋的一条新闻拆成三栏，记下原始观察、转述来源和仍然未知的条件。再问自己，如果先看到负面消息、最后才看到这条新闻，结论会不会不同？记录你愿意调整概率的幅度和理由。"}],[{"title":"给未来的自己一张判定单","text":"「下个月大家会更喜欢我的游戏」是一句愿望。把它变成可以核对的问题，先决定什么行为代表喜欢。是第一次启动、主动推荐，还是过几天又回来玩？定义不同，团队接下来要改的地方也会跟着变。\n\n试写一条判定规则。下个月第一周登记的前五十名新测试者中，是否至少有十五人在首次游玩后的第七个自然日再次启动游戏？统一按北京时间计算，用去重后的测试账号统计，排除团队内部账号。第七天没有回访，与统计系统当天故障导致记录丢失，需要分别处理。\n\n约定核对日和异常情况。如果整周招不到五十人，这道题就按事先约定作废，同时把招募不足另记为一次发现。把规则交给一位没有参与设计的同事，让他独立判断几个边界案例。两人答案不同的地方，就是还需要改写的地方。"},{"title":"从六次记录走到这一次判断","text":"假设工作室过去六次公开测试中，有三次达到事先设定的回访目标。面对下一次测试，你可以先把三除以六得到的五成作为比较基准。它提供一个明确的起点。六次记录毕竟很少，如果旧测试都面向资深玩家，本次却面向新手，还要考虑可比性。\n\n这次团队缩短了教学流程，先前的小范围试验也显示，完成第一局的人变多了。这是支持上调概率的理由。不过，第一局结束后能否找到朋友继续玩仍然未知。先写下为什么教学改善可能影响七天后的回访，再决定愿意把五成调到多少。\n\n把基准、个人预测、最强支持证据和最强反对证据分别记下。若你最后填了六成，再补一句什么新情况会让你回到五成。以后看到结果时，同时检验这次调整的方向和依据。"},{"title":"一次猜中能说明多少","text":"两道测试题，你都给出八成概率，最终一件发生、一件没有发生。把发生记为一，未发生记为零，用概率减去实际结果，再把差值平方。两道题的误差分别是零点零四和零点六四，平均为零点三四。越有把握却越偏离结果，代价就越大。\n\n假如比较基准两次都给五成，它的平均误差是零点二五。在这两道题上，基准表现更好。样本只有两次，很难说明你一直过度自信。下一步可以积累更多类似预测，把给出七成到八成概率的题放在一起，看看最终发生的比例是否接近这一组的平均预测。\n\n打开复盘记录，只挑已经有明确结果、双方都给过概率的同一批题。把延期和作废单独列出。找一道误差最大的题，写下一条下次愿意执行的变化，例如先核实三条消息是否来自同一个来源。"}]];
+const paths={
+book:'M3 5Q8 3 12 7Q16 3 21 5V20Q16 18 12 21Q8 18 3 20Z M12 7V21',
+home:'M4 11a8 8 0 0 1 16 0M2 14H22M6 18H18M10 21H14M12 1V2',
+shelf:'M3 4H7V21H3ZM10 4H13V21H10ZM16 5L19 4L23 20L20 21Z',
+questions:'M4 3H20Q22 3 22 5V16Q22 18 20 18H10L4 22V18Q2 18 2 16V5Q2 3 4 3ZM9.5 8Q9.8 5.8 12 5.8C15.5 5.8 15.4 9 13.2 10Q12 10.5 12 11.7M12 14.5h.1',
+lab:'M8 3H16M10 3V10L3.8 19Q3 21 5.5 21H18.5Q21 21 20.2 19L14 10V3M7.5 14.5Q10 13 12 14.5T16.5 14.5',
+growth:'M12 22V14Q11 5 22 4Q23 14 12 14M12 18Q12 8 2 9Q2 18 12 18M7 22H17',
+cal:'M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5M3 10H21M8 3V7M16 3V7M8 14H10M14 14H16M8 17H10',
+pen:'M4 16L17 3Q18 2 20 4T21 7L8 20L3 21ZM15 5L19 9M12 21H21',check:'M5 12L10 17L20 6',flag:'M5 4Q5 3 6 3H18Q19 3 19 4V21L12 16L5 21Z',
+clock:'M21 12A9 9 0 1 0 3 12A9 9 0 1 0 21 12M12 7V12L15 14',
+lock:'M6 10H18Q20 10 20 12V19Q20 21 18 21H6Q4 21 4 19V12Q4 10 6 10ZM8 10V7A4 4 0 1 1 16 7V10M12 14V17',
+log:'M5 3H19Q20 3 20 5V19Q20 21 19 21H5ZM9 3V21M12 9H17M12 13H16',
+mark:'M4 17L10 10L14 14L21 6M4 21H21M4 4V17',
+};
+const icon=(k,w=21)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const repeat=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('');
+function hills(){
+ let rand=4321; const random=()=>((rand=rand*16807%2147483647)/2147483647);
+ const ridge=(points,c,j,trees)=>{let d='M0 323',fir='';
+ for(let i=0;i<points.length-1;i++){const [x,y]=points[i],[a,b]=points[i+1];for(let k=0;k<a-x;k+=2){const h=y+(b-y)*k/(a-x)+j*(random()-.5)+j*.35*Math.sin(k*.37);d+='L'+(x+k)+' '+h.toFixed(1);if(trees&&random()<.37&&x+k>300){let m=(3+random()*14)*trees;fir+=`<path d="M${x+k} ${h+3}l${m*.18} -${m+3} l${m*.18} ${m+4}Z"/>`}}}return `<g fill="${c}"><path d="${d} L640 320Z"/>${fir}</g>`};
+ return `<svg class="land" viewBox="0 0 640 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2=".9" y2=".4"><stop stop-color="#184c43"/><stop offset=".58" stop-color="#3a7666"/><stop offset="1" stop-color="#acc5a3"/></linearGradient><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#d9d7a7"/><stop offset="1" stop-color="#539585"/></linearGradient></defs><rect width="640" height="320" fill="url(#sky)"/><circle cx="541" cy="79" r="33" fill="#f6da9a"/><circle cx="541" cy="79" r="41" fill="none" stroke="#f7db9c" opacity=".29"/>
+ ${ridge([[0,200],[187,132],[265,152],[331,89],[361,110],[403,72],[427,97],[447,112],[465,110],[487,137],[535,126],[566,133],[614,82],[641,110]],'#729c86',4,0)}
+ ${ridge([[0,194],[239,156],[296,143],[317,127],[355,156],[394,132],[432,151],[463,182],[509,148],[541,154],[579,106],[589,113],[641,72]],'#4d8877',3,0)}
+ ${ridge([[0,220],[238,184],[270,151],[299,152],[361,178],[391,166],[421,183],[448,192],[490,202],[539,161],[566,151],[580,153],[636,124],[641,119]],'#2f6f62',3,.47)}
+ <path d="M0 192H640V320H0Z" fill="url(#fog)"/>
+ ${repeat(95,k=>`<path d="M${160+random()*470} ${193+random()*113}h${random()*64+3}" stroke="${k%2?'#f6e4b1':'#287163'}" opacity=".3" stroke-width="${random()+.2}"/>`)}
+ <path fill="#205d50" d="M640 146L581 161L552 185L511 193L473 198L568 202L640 210Z"/>
+ <g transform="translate(565 142)" fill="#103e35"><path d="M-3 28V-4H3V28ZM-9 30L-7 10H7L9 30ZM0 -28L1 -13H-1Z"/>${repeat(4,k=>`<path transform="translate(0,${-12+k*9}) scale(${.62+k*.15})" d="M0 -8Q6 1 16 0L12 3H-12L-16 0Q-6 1 0 -8Z"/><path d="M-5 ${-10+k*9}h10v7h-10Z"/>`)}</g>
+ <g stroke="#133f36" stroke-width="1.8" fill="none"><path d="M444 63q6 -1 8 4q2 -7 9 -7M462 48q4 -1 6 3q2 -5 6 -5M436 45q4 -1 5 2q1 -4 5 -5"/></g>
+ <path d="M454 239q17 3 37 -1l-7 6h-23zM473 237l1 -26l11 24Z" fill="#17443a"/>
+ ${ridge([[0,185],[232,179],[278,204],[310,192],[340,204],[375,232],[401,238],[426,257],[484,276],[522,321],[641,322]],'#1e5a4f',4,.76)}
+ ${ridge([[0,251],[196,225],[250,217],[285,201],[309,220],[320,225],[349,264],[393,282],[416,323],[481,329],[537,281],[589,255],[606,217],[641,197]],'#123f39',5,1.32)}
+ </svg>`
+}
+const colors=[['#174d42','#efc57e','#fff0d2'],['#d58b40','#fff0cb','#261f1a'],['#345977','#dae5dd','#fffceb'],['#932f25','#dfa168','#fff2d8'],['#d5c6a4','#99482f','#233c34'],['#3a4035','#f0b875','#fff7e2'],['#b34b2c','#f9d698','#fff3d4'],['#214951','#a0ccba','#fff8d7'],['#efdbb6','#a84b35','#293c3e'],['#42576b','#ebca81','#fff8e8']];
+function cover(i){const [bg,fg,ink]=colors[i],b=books[i];let motifs=[
+ ()=>repeat(12,k=>`<path d="M-10 ${95-k*3}Q${90-k*3} 81 110 ${k*7}" />`),
+ ()=>repeat(4,k=>`<circle r="${18-k*2}" cx="${20+k*20}" cy="${55-k*8}" fill="currentColor" opacity="${.35+.2*k}"/>`),
+ ()=>repeat(7,k=>`<rect x="${8+k*5}" y="${19+k*3}" width="${78-k*9}" height="${75-k*7}" transform="rotate(${k*7} 50 58)"/>`),
+ ()=>repeat(9,k=>`<path d="M${13+k*10} 86v-${46+18*Math.sin(Math.PI*k/8)}" stroke-width="5"/>`)+'<path d="M6 33L53 11L99 33ZM8 83h90" stroke-width="2"/>',
+ ()=>repeat(8,k=>repeat(6,j=>`<circle cx="${10+k*12}" cy="${18+j*12}" r="${2.2+((j+k)%4)*.6}" fill="currentColor"/>`)),
+ ()=>repeat(11,k=>`<path d="M${k*9} 88l10 -55 12 ${40-k*4} 25 -25 24 47" opacity="${.26+.06*k}"/>`),
+ ()=>repeat(10,k=>`<path d="M0 ${83-k*4}L${35+k*5} ${15+k*3}L100 ${76-k*2}"/>`),
+ ()=>repeat(7,k=>`<path d="M0 ${55+k*7}q22 -${k*4} 45 -${20+k*4}L78 ${38+k*6} L110 ${9+k*8}" stroke-width="2"/>`),
+ ()=>repeat(10,k=>`<circle cx="${38+k*3}" cy="43" r="${14+k*2}"/>`),
+ ()=>repeat(22,k=>`<path d="M9 66L${84+12*Math.sin(k)} ${12+k*3.5}"/>`)+'<circle cx="75" cy="31" r="12" fill="currentColor"/>'
+ ];return `<span class="cover" aria-hidden="true" style="--bg:${bg};--fg:${fg};--papertext:${ink}"><strong class="${b.title.length>6?'long':''}">${(['经济学原理','牛奶可乐<br>经济学','博弈论<br>与生活','政治学','集体行动<br>的逻辑','国家为什么<br>会失败','竞争战略','置身事内','思考，<br>快与慢','超预测'])[i]}</strong><small>知行录　/　${num(i+1)}</small><svg class="art" viewBox="0 0 100 84" fill="none" stroke="currentColor" stroke-width=".85">${motifs[i]()}</svg></span>`}
+
+let key;
+const tabs=['今日','书架','问题库','实验室','成长'],icons=['home','shelf','questions','lab','growth'],topics=['财富与经济','权力与政治','商业与竞争','AI 与未来社会'],states=['待读','在读','已读','重读'];
+const init=()=>({...fresh(),booknotes:Array(10).fill(''),states:Array(10).fill(0),read:Array(10).fill(0),fav:[],answers:Array(20).fill(''),history:Array.from({length:20},()=>[]),studied:Array(12).fill(false),log:[],pin:18,reflection:"",progress:Array(10).fill(0),locations:Array(10).fill(null)});
+let db=init(),page='today',index=0,tab=0,timer,filter=0,group=-1,search='',queue=[],mode=2,problemSource=null,storage=true;
+const locations=['today','books','questions','lab','growth'];
+function showAlert(t){$('#alert').hidden=false;$('#alert').textContent=t}
+function loadStudy(){try{const cached=localStorage.getItem(key);if(cached){const result=JSON.parse(cached);if(valid(result))db={...init(),...result};else throw Error()}}catch{storage=false;showAlert('浏览器未能读取记录，当前为临时模式。离开前请在「成长」页导出备份。')}}
+function msg(s){$('#flash').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#flash').textContent='',2300)}
+function save(){if(!storage)return false;try{localStorage.setItem(key,JSON.stringify(db));Sync.changed();$('#alert').hidden=true;return true}catch{showAlert('保存失败，离开前请先导出备份。');return false}}
+function backup(data=db,suffix='学习记录'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'zhixing-v1',data},null,2)],{type:'application/json'}));a.download='知行录-'+suffix+'-'+date()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3500)}
+$('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{const z=JSON.parse(await f.text());let obj=z.kind==='zhixing-v1'?z.data:validate(z)?Object.assign(init(),Object.fromEntries(['notes','done','week','pred','dec','draft','memo'].map(k=>[k,z[k]]))):null;
+if(!obj||!valid(obj))throw Error();
+if(!confirm('将用备份中的 '+obj.done.length+' 周进度、'+obj.pred.length+' 条预测、'+obj.dec.length+' 个决策等全部记录替换当前学习数据，联网后会同步到其他设备。请先导出需要保留的内容，确认恢复？'))return;
+db={...init(),...obj};storage=true;const ok=save();jump(0);msg(ok?'备份已恢复':'仅临时载入')}catch{msg('无法识别此备份，现有记录未改变')}};
+const btn=(title,js,cl='flat',rest='')=>`<button type="button" class="${cl}" onclick="${js}" ${rest}>${title}</button>`;
+const panel=s=>`<div class="panel">${s}</div>`;
+const section=(t,tail='')=>`<div class="spread section"><h2>${t}</h2>${tail}</div>`;
+const head=(title,sub,tail='')=>`<div class="head"><div class="spread"><h1>${title}</h1>${tail}</div>${sub?'<p class="desc">'+sub+'</p>':''}</div>`;
+const badge=(s,c='')=>`<span class="pill ${c}">${s}</span>`;
+const tick=yes=>`<span class="ring ${yes?'checked':''}">${yes?icon('check',15):''}</span>`;
+const detail=(a,t)=>`<span class="content"><span class="entry">${a}</span><span class="meta">${t}</span></span>`;
+const item=(t,sub,ico,fn,end='',k=0)=>btn(`<span class="medal tint${k}">${icons.includes(ico)||paths[ico]?icon(ico):ico}</span>${detail(t,sub)}${end}`,fn,'item');
+const noteArea=(s,i,title,placeholder)=>`<label>${title}<textarea rows="4" oninput="db.${s}[${i}]=this.value;this.parentElement.nextElementSibling.textContent=save()?'已暂存于本机':'临时草稿'" placeholder="${placeholder}">${esc(db[s][i])}</textarea></label><div class="meta">${db[s][i]?'已有本机记录':'输入后自动暂存'}</div>`;
+const back=()=>btn('返回'+(queue.at(-1)?.label||''),'prevPage()','flat pageback');
+const labels={today:'今日',books:'书架',plan:'学习计划',lesson:'课程',questions:'问题库',question:'问题',essay:'研读',book:'导读',growth:'成长',lab:'实验室'};
+function switchPage(p,n=0){if(p===page&&n===index){window.scrollTo(0,0);return}queue.push({p:page,n:index,label:labels[page],top:scrollY,tab,mode});if(queue.length>40)queue.shift();page=p;index=n;display()}
+function prevPage(){const old=queue.pop();if(!old)return jump(0);page=old.p;index=old.n;mode=old.mode;tab=old.tab;display(old.top)}
+function jump(n){tab=n;page=locations[n];index=0;queue=[];if(n===1)filter=0;if(n===2){group=-1;search=''}if(n===3)mode=2;display()}
+function go(i){if(i===0)return jump(0);if(page!=='lab'){queue.push({p:page,n:index,label:labels[page],top:scrollY,tab,mode})}tab=3;page='lab';mode=i;display()}
+function redraw(){display(scrollY)}
+function display(y=0){
+ if(page==='question'||page==='questions')tab=2;else if(page==='essay'||page==='book'||page==='books')tab=1;else if(page==='lesson'||page==='plan'||page==='today')tab=0;
+ $('nav').innerHTML=tabs.map((t,i)=>btn(icon(icons[i],22)+t,'jump('+i+')','',i===tab?'aria-current="page"':'')).join('');
+ const pageFn={today:home,plan:plan,lesson:lesson,books:shelf,book:bookView,essay:essayView,questions:questionList,question:questionView,lab:laboratory,growth:growth}[page];
+ $('#main').innerHTML=pageFn()+'<div class="stamp">'+icon('lock',14)+'<span data-sync-label></span>'+'</div>';window.scrollTo(0,y);Sync.paint();
+}
+const readingStep=[0,1,0,0,2,0,1,1,0,1,0,2];
+const mainB=[0,0,2,1,0,3,4,7,6,6,9,8],mainQ=[16,18,13,4,1,11,5,7,12,10,17,14];
+const blurbs=['把有限的时间留给最重要的选择。','算一算，降本之后的回本门槛。','把对手的选择放进你的计划。','分清价格上涨与实际增长。','沿着资金流向，追踪一次政策变化。','找到能改变规则的人。','谁愿意为共同利益付出时间？','从政策原文追到实际拨款。','沿着一笔交易，读懂三张报表。','从年报看懂收入从哪里来。','用一个明确的结果检验你的判断。','给自己的下一个选择写一份备忘录。'];
+function oneBook(i){const b=books[i];return btn(`<span class="mini">${cover(i)}</span>${detail('《'+b.title+'》',b.topic+' · '+states[db.states[i]])}`,'switchPage(\'book\','+i+')','item')}
+function oneQ(i){const q=qs[i],fav=db.fav.includes(i),versions=db.history[i].length;
+return `<div class="qrow">${btn('<span class="num">'+num(i+1)+'</span>'+detail(q.title,topics[Math.floor(i/5)]+' · '+(versions?'已记 '+versions+' 版':db.answers[i]?'草稿':'第 '+q.week+' 周')),"switchPage('question',"+i+")",'qlink')}${btn(icon('flag',20),'toggleFav('+i+')','pin '+(fav?'yes':''),'aria-pressed="'+fav+'" aria-label="'+(fav?'取消收藏':'收藏')+q.title+'"')}</div>`}
+function home(){
+ const i=db.week,w=course[i],b=mainB[i],q=mainQ[i],status=[db.studied[i],!!db.history[q].length,db.done.includes(i)],done=status.filter(Boolean).length;
+ const tomorrow=db.notes[i]||done?'继续研习':'开始研习',dd=date().split('-'),day='日一二三四五六'[new Date(date()+'T00:00:00Z').getUTCDay()];
+ const dueN=db.pred.filter(v=>v.y===null&&v.due<=date()).length,dueD=db.dec.filter(v=>!v.closed&&v.due<=date()).length;
+ return `<div class="spread introline"><span>${+dd[1]} 月 ${+dd[2]} 日　星期${day}</span><span>已完成 ${db.done.length} / 12 周</span></div>
+ <section class="mast">${hills()}<div class="tag">第 ${num(i+1)} 周　/　${w[1]}</div><h1>${w[2]}</h1><p class="intro">${blurbs[i]}</p><div class="row">${btn((db.done.includes(i)?'回顾本周':tomorrow),"switchPage('lesson',"+i+")",'start')}<span class="underhero">${w[0]}</span></div></section>
+ <div class="homegrid"><section>${section('本周三件事',badge(done+' / 3'))}
+ ${panel(item('读《'+books[b].title+'》',books[b].steps[readingStep[i]].name+' · 本周阅读任务','book',"switchPage('book',"+b+")",tick(status[0]),0)+item('思考一个问题',qs[q].title,'questions',"switchPage('question',"+q+")",tick(status[1]),1)+item('写下本周结论',w[0]+' · 完成练习与回看','pen',"switchPage('lesson',"+i+")",tick(status[2]),2))}
+ </section><section>${dueN+dueD?section('到期复盘')+panel(item('有 '+(dueN+dueD)+' 条记录待复盘','核对原来的判断和现在的结果','clock','go('+(dueN?2:3)+')')):''}
+ ${section('长期追问',btn('全部问题','jump(2)'))}
+ <div class="panel focusbox"><button class="stem" onclick="switchPage('question',${db.pin})"><span class="quote">${topics[Math.floor(db.pin/5)]}　·　${num(db.pin+1)}</span><h2>${qs[db.pin].title}</h2><span class="meta">${icon('pen',16)} ${db.history[db.pin].length?'回看 '+db.history[db.pin].length+' 版判断':'记录第一版观点'}</span></button></div>
+ </section></div>`
+}
+
+function examples(){const data=[163,193,209,206,183,205];return '<div class="hero"><div class="tag">实地材料　/　从规则到结果</div><h1>读懂一条政策，做一次可检验的预测</h1><p>第一个案例练习决策，第二个练习判断。历史练习与正式预测分别保存。</p></div><div class="two"><article class="box"><div class="tag">01　/　政策与商业</div><h2>活动能拿补贴，是否值得做？</h2><p>深圳 2026 年数字创意产业扶持规程第八条要求，申报单位须为主办方或有承办权，项目须在深圳举办，并在申报通知发布前一个年度内完成。另有规模、类别等条件。</p>'+links('rule apply notice')+'<div class="call"><b>先读第八条，再做预算</b><p>假设全部支出符合资助范围，且其余条件均满足。输入活动投入，比较资助上限和活动前需要准备的现金。</p><label>假设投入（万元）<input id="cost" type="number" min="0" max="1000000" step="any" value="200" oninput="calc()"></label><div id="answer" aria-live="polite">'+costs(200)+'</div></div><p>仅按“不超过投入的 30%、最高 500 万元”计算上限。若没有其他资金来源且费用均需预付，举办时仍须准备全部投入。此为历史规则练习。</p><details><summary>政策、商业和经济各问一次</summary><p>谁有权申报，谁被门槛挡在外面？没有资助时，门票和赞助能否覆盖成本？如果没有这项政策，活动本来会不会举办？</p><p>申报通知证明申报环节，拟资助公示证明拟资助阶段。要说政策创造了额外活动，还需找条件相近、未受支持项目对照，并考虑入选差异。</p></details><button class="primary" onclick="go(3)">用这个思路写一条决策</button></article><article class="box"><div class="tag">02　/　预测与核验</div><h2>12 月国产游戏审批会达到 200 条吗？</h2><p>先看 2026 年 6 至 11 月的国产网络游戏审批名单，点击月份可逐一核对。只数该月官方国产名单的条目，进口和变更等其他栏目不计入。</p><table><thead><tr><th>2026 年</th><th>名单条目</th><th>达到 200 条</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td><a href="'+rootURL+monthly[i]+'" target="_blank" rel="noopener noreferrer">'+(i+6)+' 月</a></td><td>'+v+'</td><td>'+(v>=200?'是':'否')+'</td></tr>').join('')+'</tbody></table><div class="call"><b>朴素基准　3 / 6 = 50%</b><p>预先固定 6 个月的窗口。若只取最近 3 个月，结果会变成 2 / 3。选择窗口的理由必须写在看到结果之前。</p></div><p>以国家新闻出版署对应月份首次公示为准。未发布时保持待定。条目数无法告诉你申请总量、实际发行量或政策松紧。</p>'+links('nppa')+'<button class="primary" onclick="sample()">载入第一个预测草稿</button><p class="quiet spacer">先查是否已公布。若已知答案，只做回看练习，或换至尚未公布的月份，重算基准。</p></article></div>'}
+function costs(n){return '<div class="spread spacer"><span>资助上限</span><b>'+Math.min(n*.3,500).toFixed(2)+' 万元</b></div><div class="spread"><span>若未收到资助，需自筹</span><b>'+n.toFixed(2)+' 万元</b></div>'}
+function calc(){const v=$('#cost');$('#answer').innerHTML=v.value&&v.validity.valid?costs(+v.value):'请输入 0 至 100 万之间的数字，单位为万元。'}
+function sample(){if(Object.values(db.draft).some(Boolean)&&!confirm('替换当前未提交的预测草稿？已登记的记录不受影响。'))return;db.draft={title:'2026 年 12 月份国产网络游戏审批信息的名单条目是否至少有 200 条？',due:'2027-01-07',base:'50',baseWhy:'过去六个月（2026 年 6—11 月）有 3 个月达到 200 条。固定取前六个月同一事件发生的频率。',source:rootURL+'　按标题对应月份首次公布的国产名单逐条统计，只计该表，排除其他栏目。未发布则保持待定。'};save();go(2)}
+const fld=(name,text,value='',ph='',kind='text',extra='')=>'<label>'+text+(kind==='area'?'<textarea class="tight" required name="'+name+'" placeholder="'+esc(ph)+'">'+esc(value)+'</textarea>':'<input required name="'+name+'" type="'+kind+'" value="'+esc(value)+'" placeholder="'+esc(ph)+'" '+extra+'>')+'</label>';
+function read(f){return Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,v.trim()]))}
+function cache(f,k){const rel=db[k].rel;db[k]=Object.fromEntries(new FormData(f));if(rel!==undefined)db[k].rel=rel;save()}
+function ready(o){if(Object.values(o).some(x=>!x)){msg('请补全内容，不能只填空格。');return false}return true}
+function pushP(f){const o=read(f);if(!ready(o))return false;if(o.due<date()){msg('复查日期已过，请更换题目和日期。');return false}if(db.pred.some(a=>a.title===o.title&&a.y!=='void')){msg('同一题已登记，请避免重复计分。');return false}delete o.check;db.pred.unshift({...o,link:db.draft.rel==null?null:Number(db.draft.rel),at:now(),p:+o.p,base:+o.base,y:null});db.draft={};save();go(2);msg('初始预测已锁定，到期后请手动核对。');return false}
+const score=(p,y)=>(p/100-y)**2;
+function stat(k,v){return '<div class="stat"><small>'+k+'</small><strong>'+v+'</strong></div>'}
+function forecast(){const a=db.pred.filter(v=>v.y===0||v.y===1),n=a.length,d=db.draft,m=k=>n?fixed(a.reduce((s,v)=>s+score(v[k],v.y),0)/n):'—',p=(k,s,ph)=>fld(k,s,d[k],ph,'number','min="0" max="100" step="any"'),w=db.pred.filter(v=>v.y===null),e=db.pred.filter(v=>v.y!==null);
+return '<div class="spread"><h1>预测与复盘</h1><button onclick="sample()">载入游戏审批题</button></div><div class="statrow">'+stat('已计分',n)+stat('待复查 / 其中到期',w.length+' / '+w.filter(v=>v.due<=date()).length)+stat('我的平均误差',m('p'))+stat('基准平均误差',m('base'))+'</div><details><summary>误差怎么读？越接近 0 越好</summary><p>每题用二元 Brier 评分，取（预测概率 − 结果）²。发生记 1，未发生记 0，概率用 0 到 1 的小数。若预测为 70%，发生得 0.09，未发生得 0.49。基准为 50% 时两种结果都得 0.25。</p><p>只比较同一批已结算的预测。待定和作废题不算。单次输赢含有运气，多次同类观察后再看报 70% 的事是否大约七成发生。总平均易受题目难度影响。</p>'+links('score')+'</details><details class="box" '+(Object.keys(d).length||!db.pred.length?'open':'')+'><summary>＋　登记一条新预测</summary><form id="pf" oninput="cache(this,\'draft\')" onsubmit="return pushP(this)">'+fld('title','事件 · 最终能明确回答是或否',d.title,'明确月份、样本、单位和阈值','area')+'<div class="two">'+fld('due','计划复查日',d.due||date(14),'','date','min="'+date()+'"')+p('base','基准概率（%）','如 50')+'</div>'+fld('baseWhy','基准是怎么得到的？',d.baseWhy,'同类历史样本中有几次发生？','area')+fld('source','核对来源、判定规则和缺失处理',d.source,'填写原文地址或可复查的记录，明确使用首发还是修订值','area')+p('p','你的概率（%）','0 到 100，可以与基准相同')+fld('reason','哪些证据让你保留或调整基准？',d.reason,'没有可靠的额外证据也可以直说','area')+fld('counter','最有力的反对理由是什么？',d.counter,'哪些事实会让你改变判断？','area')+'<label><input type="checkbox" required name="check">我尚未看到结果，已核对事件与基准的口径。</label><button class="primary formend">锁定初始预测</button></form></details><h2>待核对的预测</h2>'+(w.length?w.sort((x,y)=>x.due.localeCompare(y.due)).map(v=>predCard(v,db.pred.indexOf(v))).join(''):'<p class="empty">没有待核对的记录。先写下一个可能会错的判断。</p>')+(e.length?'<h2 class="spacer">已复盘与作废</h2>'+e.map(v=>predCard(v,db.pred.indexOf(v))).join(''):'')}
+const para=(key,val)=>'<p class="copy"><b>'+key+'　</b>'+esc(val)+'</p>';
+function predCard(v,i){let pending=v.y===null,voided=v.y==='void';return '<article class="box"><div class="spread"><span class="pill '+(pending&&v.due<=date()?'warm':'')+'">'+(pending?(v.due<=date()?'已到复查日':'待公布'):voided?'作废 · 未计分':v.y?'已发生':'未发生')+'</span><small>'+esc(v.at)+' 登记　/　'+esc(v.due)+' 复查</small></div><h2 class="copy spacer">'+esc(v.title)+'</h2>'+(v.link!=null?btn('回看原问题',`switchPage('question',${v.link})`,'flat'):'')+'<p>我的概率 <b>'+v.p+'%</b>　基准 <b>'+v.base+'%</b></p><details><summary>查看登记时的依据</summary>'+para('基准',v.baseWhy)+para('判定',v.source)+para('依据',v.reason)+para('反方',v.counter)+'</details>'+(pending?'<details><summary>结果已公布，开始复盘</summary><form onsubmit="return finishP(this,'+i+')"><label>观察结果<select name="y" required><option value="">尚未公布请保持待定</option><option value="1">是 · 事件发生</option><option value="0">否 · 事件未发生</option><option value="void">口径失效 · 作废并说明理由</option></select></label>'+fld('evidence','实际数值、公布日期和原文','', '若作废，说明原判定规则为何无法使用','area')+fld('review','复盘与下一步','','哪条推理错了？下次只改哪一条规则？','area')+'<button class="primary formend">确认结算</button></form></details>':(voided?'':'<div class="call">我的误差 <b>'+fixed(score(v.p,v.y))+'</b>　基准误差 <b>'+fixed(score(v.base,v.y))+'</b></div>')+para('核验',v.evidence)+para('复盘',v.review)+'<small>'+esc(v.finish)+' 结算</small><div><button class="formend" onclick="reopen('+i+')">纠正结算</button></div>')+'</article>'}
+function finishP(f,i){const o=read(f);if(!ready(o))return false;Object.assign(db.pred[i],o,{y:o.y==='void'?'void':+o.y,finish:now()});save();go(2);msg('已更新复盘记录');return false}
+function reopen(i){if(!confirm('重新核对结果？此条结算说明将被清除，初始预测保持不变。'))return;const v=db.pred[i];v.y=null;delete v.evidence;delete v.review;delete v.finish;save();go(2)}
+function decisions(){const d=db.memo,field=(k,t,p)=>fld(k,t,d[k],p,'area');
+return '<div class="hero"><div class="tag">行动与后果　/　每次只改一条规则</div><h1>先写下你准备做什么，再看结果</h1><p>一次好决策也可能碰到坏结果。复盘时分别评价当时的证据和后来的收益。</p></div><details class="box" '+(Object.keys(d).length||!db.dec.length?'open':'')+'><summary>＋　写一页决策备忘录</summary><form id="df" oninput="cache(this,\'memo\')" onsubmit="return newDecision(this)">'+fld('q','现在要做哪个选择？',d.q,'例如，接下来两个周末是否继续开发独立游戏？')+'<div class="two">'+field('a','方案 A · 收益和代价','继续做原型，能验证操作手感。')+field('b','方案 B · 最好的备选','访谈三家团队，验证是否有人愿意付费。')+'</div>'+field('risk','事实、规则与未知项','谁能决定预算、谁付款、何时回款？哪些证据反对你的判断？')+field('choose','选择、理由和损失上限','我先选什么？最多投入多少钱和多少时间？')+field('rule','改变主意的条件','如果观察到什么就继续？如果未出现就停止还是换方向？')+fld('due','复盘日期',d.due||date(14),'','date','min="'+date()+'"')+'<button class="primary formend">保存事前备忘录</button></form></details><h2>我的决策记录</h2>'+(db.dec.length?db.dec.map((v,i)=>'<article class="box"><div class="spread"><span class="pill">'+(v.closed?'已复盘':v.due<=date()?'到期复盘':'执行中')+'</span><small>'+esc(v.at)+' 登记　/　'+esc(v.due)+' 复查</small></div><h2 class="copy spacer">'+esc(v.q)+'</h2>'+para('当时决定',v.choose)+para('改判条件',v.rule)+'<details><summary>比较方案与证据</summary>'+para('方案 A',v.a)+para('方案 B',v.b)+para('证据与约束',v.risk)+'</details>'+(v.closed?para('实际结果',v.actual)+para('过程判断',v.process)+para('新规则',v.next)+'<small>'+esc(v.closed)+' 复盘</small>':'<details><summary>记录实际结果与反思</summary><form onsubmit="return finishD(this,'+i+')">'+fld('actual','实际结果与花费','','按最初标准写，不擅自更换成功定义。','area')+fld('process','决策过程的质量','','当时是否遗漏了本可取得的信息？哪些只是运气？','area')+fld('next','下一次行动','','保留、修改或停止哪条做法？','area')+'<button class="primary formend">保存复盘</button></form></details>')+'</article>').join(''):'<div class="empty">还没有决策。先从一个成本低、两周能见到反馈的选择开始。</div>')}
+function newDecision(f){const o=read(f);if(!ready(o))return false;db.dec.unshift({...o,at:now()});db.memo={};save();go(3);msg('已保存事前决策');return false}
+function finishD(f,i){const o=read(f);if(!ready(o))return false;Object.assign(db.dec[i],o,{closed:now()});save();go(3);return false}
+
+function plan(){return `<div class="widecol">${back()}${head('12 周学习计划','每周约 3 小时。选择任意一周，试读或设为本周。',badge(db.done.length+' / 12'))}<div class="progress"><div style="width:${100*db.done.length/12}%"></div></div>${panel(course.map((c,i)=>item(c[0]+(i===db.week?'　'+badge('本周'):''),c[1]+' · '+c[2],'<span class="num">'+num(i+1)+'</span>',"switchPage('lesson',"+i+")",tick(db.done.includes(i)),Math.floor(i/3)%3)).join(''))}</div>`}
+function setWeek(i){db.week=i;save();jump(0);msg('首页已切换到第 '+(i+1)+' 周')}
+function complete(i){
+ if(db.done.includes(i))db.done=db.done.filter(v=>v!==i);
+ else{if(!db.notes[i].trim()){$('#main textarea').focus();return msg('先写一句自己的结论。')}db.done.push(i)}
+ save();redraw()
+}
+function lesson(){const i=index,w=course[i],done=db.done.includes(i);
+return `<div class="widecol"><div class="spread">${back()}${db.week!==i?btn('设为本周','setWeek('+i+')','soft'):badge('本周研习')}</div>
+<div class="box"><div class="tag">第 ${num(i+1)} 周　 /　${w[1]} · ${w[0]}</div><h1>${w[2]}</h1><p>${w[3]}</p>${btn('阅读本周研读',`switchPage('essay',${mainB[i]*3+readingStep[i]})`,'soft')}${links(w[4])}<div class="call"><b>动手试试</b><p>${w[5]}</p></div>
+${[7,10].includes(i)?btn('打开真实案例','go(1)','soft'):i===11?btn('写一份决策备忘录','go(3)','soft'):''}
+${noteArea('notes',i,'我目前的结论','我观察到的事实、我的判断和一个可能推翻它的例子…')}
+<details><summary>查看参考思路</summary><p>${w[6]}</p></details>
+<div class="spread">${btn(done?'撤销本周完成':'完成本周练习','complete('+i+')',done?'soft':'primary')}${i<11?btn('阅读下一周',"switchPage('lesson',"+(i+1)+")"):btn('查看成长记录','jump(4)')}</div></div>
+${section('配套阅读与问题')}${panel(oneBook(mainB[i])+oneQ(mainQ[i])+qs.map((q,k)=>q.week===i+1&&k!==mainQ[i]?oneQ(k):'').join(''))}</div>`}
+function shelf(){const pick=books.map((b,i)=>i).filter(i=>!filter||db.states[i]===filter-1);
+return head('我的书架','10 本选读 · 30 篇原创研读 · 可导入电子书')+'<div class="tabs">'+['全部',...states].map((s,k)=>btn(s,'filter='+k+';display()','','data-active="'+(filter===k)+'" aria-pressed="'+(filter===k)+'"')).join('')+'</div>'+(pick.length?'<div class="bookgrid">'+pick.map(i=>btn(cover(i)+'<span class="entry">'+books[i].title+'</span><span class="meta">'+states[db.states[i]]+' · '+books[i].topic+'</span>',"switchPage('book',"+i+")",'bookbtn')).join('')+'</div>':'<div class="empty">还没有标为「'+states[filter-1]+'」的书。可在书籍详情修改阅读状态。</div>')}
+function task(i,k){db.read[i]^=(1<<k);if(db.states[i]===0&&db.read[i])db.states[i]=1;save();redraw()}
+function checkWeek(i){db.studied[i]=!db.studied[i];if(db.studied[i]&&!db.states[mainB[i]])db.states[mainB[i]]=1;save();redraw();msg(db.studied[i]?'已记录本周阅读':'已取消阅读标记')}
+function bookView(){const i=index,b=books[i],j=db.week;const bi=mainB.map((k,m)=>k===i?m:-1).filter(m=>m>=0);
+return `${back()}<div class="dual"><section class="box"><div class="bookhero">${cover(i)}<div><div class="kicker">${b.topic}</div><h1>${b.title}</h1><div class="meta">${b.author}</div><select aria-label="阅读状态" onchange="db.states[${i}]=Number(this.value);save();msg('阅读状态已更新')">${states.map((v,k)=>'<option value="'+k+'" '+(db.states[i]===k?'selected':'')+'>'+v+'</option>').join('')}</select></div></div>
+<p class="quiet">${b.intro}</p><div class="call"><b>带着问题读</b><p>${b.prompt}</p></div>${readingMenu(i)}${BookFiles.panel(i)}
+<div class="softline"></div><h2>阅读任务</h2>${b.steps.map((step,k)=>`<label class="step"><input type="checkbox" onchange="task(${i},${k})" ${(db.read[i]&(1<<k))?'checked':''}><span>${step.name}${mainB[j]===i&&readingStep[j]===k?'<b>本周</b>':''}<span class="meta">${step.task}</span></span></label>`).join('')}
+${mainB[j]===i?btn(db.studied[j]?icon('check')+' 已完成本周阅读 · 撤销':'标记本周阅读完成','checkWeek('+j+')','primary full spacer'):''}</section>
+<section><div class="box">${noteArea('booknotes',i,'我的读书笔记','写下一个你想应用到现实中的观点，或记下阅读页码…')}</div>
+${mainB[j]===i?section('本周问题')+panel(oneQ(mainQ[j])):''}
+${qs.some((q,k)=>q.refs.includes(i)&&!(mainB[j]===i&&mainQ[j]===k))?section('关联问题')+panel(qs.map((q,k)=>q.refs.includes(i)&&!(mainB[j]===i&&mainQ[j]===k)?oneQ(k):'').join('')):''}
+${bi.length?section('配套课程')+panel(bi.map(k=>item('第 '+(k+1)+' 周 · '+course[k][0],course[k][2],'cal',"switchPage('lesson',"+k+")")).join('')):''}</section></div>`}
+function questionList(){return `<div class="widecol">${head('问题库','4 个方向 · 20 个问题 · 可回看历次判断')}
+<div class="gridhead"><input type="search" placeholder="搜索问题" aria-label="搜索问题" value="${esc(search)}" oninput="search=this.value;$('#questions').innerHTML=results()"><select aria-label="问题分类" onchange="group=Number(this.value);$('#questions').innerHTML=results()">${['全部问题',...topics,'我的收藏','写过的'].map((t,k)=>`<option value="${k-1}" ${group===k-1?'selected':''}>${t}</option>`).join('')}</select></div><div id="questions">${results()}</div></div>`}
+function results(){const t=qs.map((q,k)=>k).filter(k=>(group<0||group===Math.floor(k/5)||group===4&&db.fav.includes(k)||group===5&&(db.history[k].length||db.answers[k].trim()))&&qs[k].title.toLowerCase().includes(search.trim().toLowerCase()));return t.length?panel(t.map(oneQ).join('')):'<p class="empty">这里还没有符合条件的题目。试试其他分类或关键词。</p>'}
+function toggleFav(i){if(db.fav.includes(i))db.fav=db.fav.filter(x=>x!==i);else db.fav.push(i);save();redraw();msg(db.fav.includes(i)?'已收藏':'已取消收藏')}
+function version(i){let t=db.answers[i].trim();if(!t){$('textarea').focus();return msg('写下观点后再保存。')}if(db.history[i][0]?.text===t)return msg('和上一版相同，无需重复保存。');db.history[i].unshift({text:t,at:now()});save();redraw();msg('第 '+db.history[i].length+' 版已记录')}
+function questionView(){const i=index,q=qs[i],hist=db.history[i],saved=db.fav.includes(i);
+ return `<div class="widecol"><div class="spread">${back()}${btn((saved?'已收藏':'收藏')+' '+icon('flag',17),'toggleFav('+i+')','flat')}</div>
+ <section class="box"><div class="kicker">${topics[Math.floor(i/5)]}　 /　问题 ${num(i+1)}</div><h1>${q.title}</h1>
+ <div class="call"><b>想一想</b>${q.probes.map(t=>'<p>'+t+'</p>').join('')}</div>
+ ${noteArea('answers',i,'我的判断','我认为…　依据是…　如果出现…我会改变判断。')}
+ <div class="row spacer">${btn('保存为第 '+(hist.length+1)+' 版','version('+i+')','primary')+btn('转为预测','startTest('+i+')','soft')}</div>
+ <div class="spread spacer"><span class="meta">${hist.length} 个历史版本</span>${i===db.pin?badge('已固定在今日'):btn('固定为长期追问','db.pin='+i+';save();redraw()')}</div>
+ ${hist.length&&i===mainQ[db.week]?btn('写下本周结论',`switchPage('lesson',${db.week})`,'soft full spacer'):''}
+ ${hist.length?'<div class="history">'+hist.map((r,n)=>'<div class="hist"><span class="meta">第 '+(hist.length-n)+' 版　'+esc(r.at)+'</span><p class="copy">'+esc(r.text)+'</p></div>').join('')+'</div>':''}</section>
+ <div class="box"><div class="kicker">怎样查证</div><p>${q.action}</p></div>
+ ${section('继续研究')}${panel(Array.from(new Set([...q.refs, mainB[q.week-1]])).map(oneBook).join('')+item('第 '+q.week+' 周 · '+course[q.week-1][0],course[q.week-1][2],'cal',"switchPage('lesson',"+(q.week-1)+")"))}</div>`}
+function startTest(i){
+ if(Object.values(db.draft).some(Boolean)&&!confirm('替换未提交的预测草稿？已锁定的预测不变。'))return;
+ db.draft={reason:db.answers[i],title:'',due:date(14),rel:String(i)};save();go(2)
+}
+function laboratory(){const link=db.draft.rel,related=Number.isInteger(+link)&&qs[+link];
+ return `<div class="${mode===1?'':'widecol'}">${queue.length?back():''}${head('决策实验室','用结果检验判断，保留作决定时的理由。')}
+ <div class="tabs">${[[2,'概率预测'],[3,'决策笔记'],[1,'案例演练']].map(([k,v])=>btn(v,'mode='+k+';display()','','data-active="'+(mode===k)+'"')).join('')}</div>
+ ${mode===2&&related?'<div class="quoteBox"><b>原问题</b><p>'+related.title+'</p>'+(db.answers[+link]?'<details><summary>查看我的判断</summary><p class="copy">'+esc(db.answers[+link])+'</p></details>':'')+'<p class="meta">把观点改成有截止时间和明确判断标准的是非题。'+related.action+'</p></div>':''}
+ ${mode===1?examples():mode===2?forecast():decisions()}</div>`
+}
+function addTakeaway(f){const t=f.elements['take'].value.trim();if(!t)return false;db.log.unshift({at:now(),note:t});db.reflection='';save();redraw();msg('反思已记录');return false}
+function growth(){const n=db.history.reduce((n,x)=>n+x.length,0),pens=db.notes.filter(x=>x.trim()).length+db.booknotes.filter(x=>x.trim()).length;
+ return head('成长记录','回看自己写过什么，又因为什么改变了想法。')+'<div class="statrow">'+stat('完成周数',db.done.length+' / 12')+stat('读过的书',db.states.filter(x=>x>=2).length+' / 10')+stat('观点版本',n)+stat('学习笔记',pens)+'</div><div class="dual"><div>'+
+ '<div class="box"><h2>我曾经错在哪里</h2><form onsubmit="return addTakeaway(this)"><textarea name="take" oninput="db.reflection=this.value;save()" required aria-label="写下反思" placeholder="当时我忽略了什么？下次先核实哪条信息？">'+esc(db.reflection||'')+'</textarea><button class="primary spacer">保存反思</button></form>'+db.log.map(x=>'<hr class="softline"><small>'+esc(x.at)+'</small><p class="copy">'+esc(x.note)+'</p>').join('')+'</div>'+
+ section('我的判断',btn('问题库','jump(2)'))+(db.history.some(a=>a.length)||db.answers.some(a=>a.trim())?panel(qs.map((q,k)=>db.history[k].length||db.answers[k].trim()?oneQ(k):'').join('')):'<p class="empty">在问题库里保存一版判断，就能在这里回看。</p>')+'</div><div>'+
+ panel(item('12 周计划','切换本周、复习课题、写下结论','cal',"switchPage('plan')")+item('预测与决策',db.pred.length+' 项预测 · '+db.dec.length+' 条决策','lab','go(2)')+item('我的收藏',db.fav.length+' 个问题','flag',"group=4;search='';switchPage('questions')"))+
+ (pens?section('笔记索引')+panel(db.booknotes.map((x,k)=>x.trim()?oneBook(k):'').join('')+db.notes.map((x,k)=>x.trim()?item(course[k][0],esc(x.slice(0,55)),'pen',"switchPage('lesson',"+k+")"):'').join('')):'')+
+ Sync.panel()+'<section class="box spacer"><div class="spread"><h2>我的账号</h2>'+btn('退出登录','Account.logout()','soft')+'</div><div class="meta">私人学习空间 · 已验证此设备</div></section>'+Skins.panel()+InstallApp.panel()+'<section class="box spacer"><h2>数据与备份</h2><p class="quiet">可随时导出学习记录。导入会替换当前记录，建议先备份。备份不包含原书。可在书架手动上传到私有云，外观按设备保存。支持导入旧版《经济决策实验室》备份。备份包含个人笔记，请妥善保存。</p><div class="row">'+btn('导出备份','backup()','primary')+btn('导入备份',"document.getElementById('file').click()",'soft')+'</div></section></div></div>'}
+
+function readingMenu(i){
+ const mask=db.progress[i], done=chapters[i].filter((_,k)=>mask&(1<<k)).length;
+ return `<div class="spread section"><h2>原创研读</h2>${badge(done+' / 3')}</div><p class="meta">围绕书中议题编写的短文和游戏行业练习，非原书全文。</p>
+ ${panel(chapters[i].map((c,k)=>item(c.title,'第 '+(k+1)+' 节 · 约 2 分钟','book',"switchPage('essay',"+(i*3+k)+")",tick(mask&(1<<k)),k)).join(''))}`
+}
+function finishEssay(i,k){
+ db.progress[i]^=1<<k;
+ if(db.progress[i]&&!db.states[i])db.states[i]=1;
+ save();redraw();msg(db.progress[i]&(1<<k)?'已记录读完本节':'已撤销本节进度')
+}
+function essayView(){
+ const i=Math.floor(index/3),k=index%3,b=books[i],ch=chapters[i][k],finished=db.progress[i]&(1<<k);
+ return `<div class="widecol"><div class="spread">${back()}${badge('原创研读 · '+(k+1)+' / 3')}</div>
+ <article class="box essay"><div class="kicker">《${b.title}》</div><h1>${ch.title}</h1>
+ ${ch.text.split(/\n+/).map(t=>'<p>'+esc(t)+'</p>').join('')}
+ <div class="call"><b>${b.steps[k].name}</b><p>${b.steps[k].task}</p></div>
+ ${noteArea('booknotes',i,'我的读书笔记','用自己的例子写一句话…')}
+ <div class="spread spacer">${btn(finished?'撤销已读标记':'读完本节','finishEssay('+i+','+k+')',finished?'soft':'primary')}
+ ${k<2?btn('下一节',"switchPage('essay',"+(index+1)+")",'soft'):btn('回到本书',"switchPage('book',"+i+")",'soft')}</div>
+ </article>${readingMenu(i)}${section('继续思考')}${panel(oneQ(mainB[db.week]===i?mainQ[db.week]:qs.findIndex(q=>q.refs.includes(i))))}</div>`
+}
+
+// Only manual actions transfer book bytes. Private copies stay outside study backups.
+window.BookFiles = (() => {
+  const MB=1024*1024, limit={txt:8, epub:40, pdf:64};
+  const fail=message=>{throw new Error(message)};
+  const unsupported='这本 EPUB 的目录或压缩格式无法读取。请试试无 DRM 的标准 EPUB 或 UTF-8 文本。';
+  const guard=ok=>{if(!ok)fail(unsupported)};
+  const utf8=b=>{try{return new TextDecoder('utf-8',{fatal:true}).decode(b)}catch{fail('无法读取编码。请将文件转换为 UTF-8 后重新导入。')}};
+  const bounded=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||a));
+  const scope=()=>{const id=window.LibraryScope?.();return id?String(id)+':':''};
+  const key=(i,owner)=>owner+'zhixing:local-book:'+i;
+  const connections=new Map();
+  function openDB(owner){
+    if(!connections.has(owner))connections.set(owner,new Promise((resolve,reject)=>{
+      const r=indexedDB.open(owner+'zhixing-local-books-v1',1);
+      r.onupgradeneeded=()=>r.result.createObjectStore('shelf');
+      r.onerror=()=>reject(r.error);
+      r.onsuccess=()=>{const store=r.result;store.onversionchange=()=>{store.close();connections.delete(owner)};resolve(store)};
+    }).catch(e=>{connections.delete(owner);throw e}));
+    return connections.get(owner);
+  }
+  async function record(owner,i,type,value){
+    const store=await openDB(owner),write=type==='put'||type==='remove'||type==='pair';
+    return new Promise((resolve,reject)=>{
+      const tx=store.transaction('shelf',write?'readwrite':'readonly'),s=tx.objectStore('shelf');
+      let query;
+      tx.oncomplete=()=>resolve(query?.result);
+      tx.onabort=()=>reject(tx.error||new Error('书籍保存失败，请检查可用空间。'));
+      if(type==='put'){s.put(value.meta,'meta'+i);s.put(value,'body'+i)}
+      else if(type==='pair'){
+        query=s.get('meta'+i);
+        query.onsuccess=()=>{
+          const meta=query.result;
+          if(meta?.token===value.token){meta.paired=true;s.put(meta,'meta'+i)}
+        };
+      }else if(type==='remove'){s.delete('meta'+i);s.delete('body'+i)}
+      else query=s.get(type+i);
+    });
+  }
+  // Read standard non-encrypted ZIP members from memory, never extract paths to disk.
+  function openArchive(buffer){
+    const data=new Uint8Array(buffer),view=new DataView(buffer);
+    const u16=p=>view.getUint16(p,true),u32=p=>view.getUint32(p,true);
+    const dirs=new Map();
+    let end=data.length-22;
+    for(;end>=Math.max(0,data.length-65557);end--){
+      if(u32(end)===0x06054b50&&end+22+u16(end+20)===data.length)break;
+    }
+    guard(end>=0&&u32(end)===0x06054b50&&u32(end+4)===0);
+    const count=u16(end+10),central=u32(end+16);
+    guard(count>0&&count<=6000&&u16(end+8)===count&&central+u32(end+12)<=end);
+    let off=central,remaining=20*MB;
+    for(let i=0;i<count;i++){
+      guard(off+46<=end&&u32(off)===0x02014b50);
+      const n=u16(off+28);
+      guard(n>0&&n<=2048&&off+46+n<=end);
+      const path=utf8(data.subarray(off+46,off+46+n));
+      guard(!dirs.has(path));
+      dirs.set(path,{flags:u16(off+8),method:u16(off+10),length:u32(off+20),size:u32(off+24),start:u32(off+42)});
+      off+=46+n+u16(off+30)+u16(off+32);
+      guard(off<=end);
+    }
+    return async path=>{
+      const item=dirs.get(path);guard(item);
+      const {flags,method,length,size,start}=item;
+      if(flags&1)fail('这本书受加密保护，无法导入。请使用不带 DRM 的版本。');
+      guard(start+30<=central&&u32(start)===0x04034b50&&u16(start+8)===method);
+      if(size>5*MB||size>remaining)fail('EPUB 正文过大。单节上限为 5 MB，全部正文上限为 20 MB。');
+      remaining-=size;
+      const base=start+30+u16(start+26)+u16(start+28);
+      guard(base+length<=central&&((method===0&&size===length)||method===8));
+      const src=data.subarray(base,base+length);
+      if(method===0)return utf8(src);
+      let stream;
+      try{stream=new DecompressionStream('deflate-raw')}catch{fail('此浏览器不支持 EPUB 解压。请更新浏览器或导入 UTF-8 文本。')}
+      const reader=new Blob([src]).stream().pipeThrough(stream).getReader(),out=new Uint8Array(size);
+      let p=0;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        if(value.length+p>size){await reader.cancel();fail(unsupported)}
+        out.set(value,p);p+=value.length;
+      }
+      guard(p===size);
+      return utf8(out);
+    };
+  }
+  const unescapeText=s=>s.replace(/&(#x[0-9a-f]{1,6}|#[0-9]{1,7}|[a-z]{2,12});/ig,(raw,x)=>{
+    if(x[0]==='#'){
+      const n=x[1].toLowerCase()==='x'?parseInt(x.slice(2),16):Number(x.slice(1));
+      return n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):'';
+    }
+    return ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',mdash:'—',ndash:'–',hellip:'…',ldquo:'“',rdquo:'”',lsquo:'‘',rsquo:'’'})[x]||raw;
+  });
+  // Metadata and markup are tokenized as plain text. No book HTML is inserted into the DOM.
+  function* tags(xml){
+    let pos=0;
+    for(;;){
+      const a=xml.indexOf('<',pos);
+      if(a<0)return;
+      const b=xml.indexOf('>',a+1);if(b<0)return;
+      const tag=xml.slice(a+1,b);pos=b+1;
+      const match=/^\s*(?:[\w.-]+:)?(itemref|item|rootfile)(?:\s|\/|$)/i.exec(tag);
+      if(!match)continue;
+      guard(tag.length<=16384);
+      const attrs=Object.create(null);
+      for(const pair of tag.matchAll(/([\w:.-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)){
+        attrs[pair[1].toLowerCase()]=unescapeText(pair[2]??pair[3]);
+      }
+      yield [match[1].toLowerCase(),attrs];
+    }
+  }
+  function pathFor(dir,href){
+    guard(href&&href.length<2048);
+    const name=decodeURIComponent(href.split(/[?#]/)[0]);
+    guard(name&&!/^(?:\/|\\|[a-z][\w+.-]*:)/i.test(name)&&!name.includes('\\'));
+    const parts=dir?dir.split('/').filter(Boolean):[];
+    for(const x of name.split('/')){
+      if(x==='..'){guard(parts.length);parts.pop()}
+      else if(x&&x!=='.')parts.push(x);
+    }
+    return parts.join('/');
+  }
+  function plain(markup){
+    let pos=markup.search(/<(?:\w+:)?body\b/i),skip='',text='';
+    if(pos<0)pos=0;
+    while(pos<markup.length){
+      const a=markup.indexOf('<',pos);
+      if(!skip)text+=markup.slice(pos,a<0?markup.length:a);
+      if(a<0)break;
+      const b=markup.indexOf('>',a+1);
+      if(b<0)break;
+      const tag=markup.slice(a+1,b),m=/^(\/?)(?:[\w.-]+:)?([\w.-]+)/.exec(tag),name=m?.[2].toLowerCase();
+      if(skip){if(m?.[1]&&name===skip)skip=''}
+      else if(['script','style','noscript','svg'].includes(name)&&!m[1]&&!tag.endsWith('/'))skip=name;
+      else if(['br','p','h1','h2','h3','h4','h5','h6','section','li','div','tr','blockquote'].includes(name))text+='\n';
+      pos=b+1;
+    }
+    return unescapeText(text).replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/ *\n[ \n]*/g,'\n\n').trim();
+  }
+  function splitPages(pages,text){
+    let p=0;
+    while(p<text.length){
+      let end=Math.min(p+1350,text.length);
+      if(end<text.length){
+        const cut=text.slice(p+840,end).search(/[。\n！？.!?]/);
+        if(cut!==-1)end=p+840+cut+1;
+        if(/[\uD800-\uDBFF]/.test(text[end-1]))end++;
+      }
+      const page=text.slice(p,end).trim();
+      if(page)pages.push(page);
+      if(pages.length>8500)fail('内容过长，请分册导入。');
+      p=end;
+    }
+  }
+  async function epub(buffer){
+    const read=openArchive(buffer),container=await read('META-INF/container.xml');
+    const root=[...tags(container)].find(([n])=>n==='rootfile');
+    guard(root);
+    const packagePath=pathFor('',root[1]['full-path']),base=packagePath.slice(0,packagePath.lastIndexOf('/')+1);
+    const opf=await read(packagePath),items=new Map(),spine=[],visited=new Set(),pages=[];
+    for(const [kind,attrs] of tags(opf)){
+      if(kind==='item'&&attrs.id)items.set(attrs.id,attrs);
+      if(kind==='itemref'&&attrs.idref)spine.push(attrs.idref);
+      guard(spine.length<=2000&&items.size<=6000);
+    }
+    for(const id of spine){
+      const item=items.get(id);
+      if(!item||!/(?:xhtml|html)/i.test(item['media-type']||item.href))continue;
+      const path=pathFor(base,item.href);
+      if(visited.has(path))continue;
+      visited.add(path);
+      splitPages(pages,plain(await read(path)));
+    }
+    return pages;
+  }
+  async function prepare(file){
+    const kind=file.name.toLowerCase().split('.').pop();
+    if(!Object.hasOwn(limit,kind))fail('请选择 TXT、EPUB 或 PDF 文件。');
+    if(!file.size)fail('文件没有内容，请重新选择。');
+    if(file.size>limit[kind]*MB)fail(kind.toUpperCase()+' 文件不能超过 '+limit[kind]+' MB。');
+    const meta={name:file.name,size:file.size,kind,token:Date.now()};
+    if(kind==='pdf'){
+      if(!((await file.slice(0,5).text())==='%PDF-'))fail('此文件没有有效的 PDF 文件头。');
+      return {meta,blob:file.slice(0,file.size,'application/pdf')};
+    }
+    const buffer=await file.arrayBuffer();
+    let pages=[];
+    if(kind==='txt')splitPages(pages,utf8(buffer).replace(/\r\n?/g,'\n').trim());
+    else{
+      try{pages=await epub(buffer)}
+      catch(e){if(e.constructor===Error)throw e;fail(unsupported)}
+    }
+    if(!pages.length)fail('没有可读取的文字。纯图片版书籍请使用 PDF。');
+    meta.pages=pages.length;
+    return {meta,pages,original:file};
+  }
+
+  const tagOf=meta=>meta.name+':'+meta.size;
+  function locationFor(i,meta,owner){
+    let state={token:meta.token,page:1,size:19,y:0};
+    try{const stored=JSON.parse(localStorage.getItem(key(i,owner)));if(stored?.token===meta.token)state=stored}catch{}
+    if(meta.paired&&owner===scope()){
+      try{
+        const mark=window.CloudBook?.position?.(i);
+        if(mark?.tag===tagOf(meta)&&Number.isInteger(mark.page)&&mark.page>0&&mark.page<=(meta.pages||99999)&&mark.page!==state.page){
+          state.page=mark.page;state.y=0;
+        }
+      }catch{}
+    }
+    return state;
+  }
+  function markPage(i,meta,owner,page){
+    if(!meta.paired||owner!==scope())return;
+    try{
+      const pending=window.CloudBook?.mark?.(i,{page,tag:tagOf(meta)});
+      pending?.catch?.(()=>msg('书签暂未同步，请检查网络。'));
+    }catch{msg('书签暂未同步，请检查网络。')}
+  }
+  function message(e){
+    if(e.name==='QuotaExceededError')return '设备空间不足，请腾出空间后重试。';
+    return e.constructor===Error?e.message:'无法访问本机书库，请检查浏览器的存储权限。';
+  }
+  function readBook(i,book,update,owner){
+    const {meta,blob,pages}=book,pdf=meta.kind==='pdf',state=locationFor(i,meta,owner),max=pdf?99999:pages.length;
+    let saved=true,url='',nextFrame=0;
+    const dialog=document.createElement('dialog');
+    dialog.className='bf-reader';
+    dialog.setAttribute('aria-label','阅读《'+books[i].title+'》');
+    dialog.innerHTML='<div class="bf-top"><div class="bf-title"><strong>'+esc(books[i].title)+'</strong><small>'+esc(meta.name)+'</small></div>'+
+      (pdf?'':'<button type="button" data-size="-1" aria-label="减小字号">字−</button><button type="button" data-size="1" aria-label="增大字号">字＋</button>')+
+      '<button type="button" class="soft" data-close>返回</button></div>'+
+      (pdf?'<div class="bf-pdf"><div class="bf-hint">用下方页码手动记录书签。若本机不支持预览，请用系统阅读器打开原文件。</div><div class="bf-box"></div></div>':
+        '<article class="bf-paper" tabindex="0" aria-label="本机书籍正文"><div class="bf-text"></div></article>')+
+      '<div class="bf-bottom"><button type="button" data-move="-1">上一页</button><div class="bf-locate"><input type="number" aria-label="跳转到页码" inputmode="numeric" min="1" max="'+max+'"><span>'+(pdf?'页':'/ '+max)+'</span></div><button type="button" data-move="1">下一页</button></div>';
+    document.body.append(dialog);
+    const find=q=>dialog.querySelector(q),paper=find('.bf-paper'),content=find('.bf-text'),page=find('input');
+    const remember=()=>{try{localStorage.setItem(key(i,owner),JSON.stringify(state))}catch{saved=false}};
+    const progress=()=>{if(paper)state.y=paper.scrollTop/Math.max(1,paper.scrollHeight-paper.clientHeight);remember()};
+    function align(){
+      const ratio=bounded(state.y,0,1);
+      content.style.fontSize=state.size+'px';
+      cancelAnimationFrame(nextFrame);
+      nextFrame=requestAnimationFrame(()=>{paper.scrollTop=ratio*Math.max(0,paper.scrollHeight-paper.clientHeight)});
+    }
+    function show(n,restore=false){
+      state.page=Math.floor(bounded(n,1,max));page.value=state.page;
+      if(!restore)state.y=0;
+      find('[data-move="-1"]').disabled=state.page===1;
+      find('[data-move="1"]').disabled=state.page===max;
+      if(pdf){
+        const view=document.createElement('object');
+        view.setAttribute('aria-label','本机 PDF');
+        view.type='application/pdf';view.data=url+'#page='+state.page;view.textContent='此浏览器未提供 PDF 预览。';
+        find('.bf-box').replaceChildren(view);
+      }else{
+        content.textContent=pages[state.page-1];
+        state.size=bounded(state.size,15,30);
+        align();
+      }
+      remember();
+      if(!restore)markPage(i,meta,owner,state.page);
+    }
+    if(pdf)url=URL.createObjectURL(blob);
+    else{
+      paper.onscroll=progress;
+      for(const control of dialog.querySelectorAll('[data-size]'))control.onclick=()=>{
+        state.size=bounded(state.size+Number(control.dataset.size),15,30);align();remember();
+      };
+    }
+    for(const control of dialog.querySelectorAll('[data-move]'))control.onclick=()=>show(state.page+Number(control.dataset.move));
+    page.onchange=()=>{if(page.value&&Number(page.value)!==state.page)show(page.value);else page.value=state.page};
+    page.onkeydown=e=>{if(e.key==='Enter')page.blur()};
+    dialog.onkeydown=e=>{
+      if(e.target===page)return;
+      if(e.key==='ArrowLeft'&&state.page>1)show(state.page-1);
+      if(e.key==='ArrowRight'&&state.page<max)show(state.page+1);
+    };
+    find('[data-close]').onclick=()=>dialog.close();
+    dialog.onclose=()=>{
+      cancelAnimationFrame(nextFrame);remember();dialog.remove();
+      if(url)URL.revokeObjectURL(url);
+      update();
+      if(!saved)msg('本机无法保存阅读位置。');
+    };
+    dialog.showModal();show(state.page,true);
+  }
+  const action=(name,label,cl='soft')=>'<button type="button" class="'+cl+'" data-bf-action="'+name+'">'+label+'</button>';
+  function panel(i){
+    const id='bf-panel-'+i,owner=scope(),cloud=window.CloudBook;
+    queueMicrotask(()=>{
+      const node=document.getElementById(id);if(!node)return;
+      const local=(type,value)=>record(owner,i,type,value);
+      const active=()=>owner===scope()&&node.isConnected;
+      const controls=node.querySelector('[data-bf-controls]'),description=node.querySelector('[data-bf-meta]'),input=node.querySelector('input'),alert=node.querySelector('[role=alert]');
+      const notice=node.querySelector('[data-bf-notice]');
+      let meta=null,busy=false;
+      const lock=active=>{busy=active;for(const b of controls.querySelectorAll('button'))b.disabled=active};
+      const report=e=>{notice.textContent='';alert.textContent=message(e)};
+      async function update(){
+        if(!active())return;
+        try{
+          meta=await local('meta');if(!active())return;
+          description.textContent=meta?meta.name+' · '+(meta.pages?'第 '+locationFor(i,meta,owner).page+' / '+meta.pages+' 页':'书签第 '+locationFor(i,meta,owner).page+' 页'):'支持 UTF-8 TXT、无 DRM 的 EPUB 文字和 PDF。';
+          const here=meta?action('read','继续阅读','primary')+action('select','替换文件')+action('delete','移除','flat'):action('select','导入我的书');
+          const there=(meta?action('upload',meta.paired?'更新云端文件':'上传至私有云'):'')+action('download','从云端导入');
+          controls.innerHTML='<div class="row">'+here+'</div>'+(cloud?'<div class="row bf-cloud">'+there+'</div>':'');
+          lock(busy);
+        }catch(e){report(e);description.textContent='本机书库暂不可用。'}
+      }
+      async function install(file,paired){
+        notice.textContent='正在本机处理文件…';
+        const result=await prepare(file);
+        if(owner!==scope())return;
+        result.meta.paired=paired;
+        await local('put',result);
+        notice.textContent=paired?'已下载到本机，可离线阅读。':'已导入本机。';
+        await update();
+        if(active())readBook(i,result,update,owner);
+      }
+      async function upload(){
+        const book=await local('body');
+        if(!book||book.meta.token!==meta?.token)fail('本机文件已变更，请重新打开此书。');
+        const source=book.original||book.blob;
+        if(!source)fail('旧版未保留完整原件，请重新导入本机文件后再上传。');
+        if(!active())return;
+        notice.textContent='正在检查私有云端…';
+        const remote=await cloud.info(i);
+        notice.textContent='';
+        if(!active())return;
+        const prompt=remote?'用「'+meta.name+'」替换私有云端的「'+remote.name+'」？其他设备已下载的文件不会自动替换。':'将「'+meta.name+'」上传到私有云端？可在另一台设备上手动导入。';
+        if(!confirm(prompt))return;
+        const file=new File([source],meta.name,{type:source.type||({pdf:'application/pdf',epub:'application/epub+zip',txt:'text/plain'})[meta.kind]});
+        notice.textContent='正在上传…';
+        await cloud.put(i,file,remote);
+        const page=locationFor(i,meta,owner).page;
+        const paired=await local('pair',meta);
+        if(paired?.token===meta.token)markPage(i,paired,owner,page);
+        notice.textContent='已上传。在另一台设备打开这本书，选择「从云端导入」。';
+        await update();
+      }
+      async function download(){
+        notice.textContent='正在检查私有云端…';
+        const remote=await cloud.info(i);
+        if(!active())return;
+        notice.textContent='';
+        if(!remote)fail('这本书暂无云端文件。请先在有原件的设备上上传。');
+        const fileInfo='「'+remote.name+'」'+(remote.size?'（'+Math.ceil(remote.size/1024).toLocaleString()+' KB）':'');
+        const prompt=meta?'用云端的'+fileInfo+'替换本机的「'+meta.name+'」？读书笔记保留。':'下载'+fileInfo+'到本机，供离线阅读？';
+        if(!confirm(prompt))return;
+        notice.textContent='正在下载…';
+        const file=await cloud.get(i);
+        if(!active())return;
+        if(!file||file.name!==remote.name||(remote.size&&Number(remote.size)!==file.size))fail('云端文件已变更，请重新导入。');
+        await install(file,true);
+      }
+      controls.onclick=async e=>{
+        const command=e.target.dataset.bfAction;
+        if(!command||busy||!active())return;
+        alert.textContent='';notice.textContent='';
+        if(command==='select'){input.click();return}
+        lock(true);
+        try{
+          if(command==='delete'&&confirm('移除本机的「'+meta.name+'」和本机书签？云端文件、原文件与读书笔记都会保留。')){
+            await local('remove');try{localStorage.removeItem(key(i,owner))}catch{}
+            await update();msg('已移除本机副本');
+          }
+          if(command==='read'){
+            const result=await local('body');
+            if(result&&active()&&result.meta.token===meta.token){result.meta=meta;readBook(i,result,update,owner)}
+            else await update();
+          }
+          if(command==='upload')await upload();
+          if(command==='download')await download();
+        }catch(error){report(error)}
+        finally{lock(false)}
+      };
+      input.onchange=async()=>{
+        const file=input.files[0];input.value='';
+        if(!file||busy||!active())return;
+        if(meta&&!confirm('用「'+file.name+'」替换本机的「'+meta.name+'」？本机书签将重置，笔记和云端文件不受影响。'))return;
+        lock(true);alert.textContent='';
+        try{await install(file,false)}catch(e){report(e)}
+        finally{lock(false)}
+      };
+      update();
+    });
+    return '<section class="bf-panel" id="'+id+'"><b>我的电子书</b>'+
+      '<span class="meta" data-bf-meta>检查本机书库…</span>'+
+      '<input type="file" hidden aria-label="为'+esc(books[i].title)+'选择本机文件" accept=".txt,.epub,.pdf,text/plain,application/epub+zip,application/pdf">'+
+      '<div data-bf-controls></div><div role="status" data-bf-notice></div><div role="alert"></div>'+
+      '<span class="meta">'+(cloud?'手动上传或下载文件后，页码随学习记录同步。':'文件保存在当前浏览器。')+'备份不含书籍原件，请保留原文件。</span></section>';
+  }
+  return Object.freeze({panel});
+})();
+
+;(() => {
+  'use strict';
+  const key = 'zhixing.skin.v1';
+  // Add a theme by copying a record. The picker, landscape, form and reader
+  // colours all come from these values. Use six-digit hex and a stable id.
+  const themes = [
+    {
+      id:'study', name:'松绿书房', scheme:'light',
+      colors:{cream:'#f6f7f1', page:'#fffefa', leaf:'#17624d', moon:'#f6da9a',
+        sky:'#acc5a3', ridge:'#4d8877', hill:'#123f39'}
+    },
+    {
+      id:'night', name:'墨蓝夜读', scheme:'dark',
+      colors:{
+        cream:'#101a28', page:'#172537', ink:'#e3eaf4', dim:'#b0c2d7', line:'#35495f',
+        leaf:'#96d6e9', onLeaf:'#0b3041', red:'#f0c18e', quiet:'#21384d',
+        field:'#111e2e', edge:'#63819b', warm:'#39312f', second:'#c3bef5', cool:'#30314a',
+        hill:'#132339', grove:'#1d354d', ridge:'#355572', peak:'#47698c',
+        sky:'#6388ab', water:'#92aec6', moon:'#fff1cd', boat:'#0c2035'
+      }
+    },
+    {
+      id:'paper', name:'暖笺纸页', scheme:'light',
+      colors:{
+        cream:'#f5eddd', page:'#fffaf0', ink:'#402e22', dim:'#735d4a', line:'#dfd0b8',
+        leaf:'#844323', onLeaf:'#fffaf0', red:'#983f28', quiet:'#f3e6d2',
+        field:'#fffcf6', edge:'#ab8e6d', warm:'#f8e5d4', second:'#52623a', cool:'#e8ecd9',
+        hill:'#4b2e21', grove:'#76472d', ridge:'#b37546', peak:'#c79360',
+        sky:'#e5b77b', water:'#f5d59f', moon:'#fff0c6', boat:'#422718'
+      }
+    }
+  ];
+  const base = themes[0];
+  const lookup = id => themes.find(t => t.id === id);
+  const root = document.documentElement;
+  const body = document.body;
+  let active = base, temporary = false;
+  const hint = () => temporary ? '本次可用，浏览器未能保存外观。' : '外观仅在这台设备上保存。';
+  function paint(next) {
+    if (active !== base) {
+      Object.keys(active.colors).forEach(k => body.style.removeProperty('--' + k));
+    }
+    active = next;
+    root.dataset.skin = next.id;
+    root.toggleAttribute('data-themed', next !== base);
+    root.style.colorScheme = next.scheme;
+    if (next !== base) {
+      Object.entries(next.colors).forEach(([k,c]) => body.style.setProperty('--' + k,c));
+      body.style.setProperty('--hillFade', next.colors.hill + 'cf');
+    } else {
+      body.style.removeProperty('--hillFade');
+    }
+    const tint = document.querySelector('meta[name="theme-color"]');
+    if (tint) tint.content = next.colors.cream;
+    // Keep the existing elements, selection, scroll position and pending edits.
+    document.querySelectorAll('.skin-picker [data-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.choice === active.id));
+    });
+    document.querySelectorAll('.skin-note').forEach(el => { el.textContent = hint(); });
+  }
+  function apply(id) {
+    const next = lookup(id);
+    if (!next) return false;
+    try {
+      localStorage.setItem(key, next.id);
+      temporary = false;
+    } catch { temporary = true; }
+    paint(next);
+    return true;
+  }
+  function panel() {
+    const buttons = themes.map(({id,name,colors:c}) => {
+      const style = '--sw-sky:' + c.sky + ';--sw-mid:' + c.ridge + ';--sw-low:' + c.hill + ';--sw-sun:' + c.moon;
+      return '<button type="button" data-choice="' + id + '" aria-pressed="' + (id === active.id) +
+        '" onclick="Skins.apply(this.dataset.choice)"><span class="skin-scene" aria-hidden="true" style="' + style +
+        '"><i></i><b>✓</b></span><span>' + name + '</span></button>';
+    }).join('');
+    return '<section class="box spacer skin-picker"><h2>外观主题</h2>' +
+      '<div class="skin-options" role="group" aria-label="选择外观主题">' + buttons + '</div>' +
+      '<div class="meta skin-note" role="status">' + hint() + '</div></section>';
+  }
+  let saved;
+  try { saved = localStorage.getItem(key); } catch { temporary = true; }
+  paint(lookup(saved) || base);
+  addEventListener('storage', event => {
+    if (event.key === key) {
+      temporary = false;
+      paint(lookup(event.newValue) || base);
+    }
+  });
+  window.Skins = Object.freeze({ panel, apply, get current() { return active.id; } });
+})();
+
+;(() => {
+  'use strict';
+  const fromFile = location.protocol === 'file:';
+  const web = !fromFile && isSecureContext && /^https?:$/.test(location.protocol);
+  const standalone = matchMedia('(display-mode: standalone)');
+  let installed = Boolean(standalone.matches || navigator.standalone);
+  let deferred = null, busy = false, accepted = false;
+  let cacheState = '正在准备离线阅读…';
+
+  function status() {
+    if (fromFile) return '当前是本地文件。请在手机浏览器打开正式在线地址，登录后再安装。';
+    if (!web) return '请在手机浏览器打开正式 HTTPS 地址后安装。';
+    return (installed ? '已安装。' : accepted ? '已提交安装请求。' : '') + cacheState;
+  }
+  function updatePanel() {
+    document.querySelectorAll('.install-box').forEach(box => {
+      box.querySelector('.install-state').textContent = status();
+      const button = box.querySelector('.install-button');
+      button.hidden = !deferred || installed || !web || busy;
+      box.querySelector('.install-help').hidden = installed || !web;
+    });
+  }
+  function panel() {
+    return '<section class="box spacer install-box"><h2>安装与离线使用</h2>' +
+      '<p class="quiet install-state" role="status">' + status() + '</p>' +
+      '<button type="button" class="primary install-button" onclick="InstallApp.prompt()"' +
+      (deferred && !installed && web && !busy ? '' : ' hidden') + '>安装知行录</button>' +
+      '<details class="install-help"' + (installed || !web ? ' hidden' : '') + '>' +
+      '<summary>怎样添加到手机主屏幕？</summary>' +
+      '<p><b>iPhone 或 iPad</b>在 Safari 打开当前地址，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」，请开启后点「添加」。</p>' +
+      '<p><b>安卓手机</b>在 Chrome 打开当前地址，点右上角菜单，选择「安装应用」或「添加到主屏幕」，再按提示确认。</p>' +
+      '<p><b>电脑</b>在 Chrome 或 Edge 中查看地址栏右侧的安装图标或浏览器菜单。</p>' +
+      '<p class="meta">安装后请先联网打开一次，按提示登录，再确认此处显示可以离线打开。仅在自己的设备上使用。</p>' +
+      '</details></section>';
+  }
+  async function prompt() {
+    const request = deferred;
+    if (!request || busy || installed || !web) return;
+    deferred = null;
+    busy = true;
+    updatePanel();
+    try {
+      await request.prompt();
+      accepted = (await request.userChoice).outcome === 'accepted';
+    } catch { accepted = false; }
+    finally {
+      busy = false;
+      updatePanel();
+      if (!accepted && !installed) document.querySelectorAll('.install-help').forEach(el => { el.open = true; });
+    }
+  }
+  window.InstallApp = Object.freeze({panel, prompt});
+  if (!web) return;
+  const scope = new URL('./', location.href).href;
+  const scriptURL = new URL('./sw.js', scope).href;
+  addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferred = event;
+    accepted = false;
+    updatePanel();
+  });
+  addEventListener('appinstalled', () => {
+    installed = true;
+    deferred = null;
+    updatePanel();
+  });
+  if (!('serviceWorker' in navigator)) {
+    cacheState = '当前浏览器不支持离线使用。';
+    return;
+  }
+
+  // Ask the active worker instead of treating successful registration as
+  // proof the shell was stored. Never reload a page with a pending edit.
+  let generation = 0;
+  function probe(worker) {
+    if (!worker || worker.scriptURL !== scriptURL) return;
+    const current = ++generation;
+    const channel = new MessageChannel();
+    function finish(text) {
+      clearTimeout(timer);
+      channel.port1.close();
+      if (current !== generation) return;
+      cacheState = text;
+      updatePanel();
+    }
+    const timer = setTimeout(() => finish('暂时无法确认离线状态。'), 5500);
+    channel.port1.onmessage = e => finish(e.data === true ?
+      '可以离线打开。跨设备同步需要联网。' : '离线内容尚未就绪，请联网登录并重新打开。');
+    try { worker.postMessage('zhixinglu:offline-status', [channel.port2]); }
+    catch { finish('暂时无法确认离线状态。'); }
+  }
+  function failed() {
+    if (navigator.serviceWorker.controller?.scriptURL === scriptURL) return probe(navigator.serviceWorker.controller);
+    cacheState = '未能保存离线内容，请联网后重新打开。';
+    updatePanel();
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', () => probe(navigator.serviceWorker.controller));
+  addEventListener('pageshow', () => probe(navigator.serviceWorker.controller));
+  navigator.serviceWorker.register(scriptURL, {scope, updateViaCache:'none'}).then(registration => {
+    const pending = registration.installing;
+    if (pending) pending.addEventListener('statechange', () => {
+      if (pending.state === 'redundant' && !registration.active) failed();
+    });
+    if (!registration.active && !pending && !registration.waiting) failed();
+    navigator.serviceWorker.ready.then(ready => probe(ready.active), failed);
+  }, failed);
+})();
+
+// Only the dedicated public project URL + publishable key are shipped.
+// Public signup is never used. The owner check is enforced by PostgreSQL.
+const Account=(()=>{
+ const slot='zhixinglu:session:'+PROJECT.url,uidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ let session,active=false,busy=false,ws,heartbeat,retry,restore=null;
+ const cached=()=>{try{const x=JSON.parse(localStorage.getItem(slot));if(x&&uidPattern.test(x.uid)&&x.access&&x.refresh&&Number.isFinite(x.expires))return x}catch{}return null};
+ session=cached();
+ const root=()=>new URL('./',location.href).href;
+ function remember(x){localStorage.setItem(slot,JSON.stringify(x));session=x}
+ function parse(x){
+   if(!x?.access_token||!x.refresh_token||!uidPattern.test(x.user?.id))throw Error('invalid_session');
+   return {access:x.access_token,refresh:x.refresh_token,uid:x.user.id,expires:Date.now()+1000*Number(x.expires_in||3600)}
+ }
+ async function send(path,{method='GET',body,access,headers={},timeout=15000}={}){
+   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),timeout);
+   try{
+     const raw=body instanceof Blob;
+     const r=await fetch(PROJECT.url+path,{method,headers:{apikey:PROJECT.key,...(access?{Authorization:'Bearer '+access}:{}),
+       ...(body&&!raw?{'Content-Type':'application/json'}:{}),...headers},
+       body:raw?body:body?JSON.stringify(body):undefined,signal:ac.signal,redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',credentials:'omit'});
+     return r
+   }finally{clearTimeout(timer)}
+ }
+ async function auth(path,data){
+   const r=await send('/auth/v1/'+path,{method:'POST',body:data});
+   if(!r.ok){let problem=await r.json().catch(()=>({}));
+     throw Error(r.status===429?'too_many':r.status>=500?'auth_server':problem.error_code||problem.code||'not_valid')}
+   return r.json()
+ }
+ async function check(s){
+   const r=await send('/rest/v1/zx_owner?select=user_id&user_id=eq.'+s.uid,{access:s.access});
+   if(!r.ok)throw Error(r.status===401?'auth':'setup');
+   const rows=await r.json();if(rows.length!==1||rows[0].user_id!==s.uid)throw Error('denied');
+ }
+ const locked=fn=>navigator.locks?.request?navigator.locks.request(slot,fn):fn();
+ async function refresh(force=false){
+   if(restore)return restore;
+   restore=locked(async()=>{
+     const current=cached();
+     if(!current||current.uid!==session?.uid)throw Error('auth');
+     if(current.expires>Date.now()+90000&&(!force||current.access!==session.access)){session=current;return current}
+     let updated;
+     try{updated=parse(await auth('token?grant_type=refresh_token',{refresh_token:current.refresh}))}
+     catch(e){if(['refresh_token_not_found','refresh_token_already_used','session_not_found','user_not_found','not_valid','invalid_grant','bad_jwt'].includes(e.message))throw Error('auth');throw e}
+     if(updated.uid!==current.uid||cached()?.refresh!==current.refresh)throw Error('auth');
+     remember(updated);if(ws?.readyState===1)emit('access_token',{access_token:updated.access});return updated;
+   });
+   try{return await restore}finally{restore=null}
+ }
+ function closeSession(){
+   active=false;clearTimeout(retry);clearInterval(heartbeat);if(ws){ws.onclose=null;ws.close();ws=null}
+   try{localStorage.removeItem(slot)}catch{}
+   session=null;
+ }
+ function expire(){closeSession();location.replace(root())}
+ async function api(path,options={}){
+   if(!active||!session)throw Error('auth');
+   try{
+     let s=await refresh(),r=await send(path,{...options,access:s.access});
+     if(r.status===401){s=await refresh(true);r=await send(path,{...options,access:s.access});if(r.status===401)throw Error('auth')}
+     return r
+   }catch(e){if(e.message==='auth')expire();throw e}
+ }
+ let seq=0;
+ function emit(event,payload,topic='realtime:zhixinglu'){
+   if(ws?.readyState===1)ws.send(JSON.stringify({topic,event,payload,ref:String(++seq)}))
+ }
+ function listen(){
+   if(!active||ws||!navigator.onLine||document.hidden||!window.WebSocket)return;
+   clearTimeout(retry);
+   const url=PROJECT.url.replace(/^https:/,'wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(PROJECT.key)+'&vsn=1.0.0';
+   try{ws=new WebSocket(url)}catch{return}
+   ws.onopen=()=>{
+     emit('phx_join',{config:{broadcast:{self:false},presence:{key:''},postgres_changes:[{event:'*',schema:'public',table:'zx_state',filter:'user_id=eq.'+session.uid}]},access_token:session.access});
+     heartbeat=setInterval(()=>{if(document.hidden){ws?.close();return}emit('heartbeat',{},'phoenix')},24000)
+   };
+   ws.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==='postgres_changes')Sync.run()}catch{}};
+   ws.onclose=()=>{ws=null;clearInterval(heartbeat);if(active&&navigator.onLine)retry=setTimeout(listen,30000)}
+ }
+ function enter(){
+   if(active)return;active=true;
+   $('#access').remove();$('#app').hidden=false;document.body.classList.remove('locked');
+   startStudy(session.uid);
+   listen();addEventListener('online',listen);document.addEventListener('visibilitychange',()=>{if(!document.hidden)listen()})
+ }
+ const message=t=>{$('#signin-message').textContent=t};
+ function describe(e){
+   return ({setup:'私人数据库尚未配置好，请稍后再试。',denied:'此账号没有知行录的访问权限。',too_many:'请求过于频繁，请稍后再试。',auth_server:'认证服务暂时不可用，请稍后再试。',invalid_credentials:'邮箱或密码不正确，请重试。',auth:'请重新登录以恢复同步。',not_valid:'请检查邮箱和密码。',email_not_confirmed:'请确认此账号已在控制台开通。'})[e.message]||
+   (e.name==='TypeError'||e.name==='AbortError'?'暂时无法连接，请检查网络后重试。':'未能完成验证，请检查邮箱和登录信息。')
+ }
+ async function submit(e){
+   e.preventDefault();if(busy)return;
+   busy=true;$('#login-submit').disabled=true;
+   const email=$('#login-email').value.trim();
+   try{
+     message('正在连接…');
+     const s=parse(await auth('token?grant_type=password',{email,password:$('#login-secret').value}));
+     $('#login-secret').value='';
+     await check(s);remember(s);enter()
+   }catch(error){if(!active)message(describe(error))}
+   finally{busy=false;if(!active)$('#login-submit').disabled=false}
+ }
+ async function boot(){
+   $('#login-art').innerHTML=hills();$('#login-symbol').innerHTML=icon('book',23);
+   $('#login-show').onclick=()=>{
+     const field=$('#login-secret'),visible=field.type==='password',button=$('#login-show');
+     field.type=visible?'text':'password';button.textContent=visible?'隐藏':'显示';
+     button.setAttribute('aria-label',button.textContent+'密码');button.setAttribute('aria-pressed',String(visible));
+   };
+   $('#login-form').onsubmit=submit;
+   if(location.protocol==='file:'){message('请从知行录的正式 HTTPS 地址打开后登录。');$('#login-submit').disabled=true;return}
+   if(location.hash.includes('access_token=')||location.hash.includes('error_description=')){
+     history.replaceState(null,'',location.pathname);message('请使用你在控制台设置的知行录密码。');return
+   }
+   if(!session)return;
+   if(!navigator.onLine)return enter();
+   $('#login-submit').disabled=true;message('正在恢复登录…');
+   try{await refresh();await check(session);enter()}
+   catch(e){
+     if(!active&&session&&(e.name==='TypeError'||e.name==='AbortError')){enter();return}
+     if(e.message==='auth'||e.message==='denied')closeSession();
+     if(!active)message(describe(e))
+   }
+   finally{if(!active)$('#login-submit').disabled=false}
+ }
+ async function logout(){
+   if(!confirm('退出本设备？再次使用需重新验证。离线笔记和已下载的书仍保留在这台设备上。'))return;
+   const token=session?.access;closeSession();
+   try{await send('/auth/v1/logout?scope=local',{method:'POST',access:token,timeout:3500})}catch{}
+   location.replace(root())
+ }
+ addEventListener('storage',e=>{if(e.key===slot&&active&&cached()?.uid!==session.uid)location.replace(root())});
+ return {boot,api,logout,owner:()=>session?.uid,enabled:()=>active};
+})();
+
+const LibraryScope=window.LibraryScope=()=>Account.owner();
+const Store=(()=>{
+ function ensure(r){
+   if(!r.ok)throw Error(r.status===403||r.status===401?'auth':r.status===413?'large':r.status===404?'setup':'server')
+ }
+ async function read(rev){
+   const uid=Account.owner();
+   const rowsFor=async fields=>{
+      const r=await Account.api('/rest/v1/zx_state?select='+fields+'&user_id=eq.'+uid);
+      ensure(r);const rows=await r.json();
+      if(!Array.isArray(rows)||rows.length>1)throw Error('invalid');
+      return rows[0]
+   };
+   if(rev>0){
+     const head=await rowsFor('rev');
+     if(!head||!Number.isSafeInteger(head.rev)||head.rev<rev)throw Error('missing');
+     if(head.rev===rev)return {code:304}
+   }
+   const row=await rowsFor('rev,data');
+   if(!row&&rev>0)throw Error('missing');
+   return {code:200,response:row||{rev:0,data:null}}
+ }
+ async function saveState(input){
+   if(new Blob([input]).size>1200000)throw Error('large');
+   const {rev,data}=JSON.parse(input),uid=Account.owner();
+   const url='/rest/v1/zx_state?select=rev'+(rev?'&user_id=eq.'+uid+'&rev=eq.'+rev:'');
+   const r=await Account.api(url,{method:rev?'PATCH':'POST',headers:{Prefer:'return=representation'},
+     body:rev?{rev:rev+1,data}:{user_id:uid,rev:1,data}});
+   if(r.status!==409){
+     ensure(r);const rows=await r.json();
+     if(rows.length===1&&rows[0].rev===rev+1)return {code:200,response:rows[0]}
+   }
+   return {code:409,response:(await read(0)).response}
+ }
+ return {read,saveState};
+})();
+
+window.CloudBook=(()=>{
+ const maximum=50*1024*1024;
+ const index=i=>Number.isInteger(i)&&i>=0&&i<10;
+ const path=i=>{
+   if(!index(i)||!Account.enabled())throw Error('请先登录。');
+   if(!navigator.onLine)throw Error('当前离线，请联网后再试。');
+   return 'zx-books/'+Account.owner()+'/'+i+'.zxbook'
+ };
+ function head(bytes){
+   const nl=bytes.indexOf(10);if(nl<=0||nl>=4096)throw Error('云端文件说明无法识别。');
+   const value=JSON.parse(new TextDecoder().decode(bytes.subarray(0,nl)));
+   if(!value||typeof value.name!=='string'||value.name.length>460||!/\.(pdf|epub|txt)$/i.test(value.name)||!Number.isSafeInteger(value.size)||value.size<=0||value.size>maximum)throw Error('请核对原文件格式。');
+   return {value,n:nl+1}
+ }
+ async function download(i,info){
+   const r=await Account.api('/storage/v1/object/authenticated/'+path(i),{headers:info?{Range:'bytes=0-4095'}:{},timeout:100000});
+   if(!r.ok){
+     const err=await r.json().catch(()=>({}));
+     if(info&&[400,404].includes(r.status)&&!/[Bb]ucket/.test([err.error,err.code,err.message].join(' '))){
+       const list=await Account.api('/storage/v1/object/list/zx-books',{method:'POST',body:{prefix:Account.owner()+'/',limit:50,search:i+'.zxbook'}});
+       if(list.ok){
+         const rows=await list.json();
+         if(Array.isArray(rows)&&!rows.some(item=>item.name===i+'.zxbook'))return null;
+       }
+     }
+     throw Error('无法读取私有云，请检查书库权限和网络。')
+   }
+   if(Number(r.headers.get('content-length'))>maximum)throw Error('云端文件过大。');
+   const bytes=new Uint8Array(await r.arrayBuffer()),{value,n}=head(bytes);
+   if(info)return value;
+   if(bytes.length!==n+value.size)throw Error('文件不完整，请重新下载。');
+   return new File([bytes.subarray(n)],value.name,{type:/\.pdf$/i.test(value.name)?'application/pdf':/\.epub$/i.test(value.name)?'application/epub+zip':'text/plain'})
+ }
+ async function put(i,file,confirmed=null){
+   const url='/storage/v1/object/'+path(i);
+   if(file.name.length>460)throw Error('请缩短文件名。');
+   if(confirmed){
+     const latest=await download(i,true);
+     if(!latest||latest.updated!==confirmed.updated||latest.name!==confirmed.name||latest.size!==confirmed.size)throw Error('云端文件已变化，请重新确认后再上传。')
+   }
+   const meta={name:file.name,size:file.size,updated:new Date().toISOString()};
+   const body=new Blob([JSON.stringify(meta)+'\n',file],{type:'application/octet-stream'});
+   if(body.size>maximum)throw Error('云端单本限 50 MB。较大的文件可保留在本机。');
+   const r=await Account.api(url,{method:'POST',body,timeout:150000,headers:{'x-upsert':confirmed?'true':'false','Content-Type':'application/octet-stream','Cache-Control':'no-store'}});
+   if(r.status===409||(r.status===400&&!confirmed&&/duplicate|already exists/i.test(await r.text())))throw Error('另一台设备已上传这本书，请重新确认。');
+   if(!r.ok)throw Error('上传失败，请检查私有书库权限或文件大小。');
+ }
+ return {put,get:i=>download(i,false),info:i=>download(i,true),
+   position:i=>index(i)?db.locations[i]:null,mark:(i,x)=>{if(index(i)&&Account.enabled()&&validPosition(x)&&!same(x,db.locations[i])){db.locations[i]=x;save()}}}
+})();
+function startStudy(uid){
+ key='zhixinglu_v1:'+uid;
+ loadStudy();Sync.load();
+ $('#symbol').innerHTML=icon('book',23);
+ $('#planOpen').insertAdjacentHTML('afterbegin',icon('cal',19));
+ display();Sync.begin()
+}
+
+const Sync=(()=>{
+ const network=/^https?:$/.test(location.protocol),connected=()=>Account.enabled();let meta,recovery;
+ let base=init(),rev=0,busy=false,again=false,clock,conflict=null,waiting=false,invalid=false,dirty=false;
+ let status=network?'正在检查同步':'离线文件 · 仅本机保存';
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const focused=()=>!!document.querySelector('dialog[open],textarea:focus,input:focus,select:focus,form details[open],details[open] form');
+ const errors={locations:'电子书页码',notes:'每周结论',booknotes:'读书笔记',answers:'问题草稿',states:'阅读状态',pin:'长期追问',week:'本周课程',history:'观点历史',pred:'预测',dec:'决策',log:'反思',draft:'预测草稿',memo:'决策草稿',reflection:'反思草稿'};
+ function load(){meta=key+':base';recovery=key+':safety';if(network&&storage)try{
+   const old=JSON.parse(localStorage.getItem(meta)||'null');
+   if(old){if(!Number.isSafeInteger(old.rev)||old.rev<0||!valid(old.data))throw Error();
+     rev=old.rev;base={...init(),...old.data}}
+   dirty=!same(db,base);
+ }catch{invalid=true;status='本机同步信息异常 · 请先导出备份'}}
+ function panel(){
+   return `<section class="box spacer"><div class="spread"><h2>设备同步</h2>${network?btn('立即同步','Sync.run(true)','soft'):''}</div>
+   <p class="meta" data-sync-label></p><div class="meta">${network?'学习进度、笔记、判断和实验记录自动同步。原书需在书架手动上传和下载。同一处的不同修改会请你选择。':'当前是独立文件。请在手机和电脑上打开同一个已部署的私有地址，以启用自动同步。'}</div>
+   <div id="sync-actions"></div><div id="safety-action"></div></section>`;
+ }
+ function paint(){
+   let label=storage?status:'临时模式 · 请及时导出备份';
+   document.querySelectorAll('[data-sync-label]').forEach(el=>{if(el.textContent!==label)el.textContent=label});
+   const bar=$('#syncbar'),alert=conflict?'两端修改了同一处 · 请处理后继续同步':waiting?'收到另一台设备的更新，结束编辑后合并':dirty&&!busy&&network&&!invalid&&status.includes('失败')?status:'';
+   if(bar){bar.hidden=!alert;bar.textContent=alert}
+   const c=$('#sync-actions');
+   if(c&&conflict){
+     const {remote,keys}=conflict;
+     const diff=keys.map(s=>{let [k,i]=s.split('.');const take=obj=>{let t=i===undefined?obj[k]:obj[k][i];return esc(typeof t==='string'?t:JSON.stringify(t))};
+       return '<div class="call"><b>'+esc(errors[k]||k)+(i==null?'':' · '+(Number(i)+1))+'</b><p class="copy">本机　'+take(db)+'</p><p class="copy">云端　'+take(remote.data)+'</p></div>'}).join('');
+     c.innerHTML=diff+'<p class="meta">仅为冲突项选择版本。其余修改会合并。另一份完整记录将暂存本机，可下载。</p><div class="row">'+btn('保留本机修改','Sync.choose(false)','soft')+btn('保留云端修改','Sync.choose(true)','soft')+'</div>';
+   }else if(c)c.replaceChildren();
+   const safe=$('#safety-action');
+   if(safe&&storage)try{safe.innerHTML=localStorage.getItem(recovery)?btn('下载上次冲突副本','Sync.download()'):''}catch{}
+ }
+ function say(t){status=t;paint()}
+ function schedule(delay=1000){clearTimeout(clock);if(network&&storage&&!invalid&&!conflict)clock=setTimeout(()=>run(),delay)}
+ function changed(){if(!network||invalid)return;dirty=true;if(conflict){paint();return}say(navigator.onLine?'本机已保存 · 待同步':'离线保存 · 联网后同步');schedule()}
+ function accepted(current,latest){
+   localStorage.setItem(key,JSON.stringify(current));
+   localStorage.setItem(meta,JSON.stringify(latest));
+   const changed=!same(db,current);
+   base=copy(latest.data);rev=latest.rev;db=current;dirty=!same(base,db);
+   if(changed)redraw()
+ }
+ function integrate(remote,prefer=null){
+   if(!Number.isSafeInteger(remote.rev)||remote.rev<rev||(remote.rev===0?remote.data!==null:!valid(remote.data)))throw Error('invalid');
+   remote={rev:remote.rev,data:remote.rev===0?init():{...init(),...remote.data}};
+   if(remote.rev===rev&&same(base,remote.data))return true;
+   let result=reconcile(base,db,remote.data);
+   if(!result.value&&prefer!==null){
+     const l=copy(db),r=copy(remote.data);
+     for(const name of result.conflicts){
+       const [k,i]=name.split('.'),to=prefer?l:r,from=prefer?r:l;
+       if(i===undefined)to[k]=from[k];else to[k][i]=from[k][i]
+     }
+     localStorage.setItem(recovery,JSON.stringify(prefer?db:remote.data));
+     result=reconcile(base,l,r)
+   }
+   if(!result.value){
+     conflict={remote,keys:result.conflicts};say('同步暂停 · 请选择要保留的修改');return false
+   }
+   if(!valid(result.value))throw Error('invalid');
+   accepted(result.value,remote);return true
+ }
+ function choose(cloud){
+   if(!conflict)return;
+   if(!confirm('确定采用'+(cloud?'云端':'本机')+'的冲突内容？另一份完整记录会保存在本机，替换上一次的冲突副本。'))return;
+   try{let {remote}=conflict;conflict=null;
+      if(integrate(remote,cloud)){paint();schedule(0)}
+   }catch{say('处理失败 · 请导出备份后再试');schedule(4000)}
+ }
+ function download(){const prev=JSON.parse(localStorage.getItem(recovery));if(valid(prev))backup(prev,'冲突副本')}
+ const request=(method,body)=>method==='GET'?Store.read(rev):Store.saveState(body);
+ async function run(force=false){
+   if(!connected()||!network||!storage||invalid||conflict){paint();return}
+   if(busy){again=true;return}
+   if(!navigator.onLine){say(dirty?'离线保存 · 联网后同步':'离线阅读 · 等待网络');return}
+   if(!force&&focused()&&!dirty){waiting=true;return}
+   busy=true;waiting=false;let failed=false;
+   try{
+     if(force||dirty)say('正在同步…');
+     const {code,response}=await request('GET');
+     if(code!==304){
+       if(focused()&&response.rev!==rev){waiting=true;say('有新记录 · 完成编辑后更新');return}
+       if(!integrate(response))return
+     }
+     dirty=!same(db,base);
+     if(dirty){
+       const sent=copy(db);
+       if(!valid(sent))throw Error('invalid');
+       const result=await request('PUT',JSON.stringify({rev,data:sent}));
+       if(result.code===409){
+         if(focused()){waiting=true;say('有新记录 · 完成编辑后合并');return}
+         if(!integrate(result.response))return;
+         again=true;return;
+       }
+       if(result.response.rev!==rev+1)throw Error('invalid');
+       accepted(db,{rev:rev+1,data:sent});
+     }
+     say(dirty?'本机已保存 · 待同步':'已同步 · '+now().slice(-5));
+     if(force)msg(dirty?'新修改正在排队':'学习记录已同步');
+   }catch(e){
+     failed=true;if(e.message==='missing'){invalid=true;showAlert('云端记录异常。为保护本机笔记，已暂停同步，请先导出备份。')}
+     say(({missing:'云端记录异常 · 已暂停写入，请先导出备份',setup:'同步失败 · 数据库尚未就绪',auth:'同步失败 · 请重新登录后刷新',large:'同步失败 · 记录过大，请导出备份',invalid:'同步失败 · 数据异常，请先备份'})[e.message]||'同步失败 · 已保存在本机，将自动重试')
+   }finally{
+     busy=false;paint();
+     if(!waiting&&!failed&&(again||dirty))schedule(900);again=false
+   }
+ }
+ function begin(){
+   paint();if(!network)return;run();
+   setInterval(()=>{if(document.visibilityState==='visible')run()},60000);
+   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'||dirty)run()});
+   document.addEventListener('focusout',()=>{if(waiting||dirty)schedule(280)});
+   addEventListener('online',()=>run());addEventListener('offline',()=>say('离线保存 · 联网后同步'));
+   addEventListener('storage',e=>{if(e.key===meta&&!dirty&&!focused())schedule(500)})
+ }
+ return {load,begin,paint,panel,changed,run,choose,download}
+})();
+
+Account.boot();</script></body></html>

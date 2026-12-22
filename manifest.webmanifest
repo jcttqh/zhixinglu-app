@@ -1,0 +1,16 @@
+{
+  "start_url": "./",
+  "scope": "./",
+  "name": "知行录",
+  "short_name": "知行录",
+  "lang": "zh-CN",
+  "description": "读书、记录判断、练习决策与复盘。",
+  "display": "standalone",
+  "background_color": "#f6f7f1",
+  "theme_color": "#f6f7f1",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
