@@ -263,6 +263,61 @@ body.locked{padding:0}
 #access #signin-message:empty{min-height:0;margin:20px 0 0}
 #access #login-secret{margin-top:6px}
 #access #login-show{top:8px}
+
+.zr-progress{color:var(--leaf);font-size:.83rem;font-variant-numeric:tabular-nums;margin-top:4px}
+body:has(.zx-reader[open]){overflow:hidden;overscroll-behavior:none}
+.zx-reader{margin:auto;width:min(940px,96vw);height:min(95vh,1100px);height:min(95dvh,1100px);max-width:none;max-height:none;overflow:hidden;position:fixed;border:1px solid var(--line);color:var(--ink);background:var(--page);border-radius:20px;padding:0;box-shadow:0 20px 110px #08231940}
+.zx-reader::backdrop{background:rgba(14,32,28,.52)}
+.zx-reader[open]{display:flex;flex-direction:column}
+.zx-reader [hidden]{display:none!important}
+.zx-reader button{padding:6px 12px;min-height:42px;line-height:1.35}
+.zx-reader button:disabled{opacity:.37;cursor:default}
+.zr-top,.zr-tools{display:flex;align-items:center;gap:8px}
+.zr-top{padding:12px 18px;border-bottom:1px solid var(--line);flex:none;background:var(--cream)}
+.zr-top button,.zr-tools button{color:var(--leaf);background:transparent;border:0;white-space:nowrap;flex:none}
+.zr-heading{flex:1;padding-left:6px}
+.zr-heading strong,.zr-heading small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.5}
+.zr-heading small,.zr-state{font-size:.78rem;color:var(--dim)}
+.zr-wait{margin:auto;text-align:center;color:var(--dim);padding:28px}
+.zr-body,.zr-menu,.zr-pad{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.zr-body{outline:0;scrollbar-gutter:stable;overflow-anchor:none;touch-action:pan-y pinch-zoom}
+.zr-body article{display:block;max-width:40rem;margin:auto;padding:32px 20px 56px}
+.zr-text{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:.035em;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere;line-break:strict;user-select:text;-webkit-user-select:text}
+.zr-body img{display:block;max-width:100%;max-height:61vh;object-fit:contain;margin:0 auto 16px;cursor:zoom-in}
+.zr-body:has(.zr-large){touch-action:auto}
+.zr-body img.zr-large{width:max(150%,760px);max-width:none;max-height:none;cursor:zoom-out}
+.zr-menu,.zr-pad{position:relative;width:100%;max-width:44rem;margin:0 auto;padding:18px 20px 24px}
+.zr-menu button{display:flex;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;line-height:1.6;justify-content:space-between;text-align:left;overflow-wrap:anywhere;padding:13px}
+.zr-menu button span+span{color:var(--dim);font-weight:400;flex:none}
+.zr-menu button[aria-current],.zr-top button[aria-pressed=true]{background:var(--quiet);color:var(--leaf)}
+.zr-pad{display:flex;gap:15px;flex-direction:column}
+.zr-pad textarea{width:100%;min-height:7em;flex:1;font-size:17px;line-height:1.9;resize:none;margin:0;padding:18px}
+.zr-pad button{flex:none}
+.zr-foot{display:grid;grid-template-columns:1fr auto;gap:3px 22px;padding:3px 24px 10px;border-top:1px solid var(--line);background:var(--cream);flex:none}
+.zr-tools{justify-content:space-between}
+.zr-tools label{display:flex;align-items:center;gap:6px;font-size:.95rem;font-weight:400;margin:0;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.zr-num{border:1px solid var(--line);background:var(--page);padding:4px 2px;min-height:34px;appearance:textfield;-moz-appearance:textfield;border-radius:8px;font:500 16px/1.2 Arial;color:var(--ink);margin:0;width:3.5em;text-align:center}
+.zr-num::-webkit-inner-spin-button,.zr-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.zx-reader .zr-track{grid-column:1/-1;display:block;accent-color:var(--leaf);cursor:pointer;width:100%;border:0;padding:0;height:27px;min-height:0;margin:0;background:transparent}
+.zr-tools+.zr-tools{border-left:1px solid var(--line);padding-left:20px}
+.zr-state{line-height:1.4;text-align:center}
+.zr-sync-tip{font-size:.84rem;color:var(--red);padding:8px 18px;background:var(--quiet)}
+@media(hover:hover){.zr-menu button:hover,.zr-top button:hover,.zr-tools button:hover{background:var(--quiet);color:var(--leaf)}}
+@media(max-width:720px),(max-height:590px){
+ .zx-reader{border:0;border-radius:0;width:100%;height:100%;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .zr-top{gap:2px;padding:7px 8px}
+ .zx-reader button{padding:6px 9px}
+ .zr-heading{padding:0 4px}
+ .zr-body article{padding:19px 20px 35px}
+ .zr-menu,.zr-pad{padding:14px}
+ .zr-menu button{padding:12px 8px}
+ .zr-foot{display:block;padding:0 14px 3px}
+ .zr-tools+.zr-tools{border:none;padding:0}
+ .zr-foot button{min-height:38px}
+ .zr-prev,.zr-next{background:var(--quiet)!important}
+ .zr-tools label{gap:4px}
+}
+@media(max-height:500px){.zr-foot{display:grid;column-gap:8px;grid-template-columns:1.15fr 1fr}.zx-reader .zr-track{height:18px}.zr-tools{gap:3px}.zr-top{padding:2px 6px}}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -457,7 +512,7 @@ function display(y=0){
 const readingStep=[0,1,0,0,2,0,1,1,0,1,0,2];
 const mainB=[0,0,2,1,0,3,4,7,6,6,9,8],mainQ=[16,18,13,4,1,11,5,7,12,10,17,14];
 const blurbs=['把有限的时间留给最重要的选择。','算一算，降本之后的回本门槛。','把对手的选择放进你的计划。','分清价格上涨与实际增长。','沿着资金流向，追踪一次政策变化。','找到能改变规则的人。','谁愿意为共同利益付出时间？','从政策原文追到实际拨款。','沿着一笔交易，读懂三张报表。','从年报看懂收入从哪里来。','用一个明确的结果检验你的判断。','给自己的下一个选择写一份备忘录。'];
-function oneBook(i){const b=books[i];return btn(`<span class="mini">${cover(i)}</span>${detail('《'+b.title+'》',b.topic+' · '+states[db.states[i]])}`,'switchPage(\'book\','+i+')','item')}
+function oneBook(i){const b=books[i];return btn(`<span class="mini">${cover(i)}</span>${detail('《'+b.title+'》',b.topic+' · '+states[db.states[i]])}`,'Edition.open('+i+')','item')}
 function oneQ(i){const q=qs[i],fav=db.fav.includes(i),versions=db.history[i].length;
 return `<div class="qrow">${btn('<span class="num">'+num(i+1)+'</span>'+detail(q.title,topics[Math.floor(i/5)]+' · '+(versions?'已记 '+versions+' 版':db.answers[i]?'草稿':'第 '+q.week+' 周')),"switchPage('question',"+i+")",'qlink')}${btn(icon('flag',20),'toggleFav('+i+')','pin '+(fav?'yes':''),'aria-pressed="'+fav+'" aria-label="'+(fav?'取消收藏':'收藏')+q.title+'"')}</div>`}
 function home(){
@@ -467,7 +522,7 @@ function home(){
  return `<div class="spread introline"><span>${+dd[1]} 月 ${+dd[2]} 日　星期${day}</span><span>已完成 ${db.done.length} / 12 周</span></div>
  <section class="mast">${hills()}<div class="tag">第 ${num(i+1)} 周　/　${w[1]}</div><h1>${w[2]}</h1><p class="intro">${blurbs[i]}</p><div class="row">${btn((db.done.includes(i)?'回顾本周':tomorrow),"switchPage('lesson',"+i+")",'start')}<span class="underhero">${w[0]}</span></div></section>
  <div class="homegrid"><section>${section('本周三件事',badge(done+' / 3'))}
- ${panel(item('读《'+books[b].title+'》',books[b].purpose,'book',"switchPage('book',"+b+")",status[0]?tick(true):'<span class="read-link">打开 ›</span>',0)+item('思考一个问题',qs[q].title,'questions',"switchPage('question',"+q+")",tick(status[1]),1)+item('写下本周结论',w[0]+' · 完成练习与回看','pen',"switchPage('lesson',"+i+")",tick(status[2]),2))}
+ ${panel(item('读《'+books[b].title+'》',books[b].purpose,'book',"Edition.open("+b+")",status[0]?tick(true):'<span class="read-link">打开 ›</span>',0)+item('思考一个问题',qs[q].title,'questions',"switchPage('question',"+q+")",tick(status[1]),1)+item('写下本周结论',w[0]+' · 完成练习与回看','pen',"switchPage('lesson',"+i+")",tick(status[2]),2))}
  </section><section>${dueN+dueD?section('到期复盘')+panel(item('有 '+(dueN+dueD)+' 条记录待复盘','核对原来的判断和现在的结果','clock','go('+(dueN?2:3)+')')):''}
  ${section('长期追问',btn('全部问题','jump(2)'))}
  <div class="panel focusbox"><button class="stem" onclick="switchPage('question',${db.pin})"><span class="quote">${topics[Math.floor(db.pin/5)]}　·　${num(db.pin+1)}</span><h2>${qs[db.pin].title}</h2><span class="meta">${icon('pen',16)} ${db.history[db.pin].length?'回看 '+db.history[db.pin].length+' 版判断':'记录第一版观点'}</span></button></div>
@@ -505,28 +560,29 @@ function complete(i){
 }
 function lesson(){const i=index,w=course[i],done=db.done.includes(i);
 return `<div class="widecol"><div class="spread">${back()}${db.week!==i?btn('设为本周','setWeek('+i+')','soft'):badge('本周研习')}</div>
-<div class="box"><div class="tag">第 ${num(i+1)} 周　 /　${w[1]} · ${w[0]}</div><h1>${w[2]}</h1><p>${w[3]}</p>${btn('打开《'+books[mainB[i]].title+'》',"switchPage('book',"+mainB[i]+")",'soft')}${links(w[4])}<div class="call"><b>动手试试</b><p>${w[5]}</p></div>
+<div class="box"><div class="tag">第 ${num(i+1)} 周　 /　${w[1]} · ${w[0]}</div><h1>${w[2]}</h1><p>${w[3]}</p>${btn('打开《'+books[mainB[i]].title+'》',"Edition.open("+mainB[i]+")",'soft')}${links(w[4])}<div class="call"><b>动手试试</b><p>${w[5]}</p></div>
 ${[7,10].includes(i)?btn('打开真实案例','go(1)','soft'):i===11?btn('写一份决策备忘录','go(3)','soft'):''}
 ${noteArea('notes',i,'我目前的结论','我观察到的事实、我的判断和一个可能推翻它的例子…')}
 <details><summary>查看参考思路</summary><p>${w[6]}</p></details>
 <div class="spread">${btn(done?'撤销本周完成':'完成本周练习','complete('+i+')',done?'soft':'primary')}${i<11?btn('阅读下一周',"switchPage('lesson',"+(i+1)+")"):btn('查看成长记录','jump(4)')}</div></div>
 ${section('配套阅读与问题')}${panel(oneBook(mainB[i])+oneQ(mainQ[i])+qs.map((q,k)=>q.week===i+1&&k!==mainQ[i]?oneQ(k):'').join(''))}</div>`}
 function shelf(){const pick=books.map((b,i)=>i).filter(i=>!filter||db.states[i]===filter-1);
-return head('我的书架','')+CoreReader.card()+section('阅读书单',badge('10 本 · 按顺序'))+
- '<p class="meta">原书需自行导入，支持 EPUB、PDF 和 TXT。点封面可查看详情和读书笔记。</p>'+
+return head('我的书架','点封面直接读原书。阅读进度和笔记会自动同步。',badge('共 10 本'))+
+
  '<div class="tabs">'+['全部',...states].map((s,k)=>btn(s,'filter='+k+';display()','','data-active="'+(filter===k)+'" aria-pressed="'+(filter===k)+'"')).join('')+'</div>'+
- (pick.length?'<div class="reading-order">'+pick.map(shelfBook).join('')+'</div>':'<div class="empty">还没有标为「'+states[filter-1]+'」的书。可在书籍详情修改阅读状态。</div>')}
+ (pick.length?'<div class="reading-order">'+pick.map(shelfBook).join('')+'</div>':'<div class="empty">还没有标为「'+states[filter-1]+'」的书。可在书籍详情修改阅读状态。</div>')+section('拓展阅读')+CoreReader.card()}
 function shelfBook(i){
  const b=books[i];
  const show="switchPage('book',"+i+")";
- const card=btn(cover(i),show,'bookbtn','aria-label="《'+esc(b.title)+'》详情"');
+ const read='Edition.open('+i+')';
+ const card=btn(cover(i),read,'bookbtn','aria-label="阅读《'+esc(b.title)+'》"');
  return `<article class="shelf-book" aria-label="第 ${i+1} 本《${b.title}》">
  ${card}
  <div class="shelf-info">
- ${btn('<span class="num">'+num(i+1)+'</span><span>'+b.title+'</span>',show,'shelf-title')}
+ ${btn('<span class="num">'+num(i+1)+'</span><span>'+b.title+'</span>',read,'shelf-title')}
  <div class="meta shelf-author">${b.author}</div>
- <p class="shelf-purpose">${b.purpose}</p></div>
- <div class="shelf-actions">${BookFiles.panel(i,true)}
+ <p class="shelf-purpose">${b.purpose}</p>${Edition.progress(i)}</div>
+ <div class="shelf-actions">${Edition.button(i)}
  ${btn('详情与笔记 ›',show,'flat shelf-more')}</div>
  <span class="shelf-status">${states[db.states[i]]}</span>
  </article>`;
@@ -534,9 +590,10 @@ function shelfBook(i){
 function task(i,k){db.read[i]^=(1<<k);if(db.states[i]===0&&db.read[i])db.states[i]=1;save();redraw()}
 function checkWeek(i){db.studied[i]=!db.studied[i];if(db.studied[i]&&!db.states[mainB[i]])db.states[mainB[i]]=1;save();redraw();msg(db.studied[i]?'已记录本周阅读':'已取消阅读标记')}
 function bookView(){const i=index,b=books[i],j=db.week;const bi=mainB.map((k,m)=>k===i?m:-1).filter(m=>m>=0);
-return `${back()}<div class="dual"><section class="box"><div class="bookhero">${btn(cover(i),'BookFiles.open('+i+')','open-cover','aria-label="导入或阅读《'+esc(b.title)+'》原书"')}<div><div class="kicker">第 ${num(i+1)} 本 · ${b.topic}</div><h1>${b.title}</h1><div class="meta">${b.author}</div><select aria-label="阅读状态" onchange="db.states[${i}]=Number(this.value);save();msg('阅读状态已更新')">${states.map((v,k)=>'<option value="'+k+'" '+(db.states[i]===k?'selected':'')+'>'+v+'</option>').join('')}</select></div></div>
+return `${back()}<div class="dual"><section class="box"><div class="bookhero">${btn(cover(i),'Edition.open('+i+')','open-cover','aria-label="阅读《'+esc(b.title)+'》原书"')}<div><div class="kicker">第 ${num(i+1)} 本 · ${b.topic}</div><h1>${b.title}</h1><div class="meta">${b.author}</div><select aria-label="阅读状态" onchange="db.states[${i}]=Number(this.value);save();msg('阅读状态已更新')">${states.map((v,k)=>'<option value="'+k+'" '+(db.states[i]===k?'selected':'')+'>'+v+'</option>').join('')}</select></div></div>
 <p class="purpose-line"><b>阅读目的</b>${b.purpose}</p>
-${BookFiles.panel(i)}
+${Edition.description(i)}<div class="row">${Edition.button(i)}${Edition.progress(i)}</div>
+<details class="book-supplement"><summary>其他版本 · 管理个人文件</summary>${BookFiles.panel(i)}</details>
 <div class="spread book-skip">${i?btn('‹ 上一本',"switchPage('book',"+(i-1)+")",'flat'):btn('全部书目','jump(1)','flat')}${i<books.length-1?btn('下一本 · '+books[i+1].title+' ›',"switchPage('book',"+(i+1)+")",'flat'):btn('回到书架','jump(1)','flat')}</div>
 <details class="book-supplement"><summary>辅助资料 · 3 篇原创导读与练习</summary>
 <p class="quiet">${b.intro}</p><div class="call"><b>带着问题读</b><p>${b.prompt}</p></div>${readingMenu(i)}
@@ -1255,7 +1312,7 @@ window.BookFiles = (() => {
     }
     const timer = setTimeout(() => finish('暂时无法确认离线状态。'), 5500);
     channel.port1.onmessage = e => finish(e.data === true ?
-      '可以离线打开。跨设备同步需要联网。' : '离线内容尚未就绪，请联网登录并重新打开。');
+      '应用和本机笔记可以离线打开。打开私有原书和跨设备同步需要联网。' : '离线内容尚未就绪，请联网登录并重新打开。');
     try { worker.postMessage('zhixinglu:offline-status', [channel.port2]); }
     catch { finish('暂时无法确认离线状态。'); }
   }
@@ -1325,8 +1382,11 @@ const Account=(()=>{
    });
    try{return await restore}finally{restore=null}
  }
+ addEventListener('pageshow',e=>{
+   if(e.persisted&&active&&cached()?.uid!==session?.uid){active=false;Edition.clear();location.replace(root())}
+ });
  function closeSession(){
-   active=false;clearTimeout(retry);clearInterval(heartbeat);if(ws){ws.onclose=null;ws.close();ws=null}
+   active=false;Edition.clear();clearTimeout(retry);clearInterval(heartbeat);if(ws){ws.onclose=null;ws.close();ws=null}
    try{localStorage.removeItem(slot)}catch{}
    session=null;
  }
@@ -1407,7 +1467,7 @@ const Account=(()=>{
    try{await send('/auth/v1/logout?scope=local',{method:'POST',access:token,timeout:3500})}catch{}
    location.replace(root())
  }
- addEventListener('storage',e=>{if(e.key===slot&&active&&cached()?.uid!==session.uid)location.replace(root())});
+ addEventListener('storage',e=>{if(e.key===slot&&active&&cached()?.uid!==session.uid){active=false;Edition.clear();location.replace(root())}});
  return {boot,api,logout,owner:()=>session?.uid,enabled:()=>active};
 })();
 
@@ -1514,12 +1574,214 @@ function startStudy(uid){
  Sync.begin()
 }
 
+// The bundle only contains controls. A book is requested after authentication,
+// checked in memory, and rendered as inert text and raster images.
+const Edition=(()=>{
+ const release='z1',cache=new Map();
+ let current=null,font=19;
+ function position(i){
+   const spot=db.locations[i],fields=spot?.tag?.split(':');
+   if(fields?.length!==4||fields[0]!==release||Number(fields[1])!==i+1)return;
+   const pages=Number(fields[2]),ratio=Number(fields[3]);
+   if(spot.page>0&&spot.page<=pages&&Number.isInteger(pages)&&pages<=10000&&Number.isInteger(ratio)&&ratio>=0&&ratio<=1000)
+     return {page:spot.page,pages,ratio}
+ }
+ function progress(i){
+   const p=position(i);
+   return p?'<div class="zr-progress">第 '+p.page+' / '+p.pages+' 页</div>':''
+ }
+ function button(i){return btn(position(i)?'继续阅读':'开始阅读','Edition.open('+i+')','primary zr-open')}
+ function description(i){
+   const info=[
+     '本文件收录至第 21 章，原件只有封面图，缺少正文插图。',
+     '由 MOBI 转换，含 11 章正文。','','原著第二版，对应 2006 年中文书目。文件未见版权页，保留原 PDF 的 406 页。第 351 页图 19.1 在原件中有缺损。',
+     '','由文字版排版。','版权页标注 2014 年第 1 版，按章节重建目录。','','',''
+   ][i];
+   return info?'<p class="meta">'+info+'</p>':''
+ }
+ async function read(i){
+   const volume=i+1;
+   const r=await Account.api('/rest/v1/zx_editions?select=volume,edition,part,parts,pages,digest,payload&edition=eq.'+release+'&volume=eq.'+volume+'&order=part.asc',{timeout:60000});
+   if(!r.ok)throw Error(r.status===403?'denied':'network');
+   const chunks=await r.json(),head=chunks?.[0];
+   if(!head)throw Error('denied');
+   if(!Array.isArray(chunks)||chunks.length>64||chunks.length!==head.parts||
+      !chunks.every((x,n)=>x.volume===volume&&x.edition===release&&x.part===n&&x.parts===head.parts&&x.pages===head.pages&&x.digest===head.digest&&typeof x.payload==='string'))throw Error('incomplete');
+   const bytes=Uint8Array.from(atob(chunks.map(x=>x.payload).join('')),x=>x.charCodeAt(0));
+   const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+   if(Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')!==head.digest)throw Error('incomplete');
+   if(!window.DecompressionStream)throw Error('unsupported');
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+   const data=await new Response(stream).json();
+   if(!Array.isArray(data.pages)||data.pages.length!==head.pages||!data.pages.every(t=>typeof t==='string'&&t.trim())||
+      !Array.isArray(data.toc)||!data.toc.length||!data.toc.every(([name,p])=>typeof name==='string'&&Number.isInteger(p)&&p>0&&p<=head.pages)||
+      !data.images||!Object.values(data.images).every(s=>typeof s==='string'&&/^data:image\/(webp|png|jpeg);base64,[a-z0-9+/]+=*$/i.test(s)))throw Error('incomplete');
+   return data
+ }
+ function clear(){
+   cache.clear();
+   if(current){const d=current.dialog;current=null;d.close();d.remove()}
+ }
+ function refresh(){current?.refresh?.()}
+ function open(i){
+   if(!Number.isInteger(i)||!books[i]||!Account.enabled()||!Account.owner()||current)return;
+   const owner=Account.owner(),d=document.createElement('dialog'),reader=current={dialog:d};
+   const active=()=>current===reader&&Account.enabled()&&Account.owner()===owner;
+   const get=s=>d.querySelector('.zr-'+s);
+   d.className='zx-reader';d.setAttribute('aria-label',books[i].title+' · 阅读原书');
+   d.innerHTML='<div class="zr-top"><button class="zr-back">‹ 返回</button><div class="zr-heading"><strong></strong><small></small></div><button class="zr-toc" disabled>目录</button><button class="zr-notes" disabled>笔记</button></div>'+
+    '<div class="zr-wait" role="status"><p></p><button hidden class="zr-retry soft">重新打开</button></div>'+
+    '<div class="zr-body" hidden tabindex="0"><article><img hidden alt=""><div class="zr-text"></div></article></div>'+
+    '<div class="zr-menu" hidden></div>'+
+    '<section class="zr-pad" hidden><div class="spread"><b>我的读书笔记</b><button class="zr-cite soft">插入页码</button></div><textarea aria-label="我的读书笔记" placeholder="写下你的想法…"></textarea><span class="zr-state" data-sync-label></span><button class="zr-done primary">返回原书</button></section>'+
+    '<div class="zr-foot" hidden><input class="zr-track" type="range" min="1" step="1" aria-label="阅读进度">'+
+    '<div class="zr-tools"><button class="zr-prev">上一页</button><label><input class="zr-num" type="number" min="1" inputmode="numeric" enterkeyhint="go" aria-label="跳到页码"> / <span></span></label><button class="zr-next">下一页</button></div>'+
+    '<div class="zr-tools"><button class="zr-less" aria-label="减小字号">A−</button><span class="zr-state" data-sync-label></span><button class="zr-more" aria-label="增大字号">A＋</button></div></div>'+
+    '<div class="zr-sync-tip" role="alert" hidden></div>';
+   const body=get('body'),text=get('text'),image=d.querySelector('img'),note=d.querySelector('textarea');
+   const menu=get('menu'),pad=get('pad'),number=get('num'),track=get('track'),foot=get('foot');
+   d.querySelector('strong').textContent=books[i].title;
+   document.body.append(d);d.showModal();
+   let data,total,pageNo=0,offset=0,restoring=false,mode='read',sequence=0,scrollTimer;
+   const visible=()=>active()&&data&&mode==='read'&&d.open;
+   function record(){
+     if(!active()||!pageNo)return;
+     const tag=[release,i+1,total,offset].join(':');
+     if(db.locations[i]?.tag===tag&&db.locations[i].page===pageNo&&db.states[i])return;
+     db.locations[i]={page:pageNo,tag};
+     if(!db.states[i])db.states[i]=1;
+     if(!save())foot.querySelector('.zr-state').textContent='本机空间不足 · 记录未保存'
+   }
+   const extent=()=>Math.max(0,body.scrollHeight-body.clientHeight);
+   function capture(){
+     clearTimeout(scrollTimer);
+     if(!visible()||restoring||!extent())return;
+     const ratio=Math.max(0,Math.min(1000,Math.round(1000*body.scrollTop/extent())));
+     if(ratio!==offset){offset=ratio;record()}
+   }
+   function restore(){
+     const token=++sequence;
+     restoring=true;clearTimeout(scrollTimer);
+     body.scrollTop=extent()*offset/1000;
+     requestAnimationFrame(()=>{if(token!==sequence||!visible())return;
+       body.scrollTop=extent()*offset/1000;requestAnimationFrame(()=>{if(token===sequence)restoring=false})
+     })
+   }
+   function panel(next){
+     if(!data)return;
+     if(mode==='read')capture();
+     mode=next;menu.hidden=next!=='toc';pad.hidden=next!=='notes';body.hidden=foot.hidden=next!=='read';
+     get('toc').setAttribute('aria-pressed',String(!menu.hidden));
+     get('notes').setAttribute('aria-pressed',String(!pad.hidden));
+     if(next==='toc'){
+       const selected=menu.querySelector('[aria-current]');
+       if(selected)menu.scrollTop=selected.offsetTop-menu.clientHeight/3
+     }else if(next==='read'){restore();Sync.run()}
+     else{note.focus({preventScroll:true});note.setSelectionRange(note.value.length,note.value.length)}
+   }
+   function show(p,ratio=0,write=true){
+     if(!data||!active()||!Number.isInteger(p)||p<1||p>total)return;
+     pageNo=p;offset=ratio;number.value=track.value=p;
+     get('prev').disabled=p===1;get('next').disabled=p===total;
+     const src=data.images[p],value=data.pages[p-1];
+     image.hidden=!src;image.classList.remove('zr-large');image.onload=null;
+     if(src){
+       image.alt=p===1?'封面':'第 '+p+' 页插图';
+       image.onload=()=>{if(visible()&&pageNo===p)restore()};
+       image.src=src
+     }else image.removeAttribute('src');
+     text.textContent=value;text.hidden=!!src&&/^(封面|插图)$/.test(value.trim());
+     let idx=-1;
+     data.toc.forEach(([,start],n)=>{if(start<=p)idx=n});
+     d.querySelector('small').textContent=idx<0?'卷首':data.toc[idx][0];
+     menu.querySelector('[aria-current]')?.removeAttribute('aria-current');
+     if(idx>=0)menu.children[idx].setAttribute('aria-current','location');
+     if(mode==='read')restore();
+     if(write)record()
+   }
+   function changeFont(delta){
+     capture();font=Math.max(15,Math.min(29,font+delta));text.style.fontSize=font+'px';restore()
+   }
+   function finish(){
+     if(!active())return;
+     capture();current=null;clearTimeout(scrollTimer);d.close();d.remove();
+     redraw();Sync.run()
+   }
+   get('back').onclick=finish;
+   d.oncancel=e=>{e.preventDefault();if(mode==='read')finish();else panel('read')};
+   get('toc').onclick=()=>panel(mode==='toc'?'read':'toc');
+   get('notes').onclick=()=>panel(mode==='notes'?'read':'notes');
+   get('done').onclick=()=>panel('read');
+   get('prev').onclick=()=>show(pageNo-1);get('next').onclick=()=>show(pageNo+1);
+   get('less').onclick=()=>changeFont(-2);get('more').onclick=()=>changeFont(2);
+   number.onfocus=()=>number.select();
+   number.onchange=()=>{const n=number.valueAsNumber;if(n!==pageNo)show(n);number.value=pageNo};
+   track.oninput=()=>number.value=track.value;
+   track.onchange=()=>show(Number(track.value));
+   d.onkeydown=e=>{
+     if(!visible()||e.altKey||e.ctrlKey||e.metaKey)return;
+     if(e.target===number&&e.key==='Enter'){e.preventDefault();number.blur();return}
+     if(e.target.tagName==='INPUT')return;
+     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(pageNo+(e.key==='ArrowLeft'?-1:1))}
+   };
+   image.onclick=()=>image.classList.toggle('zr-large');
+   body.onscroll=()=>{if(visible()&&!restoring){clearTimeout(scrollTimer);scrollTimer=setTimeout(capture,280)}};
+   let touch;
+   body.addEventListener('touchstart',e=>{touch=e.touches.length===1&&!image.classList.contains('zr-large')?e.touches[0]:null},{passive:true});
+   body.addEventListener('touchend',e=>{
+     if(!touch||e.touches.length||window.getSelection()?.toString())return;
+     const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+     if(Math.abs(dx)>72&&Math.abs(dx)>2.5*Math.abs(dy))show(pageNo+(dx<0?1:-1));
+     touch=null
+   },{passive:true});
+   note.oninput=()=>{if(active()){db.booknotes[i]=note.value;if(!save())d.querySelector('.zr-pad b').textContent='存储失败，请复制笔记'}};
+   get('cite').onclick=()=>{note.setRangeText('〔第 '+pageNo+' 页〕',note.selectionStart,note.selectionEnd,'end');note.oninput();note.focus()};
+   reader.capture=capture;
+   reader.refresh=()=>{
+     if(!active()||!data)return;
+     const p=position(i);
+     if(p&&p.pages===total&&(p.page!==pageNo||offset!==p.ratio))show(p.page,p.ratio,false);
+     if(note.value!==db.booknotes[i]&&document.activeElement!==note)note.value=db.booknotes[i]
+   };
+   async function load(){
+     get('retry').hidden=true;get('wait').querySelector('p').textContent='正在打开原书…';
+     try{
+       const [book]=await Promise.all([cache.get(i)||read(i),Sync.beforeReading()]);
+       if(!active())return;
+       cache.delete(i);cache.set(i,book);if(cache.size>2)cache.delete(cache.keys().next().value);
+       total=book.pages.length;data=book;track.max=number.max=total;
+       foot.querySelector('label span').textContent=total;note.value=db.booknotes[i];
+       for(const [title,p] of book.toc){
+         const item=document.createElement('button'),label=document.createElement('span'),n=document.createElement('span');
+         label.textContent=title;n.textContent=p;item.append(label,n);
+         item.onclick=()=>{show(p);panel('read')};menu.append(item)
+       }
+       get('wait').hidden=true;get('toc').disabled=get('notes').disabled=body.hidden=foot.hidden=false;
+       text.style.fontSize=font+'px';
+       const pos=position(i),first=Math.max(1,1+book.pages.findIndex(t=>!/^(封面|插图)$/.test(t.trim())));
+       if(pos&&pos.pages===total)show(pos.page,pos.ratio,false);
+       else show(first);
+       Sync.paint()
+     }catch(e){
+       if(!active())return;
+       get('wait').querySelector('p').textContent=({denied:'当前账号无法读取这本书，请重新登录后再试。',unsupported:'请更新系统或使用新版浏览器阅读。',incomplete:'下载不完整，请重新打开。'})[e.message]||'暂时无法打开，请检查网络后重试。';
+       get('retry').hidden=false
+     }
+   }
+   get('retry').onclick=load;load()
+ }
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)current?.capture?.()});
+ addEventListener('pagehide',()=>{if(current){current.capture?.();Sync.run()}});
+ addEventListener('pageshow',e=>{if(e.persisted&&current&&Account.enabled())Sync.run()});
+ return Object.freeze({open,button,description,progress,refresh,clear})
+})();
+
 const Sync=(()=>{
  const network=/^https?:$/.test(location.protocol),connected=()=>Account.enabled();let meta,recovery;
  let base=init(),rev=0,busy=false,again=false,clock,conflict=null,waiting=false,invalid=false,dirty=false;
- let status=network?'正在检查同步':'离线文件 · 仅本机保存';
+ let status=network?'正在检查同步':'离线文件 · 仅本机保存',settled=Promise.resolve();
  const copy=x=>JSON.parse(JSON.stringify(x));
- const focused=()=>!!document.querySelector('dialog[open],textarea:focus,input:focus,select:focus,form details[open],details[open] form');
+ const focused=()=>!!document.querySelector('dialog[open]:not(.zx-reader),textarea:focus,input:focus:not([type="range"]),select:focus,form details[open],details[open] form');
  const errors={locations:'电子书页码',notes:'每周结论',booknotes:'读书笔记',answers:'问题草稿',states:'阅读状态',pin:'长期追问',week:'本周课程',history:'观点历史',pred:'预测',dec:'决策',log:'反思',draft:'预测草稿',memo:'决策草稿',reflection:'反思草稿'};
  function load(){meta=key+':base';recovery=key+':safety';if(network&&storage)try{
    const old=JSON.parse(localStorage.getItem(meta)||'null');
@@ -1529,13 +1791,14 @@ const Sync=(()=>{
  }catch{invalid=true;status='本机同步信息异常 · 请先导出备份'}}
  function panel(){
    return `<section class="box spacer"><div class="spread"><h2>设备同步</h2>${network?btn('立即同步','Sync.run(true)','soft'):''}</div>
-   <p class="meta" data-sync-label></p><div class="meta">${network?'学习进度、笔记、判断和实验记录自动同步。原书需在书架手动上传和下载。同一处的不同修改会请你选择。':'当前是独立文件。请在手机和电脑上打开同一个已部署的私有地址，以启用自动同步。'}</div>
+   <p class="meta" data-sync-label></p><div class="meta">${network?'学习进度、笔记、判断和实验记录自动同步。书架里的 10 本原书登录后点封面即可阅读，页码和页内位置会随笔记同步。同一处的不同修改会请你选择。':'当前是独立文件。请在手机和电脑上打开同一个已部署的私有地址，以启用自动同步。'}</div>
    <div id="sync-actions"></div><div id="safety-action"></div></section>`;
  }
  function paint(){
    let label=storage?status:'临时模式 · 请及时导出备份';
    document.querySelectorAll('[data-sync-label]').forEach(el=>{if(el.textContent!==label)el.textContent=label});
    const bar=$('#syncbar'),alert=conflict?'两端修改了同一处 · 请处理后继续同步':waiting?'收到另一台设备的更新，结束编辑后合并':dirty&&!busy&&network&&!invalid&&status.includes('失败')?status:'';
+   const tip=$('.zr-sync-tip');if(tip){tip.hidden=!conflict;tip.textContent=conflict?'两台设备有不同修改，请返回「成长」选择保留的版本。':''}
    if(bar){bar.hidden=!alert;bar.textContent=alert}
    const c=$('#sync-actions');
    if(c&&conflict){
@@ -1555,7 +1818,7 @@ const Sync=(()=>{
    localStorage.setItem(meta,JSON.stringify(latest));
    const changed=!same(db,current);
    base=copy(latest.data);rev=latest.rev;db=current;dirty=!same(base,db);
-   if(changed)redraw()
+   if(changed){redraw();Edition.refresh()}
  }
  function integrate(remote,prefer=null){
    if(!Number.isSafeInteger(remote.rev)||remote.rev<rev||(remote.rev===0?remote.data!==null:!valid(remote.data)))throw Error('invalid');
@@ -1591,7 +1854,8 @@ const Sync=(()=>{
    if(busy){again=true;return}
    if(!navigator.onLine){say(dirty?'离线保存 · 联网后同步':'离线阅读 · 等待网络');return}
    if(!force&&focused()&&!dirty){waiting=true;return}
-   busy=true;waiting=false;let failed=false;
+   busy=true;waiting=false;let failed=false,finish;
+   settled=new Promise(resolve=>{finish=resolve});
    try{
      if(force||dirty)say('正在同步…');
      const {code,response}=await request('GET');
@@ -1618,7 +1882,7 @@ const Sync=(()=>{
      failed=true;if(e.message==='missing'){invalid=true;showAlert('云端记录异常。为保护本机笔记，已暂停同步，请先导出备份。')}
      say(({missing:'云端记录异常 · 已暂停写入，请先导出备份',setup:'同步失败 · 数据库尚未就绪',auth:'同步失败 · 请重新登录后刷新',large:'同步失败 · 记录过大，请导出备份',invalid:'同步失败 · 数据异常，请先备份'})[e.message]||'同步失败 · 已保存在本机，将自动重试')
    }finally{
-     busy=false;paint();
+     busy=false;finish();paint();
      if(!waiting&&!failed&&(again||dirty))schedule(900);again=false
    }
  }
@@ -1630,7 +1894,10 @@ const Sync=(()=>{
    addEventListener('online',()=>run());addEventListener('offline',()=>say('离线保存 · 联网后同步'));
    addEventListener('storage',e=>{if(e.key===meta&&!dirty&&!focused())schedule(500)})
  }
- return {load,begin,paint,panel,changed,run,choose,download}
+ // When the shelf appears before the first sync response, don't create a new
+ // bookmark until the remote position has had a chance to arrive.
+ function beforeReading(){return busy?settled:run()}
+ return {load,begin,paint,panel,changed,run,beforeReading,choose,download}
 })();
 
 Account.boot();</script></body></html>
