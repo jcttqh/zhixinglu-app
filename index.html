@@ -480,6 +480,67 @@ body:has(.zx-reader[open]){overflow:hidden;overscroll-behavior:none}
  .today-side{margin-top:10px}
  .continue-book{padding:10px 12px}
 }
+
+.news-entry{width:100%;display:grid;text-align:left;justify-content:stretch;gap:0;background:var(--page);padding:14px 18px 11px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--edge-soft)}
+.nw-entry-top,.nw-entry-top b,.nw-headline,.nw-hero,.nw-toolbar,.news-filters,.nw-item-top{display:flex;align-items:center;gap:9px}
+.nw-entry-top,.nw-toolbar{justify-content:space-between}
+.nw-entry-top{margin-bottom:6px}
+.nw-entry-top b{font:700 1.15rem/1.6 Georgia,"Songti SC",SimSun,serif}
+.nw-entry-top svg,.nw-entry-top>span{color:var(--leaf)}
+.nw-entry-top>span{font-size:.85rem}
+.nw-headline{padding-block:8px;font-size:.93rem;line-height:1.55;align-items:baseline}
+.nw-headline+.nw-headline{border-top:1px solid var(--line)}
+.nw-headline>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nw-tag{display:inline-block;flex:none;color:var(--leaf);background:var(--quiet);border-radius:5px;font-weight:600;font-size:.792rem;line-height:1.65;padding:1px 7px}
+.nw-tag:is([data-section="military"],[data-section="business"]){color:var(--red);background:var(--warm,#f9eee2)}
+.nw-tag:is([data-section="world"],[data-section="policy"]){color:var(--second,#39597a);background:var(--cool,#eaf0f5)}
+.nw-hero{padding:22px 24px;border-radius:20px 20px 0 0;background:var(--hill,#123f39);color:#fffefa;gap:14px}
+.nw-sigil{display:grid;place-items:center;flex:none;background:#ffffff15;color:var(--moon,#f6da9a);width:46px;height:49px;border:1px solid #fff3;border-radius:12px}
+.nw-sigil svg{width:27px;height:27px}
+.nw-hero h1{margin:0 0 2px;font-size:1.6rem;letter-spacing:.04em}
+.nw-hero .meta{color:#ffffffcf;font-size:.84rem}
+.nw-hero .news-refresh{margin-left:auto;font-size:.88rem;flex:none;background:transparent;color:#fffefa;border:1px solid #ffffff55;min-height:40px;padding:5px 13px}
+.nw-toolbar{padding:9px 16px;background:var(--page);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px}
+.nw-toolbar button{background:transparent;color:var(--leaf);border:none;padding:4px 9px}
+.nw-toolbar button:disabled,.news-refresh:disabled{opacity:.45;cursor:default}
+.news-filters{margin:16px 0 13px;flex-wrap:wrap;gap:6px}
+.news-filters button{padding:6px 14px;border-radius:22px;min-height:38px;font-size:.9rem;border-color:transparent;background:transparent}
+.news-filters button[aria-pressed=true]{color:var(--onLeaf,#fff);background:var(--leaf)}
+.nw-speed:not(:empty){display:flex;align-items:center;justify-content:end;margin:-7px 0 5px;gap:10px}
+.nw-speed:not(:empty)::before{content:"";flex:1;height:1px;background:var(--line)}
+.nw-speed .flat{color:var(--leaf);padding:4px;min-height:36px;font-size:.84rem}
+.nw-notice:not(:empty){margin:15px 0;background:var(--warm,#faf1e2);padding:8px 12px;color:var(--red);border-radius:9px}
+.news-page .news-item{padding:0;margin:0 0 12px;background:var(--page);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.news-item summary{display:grid;grid-template-columns:1fr 20px;align-items:center;gap:6px 19px;padding:16px 21px;text-align:left;list-style:none}
+.news-item summary::-webkit-details-marker{display:none}
+.news-item summary::after,.news-item summary::before{display:none}
+.news-item summary>svg{color:var(--dim);grid-column:2;grid-row:1/3}
+.news-item[open] summary>svg{transform:rotate(180deg)}
+.nw-title{display:block;font-size:1.1rem;color:var(--ink);line-height:1.6;letter-spacing:.005em;overflow-wrap:anywhere}
+.nw-item-top small{font-size:.83rem}
+.news-item .nw-detail{margin:0 21px;padding:14px 0 17px;border-top:1px solid var(--line)}
+.nw-detail p{line-height:1.85;overflow-wrap:anywhere;margin:0 0 13px}
+.nw-detail a{color:var(--leaf);font-size:.9rem;padding:9px 0;text-decoration:none}
+.nw-prompt{border-radius:10px;background:var(--quiet);padding:12px 15px;margin-bottom:14px;font-size:.93rem;line-height:1.7}
+.nw-prompt b{color:var(--leaf);margin-right:9px}
+.nw-about{margin:18px 0}
+.nw-about p,.nw-about summary{font-size:.9rem;color:var(--dim)}
+@media(max-width:620px){
+ .news-entry{padding:12px 15px 8px}
+ .nw-hero{padding:15px;gap:10px}
+ .nw-hero h1{font-size:1.34rem}
+ .nw-sigil{display:none}
+ .nw-hero .meta{font-size:.78rem}
+ .nw-toolbar{padding:5px 7px;gap:0;font-size:.9rem}
+ .nw-toolbar button{font-size:.84rem;padding:5px}
+ .news-filters{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:9px 0}
+ .news-filters button{min-height:38px;padding:4px 0;font-size:.84rem;white-space:nowrap}
+ .news-item summary{padding:14px 15px;gap:7px 9px}
+ .nw-title{font-size:1rem}
+ .news-item .nw-detail{margin:0 15px;font-size:.96rem}
+ .news-page .news-item{margin-bottom:10px}
+}
+@media(max-width:350px){.nw-toolbar strong{font-size:.82rem}.nw-toolbar button{padding:3px}.news-filters button{font-size:.8rem}.nw-hero .news-refresh{padding-inline:8px}}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -687,7 +748,7 @@ const detail=(a,t)=>`<span class="content"><span class="entry">${a}</span><span 
 const item=(t,sub,ico,fn,end='',k=0)=>btn(`<span class="medal tint${k}">${icons.includes(ico)||paths[ico]?icon(ico):ico}</span>${detail(t,sub)}${end}`,fn,'item');
 const noteArea=(s,i,title,placeholder)=>`<label>${title}<textarea rows="4" oninput="db.${s}[${i}]=this.value;this.parentElement.nextElementSibling.textContent=save()?'已暂存于本机':'临时草稿'" placeholder="${placeholder}">${esc(db[s][i])}</textarea></label><div class="meta">${db[s][i]?'已有本机记录':'输入后自动暂存'}</div>`;
 const back=()=>btn('返回'+(queue.at(-1)?.label||''),'prevPage()','flat pageback');
-const labels={today:'今日',books:'书架',plan:'学习计划',lesson:'课程',questions:'问题库',question:'问题',essay:'导读',book:'书籍详情',growth:'成长',lab:'实验室'};
+const labels={news:'每周要闻',today:'今日',books:'书架',plan:'学习计划',lesson:'课程',questions:'问题库',question:'问题',essay:'导读',book:'书籍详情',growth:'成长',lab:'实验室'};
 function switchPage(p,n=0){if(p===page&&n===index){window.scrollTo(0,0);return}queue.push({p:page,n:index,label:labels[page],top:scrollY,tab,mode});if(queue.length>40)queue.shift();page=p;index=n;display()}
 function prevPage(){const old=queue.pop();if(!old)return jump(0);page=old.p;index=old.n;mode=old.mode;tab=old.tab;display(old.top)}
 function jump(n){tab=n;page=locations[n];index=0;queue=[];if(n===1)filter=0;if(n===2){group=-1;search=''}if(n===3)mode=2;display()}
@@ -696,7 +757,7 @@ function redraw(){display(scrollY)}
 function display(y=0){
  if(page==='question'||page==='questions')tab=2;else if(page==='essay'||page==='book'||page==='books')tab=1;else if(page==='lesson'||page==='plan'||page==='today')tab=0;
  $('nav').innerHTML=tabs.map((t,i)=>btn(icon(icons[i],22)+t,'jump('+i+')','',i===tab?'aria-current="page"':'')).join('');
- const pageFn={today:home,plan:plan,lesson:lesson,books:shelf,book:bookView,essay:essayView,questions:questionList,question:questionView,lab:laboratory,growth:growth}[page];
+ const pageFn={news:Weekly.page,today:home,plan:plan,lesson:lesson,books:shelf,book:bookView,essay:essayView,questions:questionList,question:questionView,lab:laboratory,growth:growth}[page];
  $('#main').innerHTML=pageFn()+'<div class="stamp">'+icon('lock',14)+'<span data-sync-label></span>'+'</div>';window.scrollTo(0,y);Sync.paint();
 }
 const readingStep=[0,1,0,0,2,0,1,1,0,1,0,2];
@@ -898,6 +959,151 @@ function choiceArt(){return `<svg class="choice-land" viewBox="0 0 540 260" pres
 <path fill="url(#cove-veil)" d="M0 0H540V260H0Z"/>
 </svg>`}
 
+// Publisher material is untrusted. Only signed-in owners fetch weekly snapshots.
+const Weekly=(()=>{
+ const categories={tech:'科技',finance:'金融',policy:'政策',military:'军事',world:'国际',business:'商业'};
+ const hosts={'www.chinanews.com.cn':['中新网','中国新闻网'],'www.ithome.com':['IT之家'],'news.un.org':['联合国新闻'],'news.rthk.hk':['香港电台'],'www.dw.com':['德国之声'],'www.pbc.gov.cn':['中国人民银行'],'www.ndrc.gov.cn':['国家发展改革委'],'military.cctv.com':['央视军事']};
+ const prompts={
+   tech:'它改变了哪一步的成本？谁能先把这项变化用到产品里？',
+   finance:'这是市场预期的变化，还是已经发生的资金流动？下一组数据能验证什么？',
+   policy:'文件已经生效了吗？谁符合条件，实际执行还需要哪些步骤？',
+   military:'哪些情况得到多方确认？哪些仍是一方的表态？',
+   world:'各方还有哪些选择？如果谈判失败，谁承担更高的代价？',
+   business:'这件事会让哪一方更有议价权？竞争对手最可能怎样应对？'
+ };
+ const paper='<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h15a2 2 0 0 0 2-2V4H7v14a2 2 0 0 1-4 0V8h4M10 8h8m-8 4h8m-8 4h4"/></svg>';
+ const cnDay=t=>new Date(new Date(t).valueOf()+28800000).toISOString().slice(0,10);
+ const monday=d=>{const v=new Date(d+'T00:00:00Z');v.setUTCDate(v.getUTCDate()-(v.getUTCDay()+6)%7);return v.toISOString().slice(0,10)};
+ const mondayNow=()=>monday(date());
+ const md=d=>Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日';
+ const span=w=>md(w)+' – '+md(new Date(Date.parse(w)+6*86400000).toISOString());
+ function sanitize(rows){
+   const valid=[],keys=new Set();
+   if(!Array.isArray(rows))throw Error('format');
+   for(const row of rows.slice(0,8)){
+     const w=row?.week;
+     if(!/^\d{4}-\d\d-\d\d$/.test(w)||!Number.isFinite(Date.parse(w))||monday(w)!==w||w>mondayNow()||keys.has(w)||!Array.isArray(row.items)||!Number.isFinite(Date.parse(row.updated_at)))continue;
+     const seen=new Set(),news=[];
+     for(const a of row.items.slice(0,24)){
+       try{
+         const url=new URL(a.url);
+         if(url.protocol!=='https:'||url.port||url.username||url.password||!Object.hasOwn(hosts,url.hostname)||!hosts[url.hostname].includes(a.source)||!Object.hasOwn(categories,a.category)||seen.has(url.href))continue;
+         const published=/^\d{4}-\d\d-\d\d$/.test(a.published)?a.published:cnDay(a.published);
+         if(monday(published)!==w||published>date()||typeof a.title!=='string'||!a.title.trim())continue;
+         news.push({category:a.category,title:a.title.trim().slice(0,150),brief:typeof a.brief==='string'?a.brief.slice(0,130):'',source:a.source,url:url.href,published});seen.add(url.href)
+       }catch{}
+     }
+     if(!news.length)continue;
+     keys.add(w);
+     valid.push({week:w,stamp:new Date(Date.parse(row.updated_at)+28800000).toISOString().slice(5,16).replace('T',' '),news})
+   }
+   return valid.sort((a,b)=>b.week.localeCompare(a.week))
+ }
+ let weeks=[],selected='',filter='',busy=false,failed=false,last=0,opened=new Set(),skim=false;
+ const current=()=>weeks.find(x=>x.week===selected)||weeks[0];
+ const stale=()=>weeks.length>0&&weeks[0].week!==mondayNow();
+ function tag(k){return '<span class="nw-tag" data-section="'+k+'">'+categories[k]+'</span>'}
+ function lead(){
+   const latest=weeks[0];
+   if(!latest)return '<span class="meta">'+(failed?'暂时无法更新，点此重试':last?'本周要闻正在汇集':'正在读取要闻…')+'</span>';
+   const top=latest.news.slice(0,3);
+   return top.map(a=>'<span class="nw-headline">'+tag(a.category)+'<span>'+esc(a.title)+'</span></span>').join('')
+ }
+ function teaser(){
+   const label=stale()?'最近要闻':'本周要闻';
+   return '<div id="news-preview">'+btn('<span class="nw-entry-top"><b>'+paper+label+'</b><span>'+(weeks[0]?weeks[0].news.length+' 条 · ':'')+'查看 ›</span></span>'+lead(),'Weekly.enter()','news-entry')+'</div>'
+ }
+ function enter(){selected='';filter='';skim=false;opened.clear();switchPage('news');if(failed||!weeks.length)refresh()}
+ function paint(){
+   const a=$('#news-preview'),b=$('#news-screen');
+   if(a)a.outerHTML=teaser();
+   if(b)b.outerHTML=screen()
+ }
+ function pauseInfo(){
+   if(failed)return '暂时无法更新'+(weeks.length?'，保留上次读取的周报。':'，请检查网络后重试。');
+   if(stale())return '本周报道还在汇集。当前显示最近一期的实际日期。';
+   return ''
+ }
+ function thought(a){
+   const t=a.title;
+   if(/降息|加息|利率|議息|联储|聯儲|LPR/.test(t))return '这次消息和市场原先预期差多少？利率的变化会先传到哪一类借款人？';
+   if(/出口管制|关税|制裁|配额|禁运/.test(t))return '哪些产品真正受限制？绕开原供应商需要多长时间，谁会承担这笔成本？';
+   if(/机器人|自動化|自动化|人工智能|大模型|AI/.test(t))return '这项技术让哪一环更便宜？放进你的项目里，下一处瓶颈会在哪里？';
+   if(/注资|并购|收购|融资/.test(t))return '这是已完成的交易、签署的协议，还是消息人士的说法？资金最终流向谁？';
+   if(/冲突|停火|谈判|袭击|空袭|戰事|停戰/.test(t))return '哪些是交战方的说法？看什么独立信号，才能判断局势真的改变了？';
+   return prompts[a.category]
+ }
+ function article(a,i){
+   const credit=esc(a.source)+' · '+md(a.published);
+   return `<details class="news-item" data-slot="${i}" ${opened.has(a.url)?'open':''} ontoggle="Weekly.toggle(this)">
+    <summary><span class="nw-item-top">${tag(a.category)}<small>${credit}</small></span><span class="nw-title">${esc(a.title)}</span>
+    <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+    <div class="nw-detail">${a.brief?'<p>'+esc(a.brief)+'</p>':'<p class="meta">来源只提供了标题。可查看原文了解详情。</p>'}
+    <div class="nw-prompt"><b>想一想</b>${thought(a)}</div>
+    <div class="spread">${btn(icon('pen',16)+' 记下判断','Weekly.note('+i+')','news-note soft')}
+    <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">查看原文 ↗</a></div></div>
+   </details>`
+ }
+ function toggle(el){
+   if(!el.isConnected)return;
+   const item=current()?.news[Number(el.dataset.slot)];if(!item)return;
+   if(el.open)opened.add(item.url);else opened.delete(item.url)
+ }
+ function note(i){
+   const a=current()?.news[i];if(!a)return;
+   Today.write(null,null,'《'+a.title+'》\n'+a.source+' · '+a.published+'\n我的判断：')
+ }
+ function screen(){
+   const row=current(),n=weeks.indexOf(row),notice=pauseInfo(),count=row?.news.length||0;
+   const actions=btn(busy?'更新中…':'刷新','Weekly.refresh()','flat news-refresh',busy?'disabled':'');
+   const tools='<div class="nw-toolbar">'+btn('‹ 上一期','Weekly.move(1)','news-prev',n<0||n>=weeks.length-1?'disabled':'')+
+     '<strong>'+(row?span(row.week):'本周')+'</strong>'+btn('下一期 ›','Weekly.move(-1)','news-next',n<=0?'disabled':'')+'</div>';
+   const tabs='<div class="news-filters" role="group" aria-label="分类">'+['',...Object.keys(categories)].map(k=>btn(categories[k]||'全部',"Weekly.choose('"+k+"')",'','aria-pressed="'+(filter===k)+'"')).join('')+'</div>';
+   const heads=row?.news.filter((a,i,list)=>list.findIndex(x=>x.category===a.category)===i)||[];
+   const articles=row?.news.map((a,i)=>(skim?heads.includes(a):!filter||filter===a.category)?article(a,i):'').join('')||'';
+   const subtitle=row?(row.week===mondayNow()?'本周动态':'往期回顾')+' · '+count+' 条 · '+row.stamp+' 更新':'按北京时间周一至周日归档';
+   return `<section id="news-screen" class="news-page">
+    <div class="nw-hero"><div class="nw-sigil">${paper}</div><div><h1>每周要闻</h1><div class="meta">${subtitle}</div></div>${actions}</div>
+    ${row?tools+tabs+'<div class="nw-speed">'+(filter?'':btn((skim?'返回全部要闻':'速览 · 每类看一条')+icon('book',16),'Weekly.skim()','flat','aria-pressed="'+skim+'"'))+'</div>':''}
+    <div role="status" class="meta nw-notice">${notice}</div>
+    ${articles||'<p class="empty">'+(row?'本期暂无这类报道。':busy?'正在读取要闻…':failed?'更新失败，请点刷新重试。':'本周要闻正在汇集。')+'</p>'}
+    <details class="nw-about"><summary>这些新闻是怎样选出来的？</summary><p>按北京时间归档，每天 8、11、14、17、20、23 点后定时收录。刷新会读取服务器最近一期。仅保留已有内容的最近 8 周，接入首周的报道可能不全。</p>
+     <p>从机构公告和新闻媒体中按事件关键词、来源、发布时间筛选，相近报道尽量合并，每类最多 4 条。短摘来自来源页面或订阅摘要，可能截断。涉及说法有分歧的消息，请对照原文。下方问题供思考。</p></details>
+   </section>`
+ }
+ function pageView(){return '<div class="widecol">'+back()+screen()+'</div>'}
+ function move(step){
+   const row=weeks[weeks.indexOf(current())+step];if(!row)return;
+   selected=row.week;filter='';skim=false;opened.clear();paint()
+ }
+ function choose(k){filter=k;skim=false;opened.clear();paint()}
+ function toggleSkim(){
+   skim=!skim;filter='';opened.clear();
+   const seen=new Set();
+   if(skim)for(const a of current()?.news||[]){if(!seen.has(a.category))opened.add(a.url);seen.add(a.category)}
+   paint()
+ }
+ async function refresh(){
+   if(!Account.enabled()||busy)return;
+   const owner=Account.owner();busy=true;failed=false;paint();
+   try{
+     const res=await Account.api('/rest/v1/zx_news_weekly?select=week,updated_at,items&order=week.desc&limit=8',{timeout:15000});
+     if(!res.ok)throw Error();
+     const raw=await res.json(),data=sanitize(raw);
+     if(!Account.enabled()||owner!==Account.owner())return;
+     if(!data.length&&(raw.length||weeks.length))throw Error('unavailable');
+     weeks=data;last=Date.now()
+   }catch{failed=true}finally{busy=false;if(Account.enabled())paint()}
+ }
+ function start(){
+   refresh();
+   const update=()=>{if(!document.hidden&&Date.now()-last>30*60000)refresh()};
+   document.addEventListener('visibilitychange',update);
+   addEventListener('online',()=>refresh());setInterval(update,30*60000)
+ }
+ return Object.freeze({start,teaser,enter,refresh,page:pageView,choose,move,toggle,note,skim:toggleSkim})
+})();
+
 const Today=(()=>{
  const arrows='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
  const swap='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>';
@@ -1021,7 +1227,7 @@ const Today=(()=>{
  function notes(){
    jump(4);requestAnimationFrame(()=>$('#journal')?.scrollIntoView({block:'start'}))
  }
- function write(i,k){
+ function write(i,k,prefix){
    if(!Account.enabled()||document.querySelector('dialog[open]'))return;
    const d=document.createElement('dialog'),m=moments[i];
    d.className='quick-dialog';d.setAttribute('aria-label','随手记');
@@ -1031,7 +1237,8 @@ const Today=(()=>{
     '<div class="spread"><span class="meta" role="status">草稿自动保存</span><button type="submit" class="primary quick-submit">存入随记</button></div></form>';
    document.body.append(d);
    const input=d.querySelector('textarea'),status=d.querySelector('[role=status]'),submit=d.querySelector('.quick-submit');
-   input.value=attach?m.question+'\n我会选「'+m.options[k][0]+'」，因为':db.reflection||'';
+   input.value=attach?m.question+'\n我会选「'+m.options[k][0]+'」，因为':db.reflection||prefix||'';
+   if(prefix&&db.reflection)status.textContent='已有随记草稿，已保留原文';
    submit.disabled=!input.value.trim();
    input.oninput=()=>{
      db.reflection=input.value;submit.disabled=!input.value.trim();
@@ -1061,7 +1268,7 @@ const Today=(()=>{
    return `<div class="today-wrap"><div class="today-top"><div class="today-lead"><div class="moment-meta">
      <div><strong>今日一选</strong><span>${stamp(day)} · 周${w}</span></div>${btn(swap+'换一题','Today.another('+current().i+')','flat moment-more')}</div>
      ${card()}</div>
-    <aside class="today-side">${reader()}${due}${revisit()}
+    <aside class="today-side">${reader()}${Weekly.teaser()}${due}${revisit()}
       <div class="study-route"><div class="study-heading"><h2>我的研习</h2>${btn('12 周计划 ›',"switchPage('plan')",'flat','id="planOpen"')}</div>
        ${planCard()}
        ${btn('<span class="small-hint">'+icon('flag',17)+' 长期追问</span><span class="ask-title">'+esc(qs[db.pin].title)+'</span>',"switchPage('question',"+db.pin+")",'pin-question')}
@@ -2107,6 +2314,7 @@ function startStudy(uid){
  $('#quickOpen').insertAdjacentHTML('afterbegin',icon('pen',18));
  function openSection(){
    if(!Account.enabled())return false;
+   if(location.hash==='#news'){jump(0);switchPage('news');return true}
    if(location.hash==='#note'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#note'&&page==='today')Today.write()});return true}
    if(location.hash==='#resume'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#resume'&&Account.enabled())Today.resume()});return true}
    if(location.hash==='#daily'){
@@ -2121,6 +2329,7 @@ function startStudy(uid){
  }
  addEventListener('hashchange',openSection);
  if(!openSection())display();
+ Weekly.start();
  DailyLife.start();
  Sync.begin()
 }
