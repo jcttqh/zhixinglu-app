@@ -345,6 +345,141 @@ body:has(.zx-reader[open]){overflow:hidden;overscroll-behavior:none}
  .daily-check,.daily-change{min-height:42px}
 }
 @media(max-width:370px){.daily-art{width:72px}.daily-tip{padding-inline:13px}.daily-kind{gap:7px}}
+
+.today-wrap{--sun:var(--moon,#f6da9a);--wood:var(--hill,#123f39);--edge-soft:0 4px 16px #193c3206}
+.today-top{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(300px,1fr);gap:26px;align-items:start}
+.today-wrap .moment-meta,.moment-meta>div,.study-heading,.moment-links,.choice-made,.today-plan summary>span:first-child,.small-hint,.moment-category{display:flex;align-items:center;gap:10px}
+.moment-meta,.study-heading,.moment-links{justify-content:space-between}
+.moment-meta{margin:0 0 10px}
+.moment-meta strong{font-family:Georgia,"Songti SC",SimSun,serif;font-size:1.35rem;letter-spacing:.04em}
+.moment-meta span{color:var(--dim);font-size:.87rem}
+.moment-meta .moment-more,.study-heading .flat{padding:6px 0 6px 10px;color:var(--leaf);font-size:.9rem}
+.moment-card,.study-route,.continue-book,.recall{background:var(--page);border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:var(--edge-soft)}
+.moment-card .moment-scene{position:relative;isolation:isolate;border-radius:0;margin:0;background:var(--wood);padding:27px 29px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.moment-scene.mast:after{content:none}
+.moment-scene .choice-land{position:absolute;right:0;top:0;width:min(100%,405px);height:100%;pointer-events:none;z-index:-2}
+.moment-heading{max-width:62%}
+.moment-category{color:var(--sun);letter-spacing:.06em;font-weight:500;font-size:.86rem;gap:0}
+.moment-category span{font-weight:650}
+.moment-scene.mast .moment-title{color:#fffefa;max-width:100%;line-height:1.42;font-size:clamp(1.6rem,2.4vw,2.14rem);margin:12px 0 0;outline:0;text-wrap:balance;letter-spacing:.01em}
+.moment-bottom{padding:19px 25px 22px}
+.moment-story{margin:0 0 16px;line-height:1.8;font-size:1.05rem;text-wrap:balance}
+.next-clue{display:grid;grid-template-columns:1fr auto;gap:4px 12px;width:100%;padding:13px 15px;text-align:left;justify-items:start;background:var(--quiet);border-color:var(--quiet);margin-top:12px}
+.next-clue small{font-size:.82rem}
+.next-clue>span{display:flex;align-items:center;gap:7px;color:var(--leaf)}
+.next-clue>svg{grid-column:2;grid-row:1/3;align-self:center;color:var(--leaf)}
+.clue{background:var(--quiet);padding:12px 15px;border-radius:12px;line-height:1.75;margin:0 0 15px}
+.clue strong{color:var(--leaf);margin-right:10px}
+.clue small{display:block;margin-top:6px}
+.related-question{text-align:left;margin-top:8px}
+.moment-options{display:grid;gap:9px}
+.moment-option,.choice-made{width:100%;gap:13px;border-radius:13px;padding:10px 15px;min-height:54px;justify-content:flex-start;font-weight:550;font-size:1rem;line-height:1.5;text-align:left}
+.choice-letter,.choice-arrow,.read-arrow{flex:none;display:inline-grid;place-items:center;color:var(--leaf)}
+.choice-letter{border-radius:50%;background:var(--quiet);width:31px;height:31px;font:600 1rem Georgia,serif}
+.choice-arrow{margin-left:auto;color:var(--dim)}
+.moment-option:active,.moment-option:focus-visible{background:var(--quiet)}
+@media(hover:hover){.moment-option:hover{background:var(--quiet);border-color:var(--leaf);filter:none}.moment-option:hover .choice-arrow{transform:translateX(3px);color:var(--leaf)}}
+.moment-result{outline:none}
+.choice-made{background:var(--quiet);padding:5px 10px 5px 13px;color:var(--leaf);min-height:50px}
+.choice-made .flat{margin-left:auto;white-space:nowrap;flex:none;color:var(--leaf);padding:6px 7px}
+.choice-made .choice-letter,.read-arrow{background:var(--leaf);color:var(--onLeaf,#fff)}
+.previous{margin-top:10px}
+.moment-result p{font-size:1rem;line-height:1.8;margin:12px 0}
+.moment-result .impact{font-weight:550}
+.try-next{padding:12px 15px;font-size:.96rem;line-height:1.75;border-radius:11px;background:var(--warm,#f8f0df)}
+.try-next b{color:var(--red);margin-right:12px}
+.other-choices{margin:10px 0 2px;padding:0;border:none}
+.other-choices summary{font-size:.93rem;color:var(--dim);padding:8px 0}
+.other-choices h3{font-size:1rem;margin:8px 0 0}
+.other-choices p{margin-top:3px;color:var(--dim)}
+.moment-links{flex-wrap:wrap;gap:4px}
+.moment-links button{font-size:.9rem;padding:8px 12px;text-align:left}
+.moment-guide svg{flex:none}
+.today-side{display:grid;gap:16px;padding-top:54px}
+.today-side .panel{margin:0}
+.continue-book{display:flex;text-align:left;justify-content:start;width:100%;padding:19px 18px;gap:16px}
+.read-block{flex:1;display:grid;gap:6px}
+.read-kind{color:var(--ink);font-size:1rem;font-weight:650}
+.read-block .meta{font-size:.87rem}
+.resume-progress{background:var(--line);height:4px;overflow:hidden;border-radius:3px}
+.resume-progress i{display:block;height:100%;background:var(--leaf);min-width:3px}
+.read-arrow{width:33px;height:33px;border-radius:50%}
+.today-side .item{padding:15px}
+.today-side .item .meta{overflow-wrap:anywhere}
+.today-side .item>svg{flex:none}
+.study-heading{padding:10px 19px 6px}
+.study-heading h2{font-size:1.14rem;margin:0}
+.study-route .today-plan{margin:0;border:0;padding:0 19px}
+.today-plan summary{border-top:1px solid var(--line);padding:15px 0;font-size:.97rem;line-height:1.65;color:var(--ink)}
+.today-plan summary::marker{color:var(--dim)}
+.today-plan summary>span:first-child{display:inline-flex}
+.today-plan summary .meta{display:block;margin:3px 0 0 18px;font-size:.85rem}
+.today-plan .panel{margin-bottom:14px;background:transparent;border:0;border-radius:0}
+.today-plan .item{padding:12px 0}
+.study-route .pin-question{display:flex;width:100%;flex-direction:column;align-items:start;border-radius:0;border:0;background:var(--warm,#faf1e2);padding:18px 20px;text-align:left;gap:7px}
+.pin-question .small-hint{font-size:.82rem;font-weight:500;color:var(--red)}
+.ask-title{font:700 1.13rem/1.55 Georgia,"Songti SC",SimSun,serif;color:var(--ink)}
+.today-wrap .daily-life>.section{margin-top:26px}
+.quick-dialog{box-sizing:border-box;color:var(--ink);background:var(--page);border:1px solid var(--line);width:min(92vw,515px);padding:18px 22px 22px;margin:auto;border-radius:20px;box-shadow:0 15px 80px #11292335}
+.quick-dialog::backdrop{background:#0b221f77}
+.quick-dialog textarea{font-size:17px;line-height:1.8;resize:vertical;margin:10px 0 14px;max-height:38dvh}
+.quick-dialog .quick-cancel{padding-right:0;color:var(--dim)}
+.quick-submit:disabled{opacity:.5}
+#journal{scroll-margin-top:94px}
+.past-choices{margin-top:6px}
+.past-choices summary{padding:0}
+.past-choices[open] summary{margin-bottom:12px}
+.past-choices .item{border-top:1px solid var(--line)}
+@media(max-width:990px){
+ .today-top{gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(275px,1fr)}
+ .moment-card .moment-scene{min-height:161px;padding:20px 21px}
+ .moment-scene .choice-land{width:335px}
+ .moment-heading{max-width:61%}
+ .moment-bottom{padding:15px 19px 18px}
+ .continue-book{gap:11px;padding:15px}
+}
+@media(max-width:800px){
+ .today-top{display:block}
+ .today-side{padding:0;margin-top:14px;gap:13px}
+ .moment-meta{margin-bottom:5px}
+ .moment-meta strong{font-size:1.16rem}
+ .moment-meta span{font-size:.8rem}
+ .moment-meta .moment-more{font-size:.85rem}
+ .moment-card,.study-route,.continue-book{border-radius:16px}
+ .moment-scene.mast .moment-title{font-size:clamp(1.36rem,5.8vw,1.72rem);margin-top:8px}
+ .moment-card .moment-scene{padding:20px 17px;min-height:155px}
+ .moment-heading{max-width:60%}
+ .moment-category{font-size:.77rem;letter-spacing:0}
+ .moment-scene .choice-land{width:min(100%,322px)}
+ .moment-bottom{padding:14px 15px 15px}
+ .moment-story{font-size:.97rem;line-height:1.72;margin-bottom:13px}
+ .moment-option{padding:9px 12px;min-height:49px;gap:11px;font-size:.95rem}
+ .choice-letter{width:28px;height:28px;font-size:.95rem}
+ .moment-options{gap:8px}
+ .moment-result p{font-size:.96rem}
+ .choice-made{font-size:.94rem;gap:9px}
+ .moment-links button{font-size:.86rem}
+ .moment-links .moment-guide{width:100%;justify-content:center}
+ .moment-links .flat{margin-inline:auto}
+ .continue-book{padding:13px 15px;gap:14px}
+ .continue-book .mini{width:43px}
+ .study-heading{padding-top:6px}
+ .study-route .pin-question{padding:15px 18px}
+ .today-wrap .daily-life>.section{margin-top:21px}
+ .quick-dialog{margin:9vh auto auto;padding:12px 16px 16px}
+}
+@media(max-width:365px){
+ .moment-scene.mast .moment-title{font-size:1.21rem}
+ .moment-card .moment-scene{min-height:127px;padding:11px 15px}
+ .moment-category{font-size:.72rem}
+ .moment-heading{max-width:62%}
+ .moment-bottom{padding:12px}
+ .moment-option{padding:7px 9px;min-height:45px}
+ .moment-story{margin-bottom:10px;line-height:1.58;font-size:.92rem}
+ .moment-options{gap:6px}
+ .today-side{margin-top:10px}
+ .continue-book{padding:10px 12px}
+}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -367,7 +502,7 @@ body:has(.zx-reader[open]){overflow:hidden;overscroll-behavior:none}
  </section></div>
 </section>
 <div id="app" hidden>
-<header class="chrome"><div class="shell"><button class="brand" onclick="jump(0)" aria-label="知行录首页"><i id="symbol"></i>知行录<em></em></button><nav aria-label="主要功能"></nav><button class="planBtn" onclick="switchPage('plan')" id="planOpen">12 周计划</button></div><div id="alert" hidden role="alert"></div><button type="button" id="syncbar" onclick="jump(4);document.querySelector('#sync-actions').closest('section').scrollIntoView({block:'center'})" hidden></button></header>
+<header class="chrome"><div class="shell"><button class="brand" onclick="jump(0)" aria-label="知行录首页"><i id="symbol"></i>知行录<em></em></button><nav aria-label="主要功能"></nav><button class="planBtn quick-open" onclick="Today.write()" id="quickOpen">记一笔</button></div><div id="alert" hidden role="alert"></div><button type="button" id="syncbar" onclick="jump(4);document.querySelector('#sync-actions').closest('section').scrollIntoView({block:'center'})" hidden></button></header>
 <main id="main"></main><input id="file" type="file" hidden accept=".json,application/json" style="display:none"><div id="flash" class="flash" role="status"></div>
 </div><script>'use strict';
 const PROJECT={"url":"https://opiaomlztxlmnwuljqwz.supabase.co","key":"sb_publishable_IQ-4xr7cAiyuPVtuoJRwFA_dmR_SFsr"};
@@ -415,9 +550,17 @@ function dailyEntry(x){
     typeof x.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&new Date(x.day+'T00:00:00Z').toISOString().slice(0,10)===x.day&&
     Number.isSafeInteger(x.tip)&&x.tip>=0&&x.tip<10000&&typeof x.done==='boolean'&&Number.isSafeInteger(x.at)&&x.at>=0)
 }
+function validTurn(x){
+ return x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===4&&typeof x.follow==='boolean'&&
+  typeof x.id==='string'&&/^[a-z][a-z0-9-]{0,40}$/.test(x.id)&&
+  typeof x.at==='string'&&/^\d{4}-\d{2}-\d{2} \d\d:\d\d:\d\d\.\d{3}$/.test(x.at)&&
+  Number.isInteger(x.pick)&&x.pick>=0&&x.pick<3
+}
 function valid(o){
  try{
-   return !!checkData(o) && (o.daily===undefined||(Array.isArray(o.daily)&&o.daily.length===2&&o.daily.every(dailyEntry))) && (o.locations===undefined||(Array.isArray(o.locations)&&o.locations.length===10&&o.locations.every(x=>x===null||validPosition(x)))) && (o.progress===undefined || (Array.isArray(o.progress)&&o.progress.length===10&&o.progress.every(x=>Number.isInteger(x)&&x>=0&&x<8))) && !Object.keys(o).some(k=>!['version','week','done','draft','notes','pred','dec','memo','booknotes','states','read','fav','history','answers','log','pin','reflection','studied','progress','locations','daily'].includes(k));
+   return !!checkData(o) &&
+   (o.openedAt===undefined||(Array.isArray(o.openedAt)&&o.openedAt.length===10&&o.openedAt.every(x=>Number.isSafeInteger(x)&&x>=0))) &&
+   (o.moments===undefined||(Array.isArray(o.moments)&&o.moments.every(validTurn))) && (o.daily===undefined||(Array.isArray(o.daily)&&o.daily.length===2&&o.daily.every(dailyEntry))) && (o.locations===undefined||(Array.isArray(o.locations)&&o.locations.length===10&&o.locations.every(x=>x===null||validPosition(x)))) && (o.progress===undefined || (Array.isArray(o.progress)&&o.progress.length===10&&o.progress.every(x=>Number.isInteger(x)&&x>=0&&x<8))) && !Object.keys(o).some(k=>!['version','week','done','draft','notes','pred','dec','memo','booknotes','states','read','fav','history','answers','log','pin','reflection','studied','progress','locations','daily','moments','openedAt'].includes(k));
  } catch {return false}
 }
 
@@ -443,7 +586,9 @@ function reconcile(base,local,remote){
  }
  for(const key of Object.keys(base)){
    const b=base[key],l=local[key],r=remote[key];
-   if(key==='daily'){
+   if(key==='openedAt'){
+     value.openedAt=b.map((v,i)=>Math.max(l[i],r[i]))
+   } else if(key==='daily'){
      // Independent, transient choices should never block syncing notes.
      value.daily=b.map((prev,i)=>{
        const a=l?.[i],c=r?.[i];
@@ -461,13 +606,14 @@ function reconcile(base,local,remote){
      value[key]=b.map((mask,i)=>mask ^ ((mask^l[i])|(mask^r[i])));
    } else if(['booknotes','answers','studied','states','notes','history','locations'].includes(key)){
      value[key]=b.map((v,i)=>(key==='history'?list:scalar)(v,l[i],r[i],key+'.'+i));
-   } else if(['log','pred','dec'].includes(key)){
+   } else if(['log','pred','dec','moments'].includes(key)){
      value[key]=list(b,l,r,key);
    } else value[key]=scalar(b,l,r,key);
  }
  return {value:conflicts.length?null:value,conflicts};
 }
 
+const moments=[{"id":"copycat","tag":"独立游戏","question":"玩法被抄了，周末这 6 小时怎么花？","scene":"对手抢先上线，画面也更好。你的试玩群只剩 8 个人，其中 3 个却连续两晚约着打。","options":[["打磨最爽的那十秒","短视频可能更抓人。前提是试玩的人玩得开心，只是路过的人还看不出来。"],["陪那三个人打一晚","你能看见他们为什么回来，也可能发现，留住他们的只是彼此的交情。"],["用旧素材试个新玩法","六小时后你会多一个可玩的方向，代价是这批老玩家又要多等一周。"]],"insight":"这 6 小时的机会成本，是你放弃的最好选择。玩法容易被复刻，那 3 个人每晚回来找谁、为了什么，对手未必知道。","next":"问一位回来的玩家：“上次决定再开一局前，刚刚发生了什么？”","book":6,"q":17,"guide":2,"follow":["你翻了两晚的聊天记录。三人中有两人是老朋友，每次先喊组队的却是刚认识的第三个人。","两位老朋友有现成的默契。更值得追问的是，第三个人第一次进队时，哪一刻觉得自己插得上手？"]},{"id":"noodle","tag":"街边生意","question":"面馆天天排队，还该接外卖吗？","scene":"午市一小时最多出六十碗，堂食已卖五十八碗。外卖每碗少赚四元，下午两点后厨房却很闲。","options":[["只在午市后接单","闲着的厨房能多做几笔生意，前提是下午还有人愿意点面。"],["午市也接，给外卖加价","每单能补回一部分差价，但顾客可能转去隔壁那家免配送费的店。"],["只卖出餐快的拌面","同一小时或许能多做几碗。如果最慢的是打包，简化菜品就帮不上忙。"]],"insight":"多卖一碗面值多少钱，取决于它挤掉了什么。午市可能挤掉一位堂食客人，下午用掉的却是空着的灶台。","next":"找出今天最忙的一小时，看看临时插入的小事挤掉了什么。","book":0,"q":13,"guide":1,"follow":["收银机的记录显示，午市那五十八碗里，有四十五碗都挤在前半小时下单。","按整小时算还空两碗，按半小时算却可能排起长队。外卖单约几点取餐，能改变这笔账。"]},{"id":"ai-hours","tag":"团队协作","question":"AI 省下的两天，谁说了算？","scene":"关卡白盒从三天缩到一天，测试仍要两天。周五就要定下个月的排期，老板还不知道这次提速。","options":[["承诺多做一关","新内容更容易争取资源。若测试已经排满，新关卡只会在队尾等着。"],["拿两天打磨旧关卡","老关卡有机会变得更好。你得先和团队约定，什么变化才算值得。"],["帮测试做一套检查工具","本月少交一个看得见的成果。只有同类问题反复出现，工具才会回本。"]],"insight":"一段工序提速，整条生产线的瓶颈可能就换了位置。下个月的交付承诺还会决定，谁能支配以后省下的时间。","next":"沿最近一次交付倒着找，记下哪个环节排队最久。","book":0,"q":18,"guide":2,"follow":["测试组算了算，两天里有半天都在等策划确认某个异常是不是有意设计的。","多交一关也会多交一批疑问。提前写清三种容易误判的情况，可能比加快跑图更省时间。"]},{"id":"court","tag":"社区议事","question":"二十个人反对，球场就得关灯？","scene":"临近球场的二十户联名要求晚八点关灯。群里有三百名球友，议事会却只来了你一个。","options":[["当场谈一个折中时段","今晚就可能谈妥。可如果球友不认你这个代表，明天还得重谈。"],["请每支球队推一位代表","下次开会有人到场，但偶尔来打球的散客可能没人代言。"],["提议试行两周静音时段","有了试行数据就能讨论哪段时间最吵，前提是有人愿意值班并记录。"]],"insight":"这就是集体行动的难题。每户都得听一晚球声，每位球友可能一周只来一次。人数多的一方，反倒更容易等别人出面。","next":"挑一件群里总没人推进的事，约一个具体的人一起做第一步。","book":4,"q":5,"guide":1,"follow":["回访联名的二十户，十二户说最吵的十分钟发生在关灯以后。","如果噪声来自散场时的聊天和挪车，提前关灯只会把这十分钟往前挪。还得听听另外八户的说法。"]},{"id":"course","tag":"时间分配","question":"教程都免费了，还值得买课吗？","scene":"你收藏了十二套免费教程，一个原型也没做完。新课今晚截止报名，卖点是每周一次作品点评。","options":[["先看一次往期点评","你能分辨老师给的是客套话还是具体修改意见，代价是可能错过这期名额。"],["约同行互评一次","几乎不花钱就能试出反馈有没有用，前提是双方都敢指出真问题。"],["关掉教程，先交个半成品","你能找出究竟卡在哪一步，但如果一直重复同一个错误，还是需要外部反馈。"]],"insight":"截止时间容易让人高估错过的损失。把课程拆成资料、反馈和交付约束，看看过去十二套教程究竟少了哪一项。","next":"翻出上一个没做完的原型，把最想请人点评的地方录成十秒视频。","book":8,"q":16,"guide":0,"follow":["往期学员发来点评规则，老师每次只看九十秒试玩录像，看不到工程文件。","节奏拖沓在录像里就能看见，输入偶尔失灵却很难查。你上次卡住的地方，能在九十秒内演出来吗？"]},{"id":"rival","tag":"游戏发行","question":"对手突然半价，你跟吗？","scene":"你的联机游戏匹配更快，却比竞品贵一倍。周末两款游戏同时上推荐位，周一推荐就结束。","options":[["周末也降到半价","新玩家可能让匹配更快。若对手每次都跟着降，双方都会越来越难恢复原价。"],["原价附送好友体验券","多进来一个队友，组队就容易一点。独自买游戏的玩家却未必觉得划算。"],["开放两小时免费试玩","玩家能亲自比较等待时间。前提是他们在试玩时段也能很快排到人。"]],"insight":"做定价决策时，多想一轮对手会怎么回应。对手明天就能改价格，想让玩家随时都能组到队，往往得花更长时间。","next":"写下一个竞品一天内就能跟进的动作，再写一个它很难跟进的动作。","book":2,"q":10,"guide":1,"follow":["把匹配时间按段位拆开看，你的速度优势大多来自老玩家常去的高段位。","老玩家口中的秒进，首日买家未必体验得到。周末涌入的新人能否互相匹配，会影响这次促销的口碑。"]},{"id":"studio","tag":"城市与产业","question":"园区免租两年，工作室搬不搬？","scene":"邻市给六人工作室两年免租，条件是全员到岗。两位主程通勤会多一小时，现址半年后到期。","options":[["先问两位主程的打算","你可能提前发现离职风险，也可能让大家误以为搬迁已经定了。"],["拿优惠去谈现址续租","房东若怕空置，也许会让价。要是附近不缺租客，你就得准备第二个方案。"],["争取按新增岗位换优惠","老员工不用搬家。园区若更看重立刻到岗的人数，可能会收回这份报价。"]],"insight":"同一份免租合同，园区在争取岗位，团队在节省现金，员工却可能用通勤时间付账。三方计算收益的单位不同。","next":"回想一个看似免费的机会，列出还有谁替它花了时间。","book":7,"q":7,"guide":0,"follow":["合同样本里有一行小字，任一季度到岗人数低于六人，就要补交该季度全部租金。","第六个岗位一空，招聘和补租两笔开支会同时到来。用空缺一个季度的情形再算一次搬迁预算。"]},{"id":"platform","tag":"平台生意","question":"首页推荐，值得换半年独家吗？","scene":"一个平台愿意给你的游戏三天首页推荐，条件是半年独家。合同写了展示天数，没写展示位置和次数。","options":[["先换一条最低展示承诺","推荐价值更容易估算，但平台可能只肯保证曝光，没人保证玩家会点开。"],["把独家期缩到首月","首发热度过后还能去别处卖。平台也可能因此只给你次一级的位置。"],["放弃推荐，多平台首发","少了被单个平台卡住的风险，但同一周要处理几套版本和客服。"]],"insight":"议价权取决于谈不拢时各自还能做什么。平台少一款游戏可能有十款替补，你少一个平台还剩几条触达玩家的路？","next":"假设最常用的发布渠道停一周，写下你还能在哪里找到第一批用户。","book":6,"q":11,"guide":1,"follow":["平台给了上款同类游戏的推荐数据，同一个玩家平均刷到那张首页卡片八次。","八万次展示可能只触达一万人。重复出现有助于记住游戏，但谈条件时最好把人数和次数分开。"]},{"id":"repeat","tag":"个人副业","question":"同一个问题，第五次还要免费答吗？","scene":"这周第五位同行来问你怎么调翻滚手感。每次讲解要四十分钟，来问的人用着不同的游戏引擎。","options":[["录一段通用对比视频","下次能直接演示差异，但引擎里的具体参数仍得各自摸索。"],["约一次小组调试","几个人能互相发现问题，前提是他们愿意当着同行展示还很粗糙的作品。"],["把单独调试改成收费","能看出有多少人愿意付钱，也可能失去随手交流时听到的新案例。"]],"insight":"重复出现的问题里，通用部分可以反复利用，个别诊断却总要占用你的时间。分清两者，才能算清多帮一个人的成本。","next":"翻出最近三次别人问你的问题，圈出哪句话你每次都会说。","book":1,"q":14,"guide":1,"follow":["五人陆续发来录像，其中四人说的手感差，都出现在翻滚后接第一刀的瞬间。","他们的参数未必能通用，却可以共用一把尺子。把按键和出刀的画面逐帧对齐，再看差异出在哪。"]},{"id":"signoff","tag":"组织规则","question":"改一行字，为什么要等四个人签字？","scene":"一次版本事故后，所有改动都要四人签字。现在改错别字也要等两天，谁都嫌慢，却没人愿意先放权。","options":[["低风险改动先试行抽检","队列会变短，前提是团队能事先说清哪类文案会影响付费或玩法。"],["保留签字，改成同时审核","不动各方的审批权也能省时间，但最晚读消息的人仍决定上线时间。"],["让当周值班人最终拍板","责任容易追清。若值班人只担风险、没有退回权限，他可能变得更谨慎。"]],"insight":"等待的成本由整个团队分摊，出错的代价却可能落到一个人身上。只催大家提高效率，很难改变这种激励。","next":"找一个你嫌慢的流程，写下取消它后谁最怕出错，以及他担心什么。","book":5,"q":8,"guide":0,"follow":["翻出上次事故的记录，四人签过字的文件是对的，最后上传的却是另一个版本。","再添一双眼睛也未必看得到签字之后的变化。谁来确认上线的文件就是审过的那一份？"]},{"id":"sale","tag":"消费判断","question":"越降价越没人买，还要再降吗？","scene":"你的素材店连降三周，收藏增加，订单减少。群里有人问下周几折，也有人抱怨新版引擎用不了。","options":[["提前公布一个月固定价","如果顾客只是在等更低价，订单可能回升。兼容性存疑的人仍会犹豫。"],["先给新版引擎做个样例","买家能自己验证能否使用。若收藏者根本没打算近期开发，样例也难催单。"],["给收藏者一份免费小样","能观察多少人真正下载使用，但愿意领免费素材的人未必愿意付费。"]],"insight":"顾客预期下周更便宜，今天等待就有了价值。不过，降价和销量一起下跌也可能另有原因。先写下两种解释各自预言的结果。","next":"回想最近推迟的一笔消费，写下什么变化会让你今天就下单。","book":9,"q":3,"guide":2,"follow":["把订单按引擎版本分组，旧版用户的购买率也在下降，降幅约为新版用户的一半。","旧版用户提供了一组参照。兼容问题或许能解释一部分差距，两组一起下滑的原因还得另找。"]},{"id":"night-market","tag":"公共选择","question":"夜市只有十个摊位，名额怎么分？","scene":"三十户报名，十个位置。街坊想保留熟悉的小吃，新摊主说每次都轮不到自己。你负责拟一条规则。","options":[["每月全部抽签","新人每月都有机会。老摊主如果随时会失去位置，可能不愿再添设备。"],["六席续约，四席轮换","顾客还能找到老摊。谁有资格续约，又成了下一轮最有争议的问题。"],["把一周拆成不同场次","能容纳更多人，但周六晚上和周一晚上客流不同，分到一天未必同样划算。"]],"insight":"准入规则同时决定谁有机会进入、谁愿意长期投入。哪怕每个人拿到相同天数，也可能分到价值很不一样的机会。","next":"挑一个你参与过的名额分配，分别从新人与老人的角度改一条规则。","book":3,"q":6,"guide":1,"follow":["街口拦访了五十位顾客，二十一位说自己是专程来买同一家馄饨的。","抽走一个热门摊位，可能连邻摊的客流也带走。看看这二十一位顾客里，有几位还买了别家的东西。"]},{"id":"bonus","tag":"职场判断","question":"公司营收翻倍，你会怎么谈加薪？","scene":"新游戏大卖，团队人数也翻了倍。老板提到明年有项目奖金，却没说怎么算。你有十分钟单独聊。","options":[["先谈固定工资","收入更稳定，但要让对方相信你承担的职责在下一款游戏里仍然重要。"],["问清奖金的计算方式","你能判断项目成功时自己能分多少。若成本口径随时可改，比例再高也难估算。"],["先争取独立负责一个模块","下一次更容易说清自己的贡献，但可能先接下责任，回报仍要等。"]],"insight":"营收翻倍很醒目，容易成为谈判的锚点。人均产出、可分配利润和你能替团队解决的问题，可能沿着不同方向变化。","next":"为下一次绩效沟通写一句话，具体说清你的工作替谁省了哪一步。","book":8,"q":4,"guide":0,"follow":["人事补充，去年的项目奖金按发放当天所在的项目组分，调走的人没拿到原项目那份。","接手新模块可能同时放弃旧项目的回报。先问今年是否沿用旧规，再估算换岗的代价。"]},{"id":"voice","tag":"技术与分配","question":"一段配音能用十年，该怎么付钱？","scene":"工作室想用演员授权的声音生成后续台词。首作预算紧，续作没立项，演员担心以后再也接不到这个角色。","options":[["只谈首作，续作另议","双方都能先看市场反应。角色一旦走红，续作谈判时换声的代价也会更大。"],["保底加按新增台词付费","演员能分享后续用量的收益，前提是双方都能核对哪些台词实际用了。"],["按年授权，约定使用范围","工作室容易估算年度成本。若更新很少，闲置的月份也要付钱。"]],"insight":"技术改变了新增一句台词的成本，分配规则决定未来收入归谁。把使用范围、计量方式和退出机会拆开谈，分歧会更清楚。","next":"挑一件你做过的可复用成果，写下它被用到第十次时谁还能得到回报。","book":5,"q":19,"guide":0,"follow":["编剧发来一条新需求，角色要在欢迎语里念出每位玩家自己取的名字。","剧本里只有一句欢迎语，实际可能生成上万段声音。按剧本行数、生成次数或播放次数算，差别会很大。"]}];
 const books=[{"title":"经济学原理","purpose":"建立基础经济学框架","author":"N. 格里高利·曼昆","topic":"稀缺与取舍","intro":"给一张地图再加一条支路，代价可能是少做一轮新手测试。带着这个选择去读，留意经济学家怎样比较下一小时的收益，又怎样从个人选择推到市场变化。","steps":[{"name":"列出备选","task":"给自己四小时，写下两项互斥的工作，以及各自能解决的一个具体问题。"},{"name":"比较增量","task":"假设地图已经有三条路线，第四条能带来什么额外体验？找一条可验证的指标。"},{"name":"改变约束","task":"如果招募玩家的时间缩短一半，你会改变周末计划吗？写出改变选择的临界点。"}],"prompt":"制作成本降低，玩家与开发者各能得到什么？"},{"title":"牛奶可乐经济学","purpose":"练习解释日常现象","author":"罗伯特·弗兰克","topic":"日常经济推理","intro":"为什么有些游戏出售整套外观，有些却把帽子和鞋分开卖？练习从看似琐碎的差异出发，提出几种合理的成本或需求解释，再找一个能把它们区分开的例子。","steps":[{"name":"观察差异","task":"找两家出售类似商品的店，记下单件价、组合价和展示位置，先不猜原因。"},{"name":"提出两种解释","task":"分别从节省打包成本和吸引不同顾客出发，解释为何会出现组合折扣。"},{"name":"设计验证","task":"假如明天打包成本变为零，两种解释各自预期折扣如何变化？再找一个数字商品对照。"}],"prompt":"找一个看似反常的定价，列两种解释。"},{"title":"博弈论与生活","purpose":"理解人与人之间的策略互动","author":"兰·费雪","topic":"合作与冲突","intro":"两名陌生玩家在撤离口相遇，都想安全离开，也都怕对方先开火。读书时试着从两边看这场相遇，想想哪些规则会让率先合作的人少担一点风险。","steps":[{"name":"画出局面","task":"把开火和停火列成两行两列，分别给四种结果下的双方收益排一个次序。"},{"name":"交换立场","task":"假设对方已决定停火，你的最佳选择是什么？再假设对方开火，重新回答。"},{"name":"改一条规则","task":"加入可验证的停火承诺，找出收益表中发生变化的格子，再判断合作能否维持。"}],"prompt":"如果另一家公司会跟进，我还会先创新吗？"},{"title":"政治学","purpose":"建立政治学框架","author":"安德鲁·海伍德","topic":"权力与正当性","intro":"一套规则有人制定、有人执行，也有人提出异议。读到权力、权威和代表性时，试着分别解释一条规则为什么能生效，人们又为什么愿意承认它。","steps":[{"name":"辨认角色","task":"选一项身边的公共政策，查原文并标记谁提出、谁决定、谁执行、谁受影响。"},{"name":"区分两类问题","task":"写一句能核实的事实，再写一句你对公平的判断，说明判断采用了什么标准。"},{"name":"追踪异议","task":"查找一条正式反馈渠道。谁能提出异议，谁负责回应，又怎样看出意见被采纳？"}],"prompt":"谁能修改规则，谁能制约修改者？"},{"title":"集体行动的逻辑","purpose":"理解利益集团与组织","author":"曼瑟尔·奥尔森","topic":"公共品与参与","intro":"全服玩家都能查免费攻略，真正维护攻略的可能只有几个人。跟着作者思考，个人参加和旁观各有什么得失，组织规模与专属激励又会怎样改变这个选择。","steps":[{"name":"盘点贡献","task":"选一个共享攻略库，记录最近十次修改来自多少人，并列出维护者承担的成本。"},{"name":"识别搭便车","task":"设想每个人都等别人更新。哪些好处还能享受，哪些信息会最先失去价值？"},{"name":"设计小实验","task":"分别试行贡献署名和轮值更新，事先约定比较有效修改数与参与人数，留意质量变化。"}],"prompt":"为什么少数人更愿意为共同利益付出成本？"},{"title":"国家为什么会失败","purpose":"理解制度与经济发展的关系","author":"戴伦·艾塞默鲁、詹姆斯·罗宾森","topic":"制度与长期发展","intro":"作者从政治权力和经济制度解释各地长期发展差距。阅读历史案例时，把这套解释当成可以检验的观点，追问制度变化如何影响普通人的投资和创新。","steps":[{"name":"还原时间线","task":"选书中的一组地区，按时间列出规则变化、个人行为和经济结果，标注证据出处。"},{"name":"提出替代解释","task":"试从地理条件、贸易机会或外部冲击中选一个因素，解释同一组地区的发展差异。"},{"name":"寻找区分证据","task":"两种解释在哪个时期会给出不同预期？写出需要补查的一份资料和可能推翻的判断。"}],"prompt":"挑一个反例，检验制度解释的边界。"},{"title":"竞争战略","purpose":"理解企业竞争优势","author":"迈克尔·波特","topic":"行业竞争结构","intro":"一家工作室能做出好游戏，能否留住利润还取决于发行渠道、替代娱乐、竞争对手等力量。用五力框架检查项目，找出最值得投入的差异和最该放弃的市场。","steps":[{"name":"界定市场","task":"选一款独立游戏，写下谁在什么场景下付费，以及玩家还有哪两种替代选择。"},{"name":"逐项检查五力","task":"分别举出同行、新进入者、替代品、供应方和买方如何影响利润的一个例子。"},{"name":"模拟快速跟进","task":"假设两周后竞品复制核心玩法，写出玩家继续留下的理由，以及验证它的最低成本。"}],"prompt":"同一种 AI 工具人人可用时，哪一方最难被替代？"},{"title":"置身事内","purpose":"理解中国地方政府与经济发展","author":"兰小欢","topic":"地方政府与经济","intro":"把地方政府放进一项具体工程或产业计划里，跟着资金去向读。留意谁承担支出、谁筹集资金、谁享受收益，以及这些安排如何影响地方政府和企业的选择。","steps":[{"name":"找一份原文","task":"找本地一项产业扶持计划，把主管部门、申请资格、支出范围和时间要求摘成四行。"},{"name":"追踪资金","task":"以一场游戏展会为例，区分前期垫款、资助上限和实际拨付，缺少证据的地方留空。"},{"name":"评估政策效果","task":"若没有扶持，展会还会举办吗？选一个相似活动作对照，说明两者还有哪些差异。"}],"prompt":"把一条产业政策拆成出资者、执行者与受益者。"},{"title":"思考，快与慢","purpose":"认识自己的认知偏差","author":"丹尼尔·卡尼曼","topic":"直觉与认知偏差","intro":"刚看完一款爆红的独立游戏，你会不会高估下一个项目的成功率？从直觉和审慎思考的差异入手，观察鲜明案例、最初听到的数字和表述方式怎样影响判断。","steps":[{"name":"记录直觉","task":"看到新游戏预告后，先独立估计它达到某个销量门槛的概率，并记下第一印象。"},{"name":"寻找参照组","task":"事先限定同平台、同品类和同一发行期，再查可得的同类数据，标记缺失的失败案例。"},{"name":"检查偏差","task":"比较直觉和参照组数据。哪些新证据值得调整概率，哪些只是让你印象格外深刻？"}],"prompt":"你最近一次高估概率，受到了哪条消息的影响？"},{"title":"超预测","purpose":"学习如何持续改善判断","author":"菲利普·泰洛克、丹·加德纳","topic":"概率与预测校准","intro":"把模糊看法写成有期限、有公开核验依据的问题。保留每次调整概率的理由，等结果揭晓后再比较自己与简单基准的误差，逐渐了解自己在哪些问题上过于自信。","steps":[{"name":"写清判定规则","task":"选一个尚未公布的月度指标，写下阈值、核对日期、数据来源和延期公布的处理办法。"},{"name":"从基准出发","task":"用前六期发生频率作基准，单列新增证据，解释为什么据此调整概率或保留原值。"},{"name":"复盘一组预测","task":"对同一批已结算事件比较个人和基准的平均平方误差，单列一条下轮想改进的规则。"}],"prompt":"把一个大判断改成一个月后能核对的问题。"}],qs=[{"title":"为什么财富容易越来越集中？","refs":[0,5],"week":4,"probes":["两家人年薪相同，起初的存款相差十倍，十年后差距会怎样？","如果其中一户中途失业一年，哪笔开销最可能改变结局？"],"action":"假设两户起存十万和一百万，分别按相同年存款和相同年回报率推算十年。"},{"title":"为什么央行增加货币供给，消费品不一定涨价？","refs":[0,1],"week":5,"probes":["一家超市新借到一笔钱，会拿它补库存、还旧债，还是开新店？","如果顾客买菜的预算不变，超市会在什么情况下提高菜价？"],"action":"选连续六个月，对照央行公布的广义货币同比增速与国家统计局的居民消费价格同比涨幅。"},{"title":"为什么高收入群体有时更容易借到低成本资金？","refs":[1,0],"week":5,"probes":["同样年入三十万，固定月薪和不定期项目款会得到相同报价吗？","若两人每月已有不同金额的房贷，银行会怎样比较还款能力？"],"action":"查一家银行两款贷款的公开说明，对照担保条件、还款期限和年化利率口径。"},{"title":"为什么通缩可能比温和通胀更难处理？","refs":[0,9],"week":5,"probes":["如果预计半年后汽车降价一成，你会怎样安排买车和买菜？","一家餐馆的营业收入与食材价格同时下降，旧贷款该怎么还？"],"action":"给月营收十万、月还贷两万的餐馆算三种收入情境下的还款占比。"},{"title":"为什么经济增长和个人财富增长会不同步？","refs":[0,8],"week":4,"probes":["一座城市新建芯片厂后，附近租房者和房东会有哪些不同感受？","如果你的工资上涨但房屋估值下跌，该怎样计算这一年的净财富？"],"action":"从一份城市统计公报摘出经济增速和居民收入增速，标明各自是否扣除了价格变化。"},{"title":"为什么人数少的利益集团有时能影响更多政策？","refs":[4,3],"week":7,"probes":["商场调整停车费时，十家店主和一万名顾客各愿花多少时间提意见？","若街道只在工作日召开听证会，哪些人的意见最难被记录？"],"action":"找一份公开听证报告，列出参会者、主要诉求和缺席但可能受影响的人群。"},{"title":"为什么有些行业需要行政许可？","refs":[3,7],"week":6,"probes":["如果一家新餐馆无需事先审批，顾客能在点餐前查证哪些风险？","若同一项要求用于连锁店和夫妻店，两者分别需要付出多少成本？"],"action":"找当地食品经营许可办事指南，挑两项材料，分别写下要防范的风险与替代办法。"},{"title":"为什么地方政府会相互竞争招商引资？","refs":[7,4],"week":8,"probes":["两座相邻城市同时争取一家工厂，各自希望五年后获得什么？","若新厂招聘主要来自外地，当地居民怎样评价这笔招商支出？"],"action":"对读两座城市同一行业的招商文件，记录奖励条件、履约期限和出资部门。"},{"title":"为什么低效率的制度也能长期存在？","refs":[5,3],"week":6,"probes":["公司报销要经五人签字，谁有权取消其中一步，谁承担出错责任？","如果改成抽查，财务和一线员工分别会用什么标准判断成效？"],"action":"画出一项熟悉的审批流程，估算各环节耗时，并找出一项可小范围试改的步骤。"},{"title":"政府如何在就业、增长和分配之间取舍？","refs":[3,0],"week":8,"probes":["同一笔预算用于企业设备更新或失业者培训，你会怎样比较成效？","若只观察一年和连续追踪五年，你会分别选哪些结果来评价？"],"action":"选一份地方预算报告中的就业项目，为增长、就业和分配各写一项可核对的指标。"},{"title":"为什么技术最先进的公司不一定最赚钱？","refs":[6,2],"week":10,"probes":["一家游戏引擎厂商率先把渲染速度翻倍，客户愿意多付多少钱？","若同行半年后免费提供相近功能，原厂商怎样收回研发支出？"],"action":"选两家同类软件公司，对照公开报价和研发支出，列出还缺哪些证据才能比较盈利。"},{"title":"为什么平台可能比内容生产者更有议价权？","refs":[6,4],"week":6,"probes":["一家发行平台提高抽成，独立工作室能带走多少愿意付费的玩家？","如果一款头部游戏宣布独家发行，平台和工作室各能承受多久谈判？"],"action":"查两家游戏平台公开的发行条款，列出同一款游戏迁移时必须重新争取的资源。"},{"title":"为什么部分企业能持续亏损多年？","refs":[0,6],"week":9,"probes":["一个订阅软件团队年费一次收齐，当年亏损时账上还可能有多少钱？","如果下一轮融资推迟半年，它靠现有资金能否按时发工资？"],"action":"从一家亏损企业年报摘出净利润、经营现金流和筹资现金流，解释现金余额变化。"},{"title":"为什么有些行业规模越大，利润率反而越低？","refs":[6,0],"week":3,"probes":["假设同城两家咖啡店同时开分店，新增顾客会从哪里来？","若两家都降价抢订单，需要多卖多少杯才能维持原来的利润？"],"action":"假设每杯成本八元、原价二十元，测算降价四元后维持原有毛利额所需的销量。"},{"title":"什么生意会随着时间推移越来越容易经营？","refs":[6,1],"week":12,"probes":["一家维修店接到第一百单时，哪些步骤可能比第一单更费时间？","若店主离开一个月，老顾客还会找这家店处理同样的问题吗？"],"action":"向一位熟悉的店主了解新客和老客各一单的获客时间、服务成本与售后负担。"},{"title":"如果 AI 替代一半劳动力，谁来支撑消费？","refs":[0,7],"week":4,"probes":["假设一座工厂裁掉一半员工，周边餐馆会怎样估算下月客流？","若产品售价也减半，哪些家庭仍能维持原来的消费数量？"],"action":"给一个虚构小镇编制两份家庭收支表，分别模拟工时减半和半数居民失业。"},{"title":"如果知识获取接近免费，教育的价值如何变化？","refs":[1,8],"week":1,"probes":["同一门编程课有免费录像和付费小班，你愿为什么差异付钱？","假设申请游戏策划岗位时不能写学历，你会怎样证明学习成果？"],"action":"挑同一主题的免费课和付费课，比较十二小时内可交付的作品与获得的反馈。"},{"title":"数字产品生产成本接近零，什么会更稀缺？","refs":[6,2],"week":11,"probes":["假如今晚有一千款免费新游戏，你会用什么方法选出第一款？","若商店撤下所有推荐榜，玩家会到哪里发现没听过的新作品？"],"action":"先预测五位朋友中几人靠熟人推荐选游戏，再询问他们上次下载的真实来源。"},{"title":"AI 提高生产效率，谁会拿走更多收益？","refs":[6,0],"week":2,"probes":["假设游戏工作室的美术成本减少十万元，下一轮发行报价会怎么变？","如果玩家支付相同价格，但更新频率翻倍，怎样衡量他们获得的收益？"],"action":"给一款游戏列两份降本后的收支表，分别模拟原价销售与降价促销，核算各方所得。"},{"title":"如果传统岗位减少，收入分配会怎样变化？","refs":[3,5],"week":7,"probes":["工作室改用自动化生产后，原员工、股东和外包方各会提出什么诉求？","若地方财政只能负担一项转岗计划，谁有资格决定受助顺序？"],"action":"假设有十万元转岗预算，写出两套分配规则，分别列出受益者与未覆盖的人。"}],chapters=[[{"title":"周六的四小时究竟值什么","text":"周六下午，你可以把一张旧地图改得更漂亮，也可以请三位新玩家来试玩。两项都要四小时。你给美术改造列了一张清单，发现素材已经买过，于是把成本写成零。这张清单漏掉了你自己的时间。\n\n选择美术改造，就放弃了这次观察新手如何迷路的机会。如果试玩还可以挪到周日，代价就变成周日被挤掉的那项安排。沿着日历追问下去，找到真正需要放弃的最佳可行选择，才能说清机会成本。已经支付且拿不回的素材费，不会因为你今天多画一笔而减少。\n\n打开日历，圈出本周唯一空闲的四小时。给每个选项补一句「做完后，我能少猜哪件事？」再试着删掉其中一个选项，看你最舍不得失去的具体结果是什么。把它记进你最终选择的那项工作的成本栏里。下周再看，你还会做同样的决定吗？"},{"title":"第四条路线能改变哪场战斗","text":"一张撤离地图原先只有一条路，狙击手守住桥头就能控制全局。新增渡船后，玩家有了绕行的可能。第三条路通向仓库，吸引一部分队伍提前分流。现在你准备再添一条山道。前三条路合起来多重要，解释不了山道值不值得做。\n\n估计边际收益时，可以先做一条只有灰色方块的临时路。让两组水平相近的队伍随机体验有山道和没有山道的版本。假设每组打了四十局，桥头遭遇从二十四局降到二十局。那么目前看到的差异是十个百分点。局数有限，别急着把差异全记在山道头上。尤其要留意两组人对旧地图的熟悉程度是否相近。\n\n还要查山道出口有没有变成新的埋伏点。给自己定个继续投入的条件，写明你愿意为减少多少次被迫交战，放弃几小时的其他开发工作。"},{"title":"省下的制作费流向哪里","text":"假设一款数字游戏原本需要十万元完成美术制作，新工具把它降到五万元。每多卖出一份游戏，团队仍要承担原有的分成和服务费用。这里下降的是做出第一份成品的投入。只看这笔节省，推不出零售价也会减半。\n\n一家已经签好发行合同的工作室，可能先把节省的钱留作下一轮开发费。半年后，若许多新团队也能进入同一市场，竞争就可能迫使大家降价、延长售后或丰富内容。若玩家发现新游戏仍靠同一个稀缺的推荐位，推广报价又可能上升。谁得到好处，还得看哪些环节难以替代。\n\n回到你的周末。如果招募玩家原本耗时三小时，现在只需一小时，空出的两小时能完成什么？列出刚好能让你改变选择的招募时长。这个临界点比笼统地说「效率提高了」更有用。"}],[{"title":"两张价签之间藏着什么","text":"午餐时，面馆把十六元的面和四元的饮料合卖十八元。晚上打开游戏，商店把两件标价各十元的外观合卖十八元。两家都便宜了两元，你可能会把它们归为同一种促销。先停一下，看看这两元是相对哪一种购买行为省下来的。\n\n原本打算两件都买的人，确实少花了两元。只想吃面的人若临时加购，实际多付了两元。还有一些顾客本来会去隔壁，现在整单都留在这家店。三种变化可以同时发生，单凭套餐销量很难知道营业额增加了多少。\n\n找两家售卖相似商品的店，记下单件总价、套餐价、有效时间和最显眼的位置。给自己补一个购买前的问题，假如套餐消失，我会原价买齐、只买一件，还是转身离开？保留这个答案，再看折扣。过一周回想一次，买回来的东西是否都真正用上了？"},{"title":"把两类顾客放进同一张账单","text":"两名玩家都喜欢搭配服装。小岚愿为帽子最多付十四元，为鞋付五元。小陆正好相反。假设他们对两件商品的评价可以直接相加，且拿到的价值高于价格就会购买。每件单卖十三元，两人各买一件，商店共收二十六元。\n\n现在保留单卖，再加一个十八元的套装。两人心里都觉得整套值十九元。单买喜欢的那件也只多得一元价值，两种方案打平，结局取决于他们怎样选择。若套装改为十七元，两人都会更倾向买套装，共付三十四元。即使打包没有节约一分钱，这个折扣也可能成立。\n\n换到面馆，提前装好的套餐还能缩短排队时间。把两类解释并排写下。假如两人都只喜欢帽子，原来的套装策略还有效吗？如果柜台不再排队，哪一种解释会先失去支撑？"},{"title":"怎样让两种解释分出胜负","text":"你猜咖啡店推出早餐组合，是为了减少早高峰取餐次数。朋友却认为，顾客对咖啡和面包的偏好不同，组合价能让更多人两样都买。两种说法都能解释眼前的海报。要向前走一步，需要找一处它们预期不同的变化。\n\n设想门店切换到自动取餐柜，单买两件和购买一份套餐占用的操作时间变得相同。如果节省工时很重要，组合折扣可能缩小。如果顾客偏好仍有差异，组合价依然可能保留。现实中更换设备也可能改变客流，所以最好再观察一家暂未更换设备的相似门店。\n\n你也可以从游戏商店入手。找一组可以一键购买的数字商品，记录套装折扣是否长期存在。它能帮助你质疑「所有套餐都靠省打包费赚钱」，但不能单独证明任何一家店的动机。"}],[{"title":"撤离口的四种结局","text":"背包里装着战利品，出口突然出现一名陌生人。你有两个动作，开火或停火。假设两人同时决定，无法先观察对方。把你的动作写在纸的左边，把对方的动作写在上方。每格先记你得到的分数，再记对方的分数。\n\n先试一套虚构的偏好。双双停火，各得三分。若只有一人开火，开火者拿走更多物资得四分，另一人空手离开得零分。若同时开火，两人都得消耗昂贵的药品，各得一分。这里的分数只表示各自对四种结局的排序，暂时不用于计算钱或快乐。\n\n现在换一个身份。假如你刚拿到稀有任务物品，只要安全离开就能完成任务，先开火却可能耽误时间。重新排列自己的四个结果。即使地图完全相同，玩家带进撤离口的目标也能改变这场博弈。试着用一句话向队友说明你的目标。"},{"title":"两个人都选对了，为何结局更差","text":"沿用一局相遇的假设。对方停火时，你开火得四分，停火得三分。对方开火时，你还击得一分，停火得零分。在这套排序里，无论对方做什么，开火都是你更偏好的选择。换到对面的座位，他也面对同样的比较。\n\n两人开火后各得一分。此时任何一方单独停火，自己的分数都会降到零。这个局面满足纳什均衡的条件。可要是两人都能停火，各自就能得到三分。谈论一个结果是否稳定，和谈论双方是否还有改进空间，需要分别回答。\n\n把故事换成两家在同一天推出新作的工作室。各自可以买更多广告，也可以维持原预算。先填一家公司在对手两种预算下的选择，再替对方填一次。找一格双方都不想独自改变的结果，看看它是否也是双方最喜欢的结果。如果每个格子都有人想改变自己的行动，也写下原因。"},{"title":"承诺要让哪一格发生变化","text":"两名陌生玩家可以按键喊出「别开火」，喊完却仍能立刻射击。如果背信能拿到额外物资，也不会留下记录，谨慎的玩家很难据此放下武器。承诺能否改变行为，取决于背信的代价和兑现的可信程度。\n\n试着给出口加一座双人闸门。双方都确认后，系统同时收起两人的武器，并在他们离场前维持锁定。只有一方确认时，武器照常可用，玩家也能取消等待。原本最令人担心的单方面缴械风险因此降低。不过，闸门外若有第三支队伍埋伏，等待又会带来新成本。\n\n把这条规则移到合作开发。两家工作室都怕交出素材后对方撤回承诺，可以先约定互相验收一小批素材，再扩大交付量。写清每一方最怕失去什么、谁能核实交付、出错时能收回多少。再想想，谁来承担双方共同验收的时间成本？"}],[{"title":"谁有权把选项摆上桌","text":"假设一个创作平台准备修改推荐规则。运营团队列出三个选项，创作者投票决定其一，技术团队负责上线。大家都在讨论哪一项最公平。一名小团队成员提出，可否保留旧规则再观察一个月？他发现投票页上根本没有这个选项。\n\n研究权力时，可以先追踪一个提议怎样走到表决。谁能发起讨论，谁决定哪些方案符合条件，谁能要求补充数据，谁可以推迟执行？掌握议程的人即使没有最后一票，也能影响参与者面对的选择。要判断这份影响有多大，还得看其他人能否要求重开议程。\n\n挑一项社区正在讨论的停车方案，依次写下提议者、筛选者、决定者、执行者和受影响的人。再找一个曾经被提出却没有进入最终名单的选项。查不到筛选过程时，先把这一栏标为未知。"},{"title":"同一套规则，三种公平标准","text":"假设社区活动室每周有十个晚间时段，却有二十个社团申请。有人主张先到先得，有人要求公开抽签，还有人希望优先安排去年一次都没有用过活动室的社团。三方都愿意使用「公平」这个词，背后想保护的东西却有差别。\n\n先到先得看重申请顺序，但有固定工作的人未必能及时打开系统。抽签可以给每个合格社团相同的机会，仍可能连续两年让同一批人落选。优先照顾过去的落选者有利于轮流使用，却需要可靠的历史记录。每一种选择都要面对另一种标准提出的质疑。\n\n把场景换成游戏测试名额。写下一句可以核对的描述，例如「上次开放后五分钟内名额已满」。再写一句你希望采用的分配原则。最后给反对你的人一次机会，说说什么证据会令他的主张更有说服力。"},{"title":"意见送到之后，还能追踪吗","text":"一款游戏准备调整交易限制，公告下有数千条留言。运营团队后来撤回其中一条限制，玩家把这视为评论区的胜利。不过，开发团队也可能在测试时发现了技术问题，或者早就计划分阶段推出。单凭留言早、改动晚，还无法知道变化经过哪条路径。\n\n更有信息量的材料包括初稿、正式征求意见的渠道、修改说明和最终文本。把同一条建议放进这些材料里比对。如果修改说明明确提到某个群体提出的问题，并解释了对应的改动，就比只看评论数量更接近决策过程。没有留下公开记录，也只能说暂时无从确认。\n\n挑一份你关心的公共服务调整方案。记下谁能反馈、截止到哪天、由谁答复、在哪里查看结果。试着替一位没有智能手机的人走完这个流程，看看他会在哪一步被挡住。"}],[{"title":"免费攻略由谁付出时间","text":"假设一张玩家共建的资源地图每天有一千人查看。一个人读取坐标，通常不会妨碍另一个人同时读取。地图一旦公开，维护者也很难只让贡献过资料的人看到更新。这两点使公开地图具备公共品的一些特征。地图标出的稀有宝箱却可能只能由一人取走，二者要分开分析。\n\n一次看起来简单的更新，可能需要跑图、截图、排查随机刷新、核对不同版本，最后还要处理争议。读者每人省下几分钟，维护者却在同一个晚上承担全部工作。只统计浏览量，很难判断它下周还能不能更新。\n\n打开一个你常用的共享资料库，数一数最近十次有效修改由多少人完成。把提交记录看不见的工作也列出来，例如验证报错和指导新人。再问一句，如果最活跃的那个人停更，哪块信息最先出问题？"},{"title":"明明人人受益，为何没人接手","text":"设想一份新版材料表需要一小时才能整理好。整理完之后，包括整理者在内的二十名队友每人能省五分钟。合计节约一百分钟，超过整理所需的六十分钟。可要是大家只关心自己节省的时间，又没有其他回报，任何一人独自承担整理都显得不划算。\n\n这时，一名需要反复带队的玩家可能站出来。他每周要用这份表二十次，自己就能省下一百分钟。组织中受益特别集中、同时有能力采取行动的人，即使其他成员继续旁观，也可能愿意提供共享成果。人数和行动能力之间还隔着利益分布与协调成本。\n\n换到小区议事。某项改造会显著影响门口几家商铺，却只给每户居民带来一点点便利。分别估计两边愿意花多少时间收集资料、出席会议。最后列出一个可能让居民更容易参与的安排。"},{"title":"让新维护者愿意再来一次","text":"攻略库里只有两名老玩家负责审核。你准备给每位投稿者公开署名，期待更多人加入。署名能把一种好处留给真正参与的人，但它也可能鼓励把一条完整修订拆成十次小提交。想知道激励是否有效，先约定什么成果值得计数。\n\n可以把一条经独立验证、能纠正过时信息的修改算作一次有效贡献。找两个活跃程度相近的栏目，经参与者同意，一个尝试自愿署名，另一个尝试轮值更新。先记录原先两周的数据，再观察试行期。遇到版本大改，单独标注突然增加的工作量。\n\n比较贡献人数、有效修改数、退回比例和审核总时长。若投稿翻倍，老玩家审核时间却变成三倍，瓶颈可能只是移到了下游。再追踪一次新人下个月是否回来，别让短暂的新鲜感替你作决定。"}],[{"title":"从一纸承诺追到一笔投入","text":"两座虚构的小镇都想吸引工坊。甲镇把摊位租期从一年延长到五年，约定租期内不会随意调整费用。乙镇仍然逐年协商。如果一台新设备需要三年才能收回投入，工坊会怎样看待这两份合同？先站到经营者的位置，想想能不能保留未来的经营收入。\n\n甲镇也许会出现更多长期投资。这个推断依赖几层条件，经营者知道新规则、相信它会兑现、确实能借到钱，而且设备很难搬走。任何一层缺失，写在纸上的期限变化都可能没有预期中的效果。如果设备搬迁十分方便，摊位租期的重要性也会降低。\n\n选一项现实中的制度变化，按时间记下公布日期、实施日期、第一批人的行为变化和较晚出现的经济结果。每一行附上证据。若投资早在新规之前就增加了，先查清人们是否提前得到了消息。"},{"title":"也许是新公路带来了订单","text":"继续想象刚刚延长租期的甲镇。三年过去，甲镇工坊购置的设备更多，用工人数也增加了。此时你发现，同一年还有一条公路通车，把货物运到港口的时间缩短了一半。原来那份关于租期的解释，现在多了一位竞争者。\n\n如果运输成本起主要作用，依赖大宗原料、经常外运成品的工坊可能率先扩张。若经营保障更重要，装修昂贵、迁移困难的门店即使只服务本地顾客，也可能增加投入。两种力量还可能互相增强，新增订单让设备有利可图，稳定租期让店主敢于下单。\n\n挑一个你熟悉的创作平台。它宣布延长分成保障后，创作者数量上升。同期有没有新流量入口、热门作品或制作工具上线？写出一个同样能解释增长的变化，并说出哪类创作者应该最先对它作出反应。"},{"title":"哪种观察会让你改口","text":"如果新公路和租期调整总在同一天发生，只对照甲镇前后两年的收入，两种解释很难分开。你可以去找第三座镇，看看有没有地方也接入了这条公路，却没有修改租约。还可以在甲镇内部比较需要续租的工坊和早已拥有铺面的工坊。\n\n找到对照之后，先查变化发生以前的走势。若两组店主过去几年就在以不同速度扩张，之后的差距可能延续了原有趋势。新公路也可能让附近城镇同时受益，或把邻镇的生意吸过来。记录这些影响，比给某一方贴上成功或失败的标签更有用。\n\n动笔补完这句话，「如果我发现某类店主在某段时间里没有增加投入，我就会降低对租期解释的信心。」接下来只选一份最值得补查的资料。让查证行动有机会推翻自己的原判断。"}],[{"title":"谁在争夺玩家的这半小时","text":"你打算做一款每局二十五分钟的双人合作游戏。列竞品时，你搜出几十款同题材作品。一位潜在玩家却说，他和朋友通常只有睡前半小时可以语音聊天，如果匹配和教学太慢，他们宁愿开着语音各自刷视频。这个回答改变了你寻找对手的方向。\n\n同行竞争者可能提供相似的玩法，替代品却可以用完全不同的方式满足同一个需要。要界定市场，可以追问谁付钱、什么时候用、希望完成什么、如果今天买不到会去做什么。同一个玩家周五晚上想和朋友放松，周日独处时却愿意钻研困难关卡，选择范围也会随之变化。\n\n约三位目标玩家回忆最近一次相似的真实经历。请他们讲清是哪天、和谁在一起、最后打开了什么。用答案写一条可以检验的承诺，例如「从发出邀请到第一次合作，控制在三分钟内」。"},{"title":"一份销量背后的五股力量","text":"设想你的游戏每卖一份收到三十元。已有同行打折，会压低玩家愿意接受的价格。新工具让更多工作室能快速进入，也可能抬高争夺曝光的成本。与此同时，免费的多人派对活动可以满足相同的社交需求，给你的售价划出另一道边界。\n\n再看交易两端。假如你依赖的联机服务只有一家供应商，临时提价时你要花多久才能迁移？如果主要收入来自一家批量采购游戏的订阅平台，对方能否用撤下推荐位来压低采购价？五力分析的用处，在于把这些压力落到收入、支出和谈判选择上。\n\n为自己的项目写五行，每行放一个真实参与者或替代方案，再写它能改变的数字。假设联机费每份多两元，一万份销量就会多出两万元成本。把这个数字同迁移服务所需的工时比较，决定先研究哪一个风险。"},{"title":"假如两周后就有人复刻玩法","text":"把你的核心机制写成一句话，再假设竞争者两周内就能做出相近版本。此时玩家回来，是因为朋友已经约好周五开局，因为每周都有值得讨论的新关卡，还是因为你的编辑器里存着他亲手做的地图？每一种理由对应不同的长期投入。\n\n先选一条最便宜的假设去试。如果你猜朋友间的约定很重要，可以暂时靠手工发邀请、安排两次小型挑战，观察第二次有多少队伍主动凑齐原班人马。记下每队需要你提醒几次。若你一停催促，活动就办不起来，未来的运营成本可能比原来估计的更高。\n\n再给实验设个上限。比如只投入两个周末，不做完整公会系统。事先写下什么样的重复参与值得继续，什么结果会让你转去打磨单人体验。即使项目停下，也保留招募方式、测试记录和玩家愿意回来的具体理由。"}],[{"title":"从一句扶持口号读到申报条件","text":"设想一条消息写着「鼓励数字创意产业发展，优秀展会可获支持」。你正在筹办一场独立游戏试玩会，第一反应是把这笔钱加进预算。先把消息拆开。它可能只说明政策方向，具体哪类活动可以申报、谁有资格递交材料、什么期间发生的费用算数，还要查看相关文件。\n\n拿一张纸分四行。第一行记主管部门和实际受理单位。第二行记谁能申请，尤其留意主办方与承办方的区别。第三行列允许计入的支出和凭证。第四行写下活动举办期、费用发生期和申报截止日。这几个时间未必重合。\n\n用一场虚构的展会演练。你的团队只租了展位，发票在代理公司名下。请找出哪两行需要优先核实。读现实材料时，把文件名称、公布日期和对应条款一起记下，遇到没写明的事项就留空。"},{"title":"四万元资助为何救不了开幕日","text":"假设一场展会要付八万元场租、四万元搭建费和两万元宣传费。虚构的资助方案只认可前两项支出，按核定金额的一半计算，最多四万元。即使所有申请条件都满足、十二万元全部通过核定，按比例算出的六万元仍要受上限约束。\n\n再把预算按日期展开。开幕前要付清十四万元，门票收入八万元在闭幕后才结算，资助还要更晚才能到账。如果没有其他收支，开幕前就要准备十四万元。最终拿到四万元资助，整场活动仍差两万元。若资助没有获批，缺口将是六万元。\n\n画三条时间线，分别假设足额拨付、只拨两万元和完全没有拨付。给每个时间点写下累计流入与流出。再把场地方愿意推迟收取的金额加进去，观察什么时候最缺现金，以及最终还要承担多少成本。"},{"title":"活动办成了，新增了多少价值","text":"假设某地支持了一场游戏展，主办方公布有两万人入场。你想知道这笔支持是否有效，需要先问政策希望改变什么。吸引外地游客、帮助小团队接触发行商、改善本地居民文化体验，对应的证据各不相同。总入场人数很难同时回答三件事。\n\n如果目标是让更多小团队参展，先估计没有支持时会有多少团队到场。假设这场展的小团队从四十家增到六十家，另一场规模相近、没有获得同类支持的展会从三十家增到四十二家。两边增量相差八家。这是值得追查的线索，尚不足以直接归因。\n\n再查两场展原先的增长趋势、档期、交通和展位报价。若同期有头部发行商只参加了第一场，它也会吸引更多团队。写出一个可能高估政策效果的原因，再写出一个可能低估效果的原因。"}],[{"title":"第一印象替你回答了什么","text":"一支预告片有漂亮的手绘场景，最后十秒还展示了让人意外的战斗机制。有人问你，游戏上线后三十天能卖到一万份吗？你几乎立刻想到「七成」。这个数字里，可能有一部分来自你对画面的喜欢，也有一部分来自你刚看到的几条热烈评论。\n\n直觉善于迅速组织一个连贯的故事。遇到难回答的问题时，人也可能顺手回答一个更容易的问题，例如「我愿不愿意转发这支预告片？」转发意愿与购买行为可能有关，但中间还隔着售价、设备要求、发售时机和实际体验。\n\n下次看预告片，先关掉评论，独立写下判断、概率和最打动你的一个画面。再写一条可能使销售不及预期的理由。等看过试玩反馈后，再保存一版判断。保留最初那句话，日后你才有机会分辨自己当时真正知道什么。"},{"title":"把没有上榜的游戏也算进去","text":"你搜集了十款公开庆祝销量的独立游戏，八款在首月达到一万份。拿这个比例预测下一款游戏，会遇到一个麻烦。没有达到目标的团队，可能更少发布销量消息。你观察到的是愿意公布成绩的那一批作品，无法直接代表整个发行期。\n\n换一种方式，先列出同平台、同品类、价格接近、同一季度发售的全部作品。假设共四十款，能确认十二款达到目标、十八款未达到，另十款缺少资料。若缺失的作品全未达标，比例是三成。若全部达标，则是五成半。这个范围比随意补上一个平均值更诚实。\n\n给自己的参照组写一条事先确定的筛选规则。若删去一款大制作，记下理由，别等看到销量才决定是否剔除。再换一个相邻发行期重算一次，看判断对分组方式有多敏感。"},{"title":"新消息值得你改多少","text":"你根据同类项目的记录，估计一款新作达到销售目标的机会约为四成。随后连续看到三条好消息，媒体报道试玩排长队，主播转发了现场照片，制作人又分享了那篇报道。看似有三次印证，追到源头，可能都来自同一张照片。\n\n先问这条证据在两种结果下出现的机会。若最后卖得好的作品常常排队，卖得一般的作品因为展台只有两台机器也常排队，那么这条消息区分两者的能力就很有限。若另有一批首次接触游戏的玩家在一周后主动回访，这可能提供不同角度的信息。\n\n把近期让你兴奋的一条新闻拆成三栏，记下原始观察、转述来源和仍然未知的条件。再问自己，如果先看到负面消息、最后才看到这条新闻，结论会不会不同？记录你愿意调整概率的幅度和理由。"}],[{"title":"给未来的自己一张判定单","text":"「下个月大家会更喜欢我的游戏」是一句愿望。把它变成可以核对的问题，先决定什么行为代表喜欢。是第一次启动、主动推荐，还是过几天又回来玩？定义不同，团队接下来要改的地方也会跟着变。\n\n试写一条判定规则。下个月第一周登记的前五十名新测试者中，是否至少有十五人在首次游玩后的第七个自然日再次启动游戏？统一按北京时间计算，用去重后的测试账号统计，排除团队内部账号。第七天没有回访，与统计系统当天故障导致记录丢失，需要分别处理。\n\n约定核对日和异常情况。如果整周招不到五十人，这道题就按事先约定作废，同时把招募不足另记为一次发现。把规则交给一位没有参与设计的同事，让他独立判断几个边界案例。两人答案不同的地方，就是还需要改写的地方。"},{"title":"从六次记录走到这一次判断","text":"假设工作室过去六次公开测试中，有三次达到事先设定的回访目标。面对下一次测试，你可以先把三除以六得到的五成作为比较基准。它提供一个明确的起点。六次记录毕竟很少，如果旧测试都面向资深玩家，本次却面向新手，还要考虑可比性。\n\n这次团队缩短了教学流程，先前的小范围试验也显示，完成第一局的人变多了。这是支持上调概率的理由。不过，第一局结束后能否找到朋友继续玩仍然未知。先写下为什么教学改善可能影响七天后的回访，再决定愿意把五成调到多少。\n\n把基准、个人预测、最强支持证据和最强反对证据分别记下。若你最后填了六成，再补一句什么新情况会让你回到五成。以后看到结果时，同时检验这次调整的方向和依据。"},{"title":"一次猜中能说明多少","text":"两道测试题，你都给出八成概率，最终一件发生、一件没有发生。把发生记为一，未发生记为零，用概率减去实际结果，再把差值平方。两道题的误差分别是零点零四和零点六四，平均为零点三四。越有把握却越偏离结果，代价就越大。\n\n假如比较基准两次都给五成，它的平均误差是零点二五。在这两道题上，基准表现更好。样本只有两次，很难说明你一直过度自信。下一步可以积累更多类似预测，把给出七成到八成概率的题放在一起，看看最终发生的比例是否接近这一组的平均预测。\n\n打开复盘记录，只挑已经有明确结果、双方都给过概率的同一批题。把延期和作废单独列出。找一道误差最大的题，写下一条下次愿意执行的变化，例如先核实三条消息是否来自同一个来源。"}]];
 const paths={
 book:'M3 5Q8 3 12 7Q16 3 21 5V20Q16 18 12 21Q8 18 3 20Z M12 7V21',
@@ -519,7 +665,7 @@ function cover(i){const [bg,fg,ink]=colors[i],b=books[i];let motifs=[
 
 let key;
 const tabs=['今日','书架','问题库','实验室','成长'],icons=['home','shelf','questions','lab','growth'],topics=['财富与经济','权力与政治','商业与竞争','AI 与未来社会'],states=['待读','在读','已读','重读'];
-const init=()=>({...fresh(),booknotes:Array(10).fill(''),states:Array(10).fill(0),read:Array(10).fill(0),fav:[],answers:Array(20).fill(''),history:Array.from({length:20},()=>[]),studied:Array(12).fill(false),log:[],pin:18,reflection:"",progress:Array(10).fill(0),locations:Array(10).fill(null),daily:[null,null]});
+const init=()=>({...fresh(),booknotes:Array(10).fill(''),states:Array(10).fill(0),read:Array(10).fill(0),fav:[],answers:Array(20).fill(''),history:Array.from({length:20},()=>[]),studied:Array(12).fill(false),log:[],pin:18,reflection:"",progress:Array(10).fill(0),locations:Array(10).fill(null),daily:[null,null],moments:[],openedAt:Array(10).fill(0)});
 let db=init(),page='today',index=0,tab=0,timer,filter=0,group=-1,search='',queue=[],mode=2,problemSource=null,storage=true;
 const locations=['today','books','questions','lab','growth'];
 function showAlert(t){$('#alert').hidden=false;$('#alert').textContent=t}
@@ -559,19 +705,7 @@ const blurbs=['把有限的时间留给最重要的选择。','算一算，降�
 function oneBook(i){const b=books[i];return btn(`<span class="mini">${cover(i)}</span>${detail('《'+b.title+'》',b.topic+' · '+states[db.states[i]])}`,'Edition.open('+i+')','item')}
 function oneQ(i){const q=qs[i],fav=db.fav.includes(i),versions=db.history[i].length;
 return `<div class="qrow">${btn('<span class="num">'+num(i+1)+'</span>'+detail(q.title,topics[Math.floor(i/5)]+' · '+(versions?'已记 '+versions+' 版':db.answers[i]?'草稿':'第 '+q.week+' 周')),"switchPage('question',"+i+")",'qlink')}${btn(icon('flag',20),'toggleFav('+i+')','pin '+(fav?'yes':''),'aria-pressed="'+fav+'" aria-label="'+(fav?'取消收藏':'收藏')+q.title+'"')}</div>`}
-function home(){
- const i=db.week,w=course[i],b=mainB[i],q=mainQ[i],status=[db.studied[i],!!db.history[q].length,db.done.includes(i)],done=status.filter(Boolean).length;
- const tomorrow=db.notes[i]||done?'继续研习':'开始研习',dd=date().split('-'),day='日一二三四五六'[new Date(date()+'T00:00:00Z').getUTCDay()];
- const dueN=db.pred.filter(v=>v.y===null&&v.due<=date()).length,dueD=db.dec.filter(v=>!v.closed&&v.due<=date()).length;
- return `<div class="spread introline"><span>${+dd[1]} 月 ${+dd[2]} 日　星期${day}</span><span>已完成 ${db.done.length} / 12 周</span></div>
- <section class="mast">${hills()}<div class="tag">第 ${num(i+1)} 周　/　${w[1]}</div><h1>${w[2]}</h1><p class="intro">${blurbs[i]}</p><div class="row">${btn((db.done.includes(i)?'回顾本周':tomorrow),"switchPage('lesson',"+i+")",'start')}<span class="underhero">${w[0]}</span></div></section>
- <div class="homegrid"><section>${section('本周三件事',badge(done+' / 3'))}
- ${panel(item('读《'+books[b].title+'》',books[b].purpose,'book',"Edition.open("+b+")",status[0]?tick(true):'<span class="read-link">打开 ›</span>',0)+item('思考一个问题',qs[q].title,'questions',"switchPage('question',"+q+")",tick(status[1]),1)+item('写下本周结论',w[0]+' · 完成练习与回看','pen',"switchPage('lesson',"+i+")",tick(status[2]),2))}
- </section><section>${dueN+dueD?section('到期复盘')+panel(item('有 '+(dueN+dueD)+' 条记录待复盘','核对原来的判断和现在的结果','clock','go('+(dueN?2:3)+')')):''}
- ${section('长期追问',btn('全部问题','jump(2)'))}
- <div class="panel focusbox"><button class="stem" onclick="switchPage('question',${db.pin})"><span class="quote">${topics[Math.floor(db.pin/5)]}　·　${num(db.pin+1)}</span><h2>${qs[db.pin].title}</h2><span class="meta">${icon('pen',16)} ${db.history[db.pin].length?'回看 '+db.history[db.pin].length+' 版判断':'记录第一版观点'}</span></button></div>
- </section></div>${DailyLife.panel()}`
-}
+function home(){return Today.panel()}
 
 // Indices are part of saved choices. Append new ideas without reordering old ones.
 const DailyLife=(()=>{
@@ -667,6 +801,274 @@ const DailyLife=(()=>{
    addEventListener('pageshow',update);update()
  }
  return Object.freeze({panel,act,start})
+})();
+
+function choiceArt(){return `<svg class="choice-land" viewBox="0 0 540 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="cove-sky" x2=".15" y2="1">
+  <stop stop-color="var(--ridge,#4d8877)"/><stop offset=".58" stop-color="var(--sky,#acc5a3)"/><stop offset="1" stop-color="var(--moon,#f6da9a)"/>
+ </linearGradient>
+ <radialGradient id="cove-glow">
+  <stop stop-color="var(--moon,#f6da9a)" stop-opacity=".91"/><stop offset="1" stop-color="var(--moon,#f6da9a)" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="cove-sea" x2=".12" y2="1">
+  <stop stop-color="var(--water,#cbd8b6)"/><stop offset=".48" stop-color="var(--peak,#729c86)"/><stop offset="1" stop-color="var(--grove,#1e5a4f)"/>
+ </linearGradient>
+ <linearGradient id="cove-veil">
+  <stop offset=".34" stop-color="var(--hill,#123f39)"/><stop offset=".5" stop-color="var(--hill,#123f39)" stop-opacity=".75"/><stop offset=".71" stop-color="var(--hill,#123f39)" stop-opacity="0"/>
+ </linearGradient>
+ <path id="cove-fir" d="M0 0-1-14-5-13-3-16-9-14-4-21-8-19-3-26-6-25-2-32-4-31-1-39-3-38 0-51 3-37 1-39 5-30 2-32 7-23 4-24 8-18 4-20 10-12 5-14 6-12 1-14 1 0Z"/>
+ <g id="cove-stand">
+  <use href="#cove-fir" transform="scale(.6 .72)"/><use href="#cove-fir" transform="translate(6 0) scale(.45 .47)"/>
+  <use href="#cove-fir" transform="translate(12 0) scale(.77 .9)"/><use href="#cove-fir" transform="translate(20 0) scale(.8 .66)"/>
+  <use href="#cove-fir" transform="translate(27 0) scale(.43 .37)"/><use href="#cove-fir" transform="translate(32 0) scale(.75 .81)"/>
+ </g>
+</defs>
+<path fill="url(#cove-sky)" d="M0 0H540V145H0Z"/>
+<ellipse cx="386" cy="88" rx="164" ry="126" fill="url(#cove-glow)"/>
+<g fill="var(--moon,#f6da9a)">
+ <circle cx="385" cy="66" r="37" opacity=".22"/><circle cx="385" cy="66" r="30"/>
+ <circle cx="385" cy="66" r="29" fill="#fff5ce" opacity=".78"/>
+ <g opacity=".55">
+  <path d="M279 61c21-1 22-6 42-5 19 1 20-6 36-4-13 1-19 8-30 8l24 1Zm168 14c15-1 24-5 31-5 20 1 18-5 36-5-16 2-19 8-33 8l13 2Z"/>
+  <path d="M298 68h27l-35 2Zm36-3 38-1-9 2Zm60 18 69-4-17 3Zm69-48 24-2 16-5-9 5h18Z"/>
+ </g>
+</g>
+<g fill="var(--hill,#123f39)">
+ <path d="M429 36q6-2 10 2 3-6 12-7-8 4-11 11-4-5-11-6Zm25 13q4-2 7 0 3-4 9-4-7 3-8 7-3-3-8-3Zm-37-23q4-1 6 1 2-3 6-3-4 2-6 5-2-2-6-3Z"/>
+</g>
+<path fill="var(--peak,#729c86)" opacity=".55" d="M180 81 221 58 271 80 296 72 318 89 333 88 344 96 353 94 367 106 375 105 393 116 408 107 421 107 464 81 480 89 494 79 524 69 540 55V140H180Z"/>
+<path fill="var(--peak,#729c86)" d="M180 68 211 53 235 65 244 64 287 93 305 94 319 101 327 101 334 110 352 114 377 127 404 137H180Zm190 65 33-11 11-9 11 2 54-21 9 1 34-17 18-2v65Z"/>
+<path fill="var(--ridge,#4d8877)" d="m400 136 19-11 27-5 29-8 17-11 14-2 34-21v70Zm-224-33 64-26 34 20 12 1 15 12 20 5 11 10 26 6 9 7H176Z"/>
+<path fill="url(#cove-sea)" d="M0 136H540V260H0Z"/>
+<path fill="var(--water,#cbd8b6)" opacity=".72" d="M312 134h84l-23 2h80l-6 2H310Zm11 11h36l-31 2Zm-7 16h31l-10 1Zm20 19 36-1-4 2Zm-52 17 54-3-12 3Z"/>
+<path fill="var(--moon,#f6da9a)" d="M364 136h42l-11 2h-26Zm14 4h15l-6 1h-12Zm-16 4 36-1-6 2h-31Zm7 3h8l-2 1h-8Zm17 1h19l-22 1Zm-18 4h24l-5 2h-24Zm10 5h29l-24 2h-11Zm-27 5h27l-5 1h-25Zm14 4h24l-9 2h-20Zm-6 6h12l-3 1h-13Zm14 5h18l-4 1h-17Zm-30 9h19l-9 2h-21Z"/>
+<path fill="var(--grove,#1e5a4f)" d="m439 140 17-8 7 1 13-11 13-3 9-9 23-5 19-15v61l-20-3Zm-283-31 66-27 19 14 11-2 45 25 6 10 22 5 10 12 10 2-70 3-119-9Z"/>
+<g fill="var(--grove,#1e5a4f)">
+ <use href="#cove-stand" transform="translate(493 125) scale(.53)"/><use href="#cove-stand" transform="translate(511 117) scale(.78)"/>
+ <use href="#cove-stand" transform="translate(302 141) scale(.35)"/><use href="#cove-stand" transform="translate(314 145) scale(.31)"/>
+</g>
+<path fill="var(--hill,#123f39)" d="M182 125q54-9 113 28l18 3 14 9-87 2-58-5Zm208 44 9-5 13 1 14 7h-37Zm-17 4 4-2 8 2Z"/>
+<g transform="translate(343 157)">
+ <path fill="#fff3cc" d="M0 0v19h-10Q-3 11 0 0Zm2 5 6 13H2Z"/>
+ <path fill="var(--boat,#103e35)" d="m-13 20 24-1-5 4H-9Zm-3 5h31l-14 1Z"/>
+</g>
+<path fill="var(--boat,#103e35)" d="M540 121 497 144 466 150 436 152 410 160 413 165 397 168 378 180 370 181 374 187 361 190 366 198 357 201 360 207 342 214 336 231 301 260H540Z"/>
+<path fill="var(--grove,#1e5a4f)" d="m371 181 34-14-15 12-11 3 2 6-7 5 3-8Zm-9 9 16-2-10 10 2 9-8 3 5-9Zm-15 23 25-6-13 9 2 4-16 12Zm35-17 9-10 8 7-14 16Z"/>
+<path fill="var(--ridge,#4d8877)" d="M394 171q41-27 86-24l60-27v140H343l36-44 29-7-18-13 9-4-5-7 21-5 8-5Z"/>
+<path fill="var(--peak,#729c86)" d="M396 170q45-21 85-20l-18 6-27 3-23 11 9 4Zm-9 46q35-12 46-23l19-13-11 13-28 18Zm-32 40 39-21-8 8Z"/>
+<g fill="var(--grove,#1e5a4f)">
+ <path d="m416 155 42 4 38-14-2 7-52 15-20-2Zm29 26q27-5 34-16l18-3 25-16h18v52l-50-18-32 13Z"/>
+ <use href="#cove-stand" transform="translate(415 164) scale(.35)"/>
+ <use href="#cove-stand" transform="translate(480 154) scale(.63)"/>
+ <use href="#cove-stand" transform="translate(507 143) scale(.98)"/>
+</g>
+<path fill="var(--peak,#729c86)" opacity=".8" d="m392 218 27-6-10 7 17-3-44 17-8-6Zm83-31-18 17 11-4-3 10 12-5 12-23Z"/>
+<path fill="var(--moon,#f6da9a)" d="M446 153c-59 20 63 13 17 34-13 6-42 14-35 20-14-4-21-3-19-10 3-7 22-15 8-22 8 7-13 14-16 21-4 13 35 14 44 21 31 19-58 14-61 43h24c-7-18 74-25 48-46-3-3-17-6-17-9 1-5 34-14 40-21 15-18-77-14-33-31Z"/>
+<path fill="var(--grove,#1e5a4f)" d="M383 225q5-13 13-8 4-8 8 0 10-3 11 0Zm83-13q2-8 8-9 3-9 13-4l-5 12-14 10Zm-47-27 9-7 9-1-7 3 5-1Z"/>
+<g transform="translate(447 155)">
+ <path fill="var(--hill,#123f39)" opacity=".7" d="M-11 1 11-5 43-6 27 1Z"/>
+ <path fill="#fff0c6" d="m-10 0 4-43H6L11 0Z"/>
+ <path fill="#ad5334" d="m-7-33 14-1 1 11-16 2Z"/>
+ <path fill="var(--boat,#103e35)" opacity=".28" d="M-1-43H6l5 43H0Z"/>
+ <path fill="var(--boat,#103e35)" d="M-11 1v-4H10v4Zm8-4v-8q2-4 4 0v8Zm3-15v-3h2v3Zm-8-24-2-4h20l-2 4Zm2-4v-9h12v9Z"/>
+ <path fill="#ffdb8a" d="M-4-48v-6h8v6Z"/>
+ <path fill="#bf6240" d="M-8-55 0-62 8-55Z"/>
+ <path d="M0-61v-5m-8 11H8m-17 9v-4H9v4M0-55v8" stroke="var(--boat,#103e35)" stroke-width="1.3"/>
+ <path fill="#ffecc5" d="M10-10 16-15 30-11v9H10Z"/>
+ <path fill="#a34a30" d="M8-9 15-16h13l5 7H21l-6-5Z"/>
+ <path fill="var(--hill,#123f39)" d="M13-2v-6h3v6Zm7-7h10v7H20Z"/>
+</g>
+<g fill="var(--hill,#123f39)">
+ <use href="#cove-stand" transform="translate(492 183) scale(.95)"/>
+ <use href="#cove-stand" transform="translate(502 189) scale(1.24)"/>
+ <path d="M0 260v-93l189-30 125 54 34 10 31 27 44 27 22 5Zm439 0q60-38 40-58 24-37 61-36v94Z"/>
+ <use href="#cove-stand" transform="translate(246 198) scale(1.07)"/>
+ <use href="#cove-stand" transform="translate(282 205) scale(.85)"/>
+ <use href="#cove-stand" transform="translate(306 212) scale(.6)"/>
+</g>
+<g fill="var(--boat,#103e35)">
+ <use href="#cove-stand" transform="translate(310 246) scale(1.14)"/>
+ <use href="#cove-stand" transform="translate(351 253) scale(.97)"/>
+ <use href="#cove-stand" transform="translate(476 251) scale(.88)"/>
+ <use href="#cove-stand" transform="translate(507 228) scale(1.16)"/>
+ <use href="#cove-fir" transform="translate(531 241) scale(2.36)"/>
+ <path d="M115 260 270 206l74 23 27 15 26 16Zm309 0 37-25 37-8 42-33v66Z"/>
+</g>
+<path fill="url(#cove-veil)" d="M0 0H540V260H0Z"/>
+</svg>`}
+
+const Today=(()=>{
+ const arrows='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+ const swap='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>';
+ const known=t=>moments.findIndex(m=>m.id===t.id);
+ const stamp=at=>Number(at.slice(5,7))+' 月 '+Number(at.slice(8,10))+' 日';
+ const lines=()=>db.moments.filter(t=>known(t)>=0);
+ let preview=null;
+ // The first visit starts at the game design dilemma. Subsequent days
+ // advance from the last answer. Unseen cases come before reruns.
+ function current(){
+   const day=date(),all=lines(),last=all[0];
+   if(preview?.day===day)return preview;
+   preview=null;
+   if(last?.at.startsWith(day))return {i:known(last),answer:last};
+   if(!last){
+     let first=day;
+     try{
+       const slot=key+':first-visit',stored=localStorage.getItem(slot);
+       if(stored&&/^\d{4}-\d{2}-\d{2}$/.test(stored)&&stored<=day&&Number.isFinite(Date.parse(stored)))first=stored;
+       else localStorage.setItem(slot,day)
+     }catch{}
+     return {i:Math.round((Date.parse(day)-Date.parse(first))/86400000)%moments.length}
+   }
+   return {i:next(known(last),all)}
+ }
+ function next(i,all){
+   const used=new Set(all.map(t=>t.id));
+   for(let k=1;k<moments.length;k++){
+     const n=(i+k)%moments.length;
+     if(!used.has(moments[n].id))return n
+   }
+   return (i+1)%moments.length
+ }
+ function another(i){
+   // Browsing is transient. No fake answers for skipped cases.
+   const n=(i+1)%moments.length;
+   preview={day:date(),i:n};redraw();focusCard()
+ }
+ function focusCard(){
+   const h=$('.moment-title');if(!h)return;
+   if(h.getBoundingClientRect().top<90)window.scrollTo(0,0);
+   h.focus({preventScroll:true})
+ }
+ function retry(i,follow=false){
+   preview={day:date(),i,follow};jump(0);focusCard()
+ }
+ function pick(i,k){
+   if(!Account.enabled()||!moments[i]?.options[k]||current().answer||current().i!==i)return;
+   const at=new Date(Date.now()+8*3600000).toISOString().slice(0,23).replace('T',' ');
+   db.moments.unshift({at,id:moments[i].id,pick:k,follow:!!current().follow});
+   preview=null;save();redraw();
+   const result=$('.moment-result');
+   result?.focus({preventScroll:true});
+   if(result&&result.getBoundingClientRect().top>innerHeight*.5)result.scrollIntoView({block:'center'})
+ }
+ function readIndex(){
+   const inProgress=books.map((_,i)=>i).filter(i=>Edition.position(i));
+   return inProgress.sort((a,b)=>db.openedAt[b]-db.openedAt[a])[0]??mainB[db.week]
+ }
+ function resume(){Edition.open(readIndex())}
+ function reader(){
+   const i=readIndex(),pos=Edition.position(i),b=books[i];
+   return btn(`<span class="mini">${cover(i)}</span><span class="read-block"><span class="read-kind">${pos?'接着读':'读几页'} · ${esc(b.title)}</span>
+     <span class="meta">${pos?'第 '+pos.page+' / '+pos.pages+' 页':esc(b.purpose)}</span>
+     ${pos?'<span class="resume-progress"><i style="width:'+Math.round(pos.page*100/pos.pages)+'%"></i></span>':''}</span>
+     <span class="read-arrow">${arrows}</span>`,'Today.resume()','continue-book')
+ }
+ function result(i,answer){
+   const m=moments[i],a=m.options[answer.pick],all=lines(),prior=all.slice(all.indexOf(answer)+1).find(x=>x.id===m.id);
+   const follow=!!answer.follow;
+   return `<div class="moment-result" tabindex="-1" role="region" aria-label="选择后的推演">
+    <div class="choice-made"><span class="choice-letter">${'ABC'[answer.pick]}</span><strong>${esc(a[0])}</strong>
+      ${btn('重选','Today.retry('+i+','+follow+')','flat')}</div>
+    ${prior?'<div class="meta previous">'+stamp(prior.at)+' 你选了「'+esc(m.options[prior.pick][0])+'」</div>':''}
+    <p class="impact">${esc(follow?m.follow[1]:a[1])}</p><p>${esc(follow?a[1]:m.insight)}</p>
+    <div class="try-next"><b>不妨一试</b>${esc(m.next)}</div>
+    <details class="other-choices"><summary>另外两种选择会怎样？</summary>${m.options.map(([title,effect],k)=>k===answer.pick?'':'<h3>'+esc(title)+'</h3><p>'+esc(effect)+'</p>').join('')}</details>
+    <div class="moment-links">${btn(icon('book',17)+'<span>读两分钟 · '+esc(chapters[m.book][m.guide].title)+'</span>',"switchPage('essay',"+(3*m.book+m.guide)+")",'soft moment-guide')}
+      ${btn('记下理由','Today.write('+i+','+answer.pick+')','flat')}</div>
+    ${follow?btn('再想想 · '+esc(qs[m.q].title),"switchPage('question',"+m.q+")",'flat related-question'):
+       btn('<span>'+icon('mark',18)+' 有了新线索，你会改主意吗？</span><small>现在看，或明天回来接着选</small>'+arrows,'Today.retry('+i+',true)','next-clue')}
+   </div>`
+ }
+ function card(){
+   const turn=current(),{i,answer}=turn,m=moments[i],previous=db.moments.find(t=>t.id===m.id);
+   const follow=!!(answer?.follow||turn.follow);
+   const choices=m.options.map(([label],k)=>btn('<span class="choice-letter">'+'ABC'[k]+'</span><span>'+esc(label)+'</span><span class="choice-arrow">'+arrows+'</span>','Today.pick('+i+','+k+')','moment-option')).join('');
+   return `<section class="moment-card" aria-label="今日一选">
+    <div class="mast moment-scene">${choiceArt()}<div class="moment-heading">
+      <div class="moment-category"><span>${esc(m.tag)}</span>　/　${follow?'新线索':answer?'你的选择':previous?'再想一次':'情景推演'}</div>
+      <h1 class="moment-title" tabindex="-1">${esc(m.question)}</h1>
+    </div></div>
+    <div class="moment-bottom"><p class="moment-story">${esc(m.scene)}</p>
+     ${follow?'<div class="clue"><strong>新线索</strong>'+esc(m.follow[0])+(previous&&!answer?'<small>上次你选了「'+esc(m.options[previous.pick][0])+'」。这次呢？</small>':'')+'</div>':''}
+     ${answer?result(i,answer):'<div class="moment-options">'+choices+'</div>'}
+    </div></section>`
+ }
+ function archive(n){
+   const a=lines()[n];if(!a)return;
+   preview={day:date(),i:known(a),answer:a};jump(0);focusCard()
+ }
+ function history(){
+   const turns=lines();
+   if(!turns.length)return '';
+   return `<details class="box past-choices"><summary>我做过的选择 · ${turns.length} 次</summary>
+    ${turns.map((t,n)=>{const m=moments[known(t)];return item(esc(m.question),stamp(t.at)+(t.follow?' · 新线索':'')+' · '+esc(m.options[t.pick][0]),'clock','Today.archive('+n+')',arrows)}).join('')}</details>`
+ }
+ function revisit(){
+   const seen=new Set();
+   const active=current().i;
+   const prev=lines().find(x=>{
+     if(seen.has(x.id))return false;
+     seen.add(x.id);return !x.follow&&x.at.slice(0,10)<date()&&active!==known(x)
+   }),latest=db.log[0];
+   const past=prev?moments[known(prev)]:null;
+   if(!past&&!latest)return '';
+   return '<div class="panel recall">'+
+     (latest?item(latest.at.startsWith(date())?'刚才记下的想法':'上次的随记 · '+esc(latest.at.slice(0,10)),esc(latest.note.slice(0,75))+(latest.note.length>75?'…':''),'pen','Today.notes()',arrows):'')+
+     (prev?item('上次的选择有了新线索',esc(past.question),'clock','Today.retry('+known(prev)+',true)',arrows,1):'')+'</div>'
+ }
+ function notes(){
+   jump(4);requestAnimationFrame(()=>$('#journal')?.scrollIntoView({block:'start'}))
+ }
+ function write(i,k){
+   if(!Account.enabled()||document.querySelector('dialog[open]'))return;
+   const d=document.createElement('dialog'),m=moments[i];
+   d.className='quick-dialog';d.setAttribute('aria-label','随手记');
+   const attach=m&&m.options[k]&&!db.reflection;
+   d.innerHTML='<form><div class="spread"><h2>记一笔</h2><button type="button" class="quick-cancel flat">收起</button></div>'+
+    '<textarea rows="5" maxlength="5000" name="jot" required aria-label="随手记" placeholder="有什么想留给明天的自己？"></textarea>'+
+    '<div class="spread"><span class="meta" role="status">草稿自动保存</span><button type="submit" class="primary quick-submit">存入随记</button></div></form>';
+   document.body.append(d);
+   const input=d.querySelector('textarea'),status=d.querySelector('[role=status]'),submit=d.querySelector('.quick-submit');
+   input.value=attach?m.question+'\n我会选「'+m.options[k][0]+'」，因为':db.reflection||'';
+   submit.disabled=!input.value.trim();
+   input.oninput=()=>{
+     db.reflection=input.value;submit.disabled=!input.value.trim();
+     status.textContent=save()?'草稿已存本机':'临时草稿，请先复制'
+   };
+   d.querySelector('.quick-cancel').onclick=()=>d.close();
+   d.onclose=()=>{d.remove();if(page==='today'||page==='growth')redraw();Sync.run()};
+   d.querySelector('form').onsubmit=e=>{
+     e.preventDefault();const note=input.value.trim();if(!note||!Account.enabled())return;
+     const before=db.reflection;db.log.unshift({at:now(),note});db.reflection='';
+     if(!save()){db.log.shift();db.reflection=before;status.textContent='未能保存，请复制文字';return}
+     d.close();msg('已保存到「成长 · 随手记」')
+   };
+   d.showModal();input.focus();input.setSelectionRange(input.value.length,input.value.length)
+ }
+ function planCard(){
+   const i=db.week,w=course[i],b=mainB[i],q=mainQ[i],status=[db.studied[i],!!db.history[q].length,db.done.includes(i)];
+   return `<details class="today-plan">
+    <summary><span>${icon('cal',18)}第 ${i+1} 周 · ${esc(w[0])}</span><span class="meta">本周三件事</span></summary>
+    ${panel(item('读《'+books[b].title+'》',books[b].purpose,'book',"Edition.open("+b+")",tick(status[0]))+item('思考一个问题',qs[q].title,'questions',"switchPage('question',"+q+")",tick(status[1]),1)+item('写下本周结论',w[2],'pen',"switchPage('lesson',"+i+")",tick(status[2]),2))}
+    </details>`
+ }
+ function renderHome(){
+   const day=date(),w='日一二三四五六'[new Date(day+'T00:00:00Z').getUTCDay()];
+   const dueN=db.pred.filter(v=>v.y===null&&v.due<=day).length,dueD=db.dec.filter(v=>!v.closed&&v.due<=day).length;
+   const due=dueN+dueD?panel((dueN?item(dueN+' 项预测可验证','看看结果是否符合预期','mark','go(2)',arrows):'')+(dueD?item(dueD+' 个决定可回看','对照当时的理由','clock','go(3)',arrows):'')):'';
+   return `<div class="today-wrap"><div class="today-top"><div class="today-lead"><div class="moment-meta">
+     <div><strong>今日一选</strong><span>${stamp(day)} · 周${w}</span></div>${btn(swap+'换一题','Today.another('+current().i+')','flat moment-more')}</div>
+     ${card()}</div>
+    <aside class="today-side">${reader()}${due}${revisit()}
+      <div class="study-route"><div class="study-heading"><h2>我的研习</h2>${btn('12 周计划 ›',"switchPage('plan')",'flat','id="planOpen"')}</div>
+       ${planCard()}
+       ${btn('<span class="small-hint">'+icon('flag',17)+' 长期追问</span><span class="ask-title">'+esc(qs[db.pin].title)+'</span>',"switchPage('question',"+db.pin+")",'pin-question')}
+      </div>
+    </aside></div>${DailyLife.panel()}</div>`
+ }
+ return Object.freeze({panel:renderHome,history,archive,retry,another,pick,resume,notes,write})
 })();
 
 function examples(){const data=[163,193,209,206,183,205];return '<div class="hero"><div class="tag">实地材料　/　从规则到结果</div><h1>读懂一条政策，做一次可检验的预测</h1><p>第一个案例练习决策，第二个练习判断。历史练习与正式预测分别保存。</p></div><div class="two"><article class="box"><div class="tag">01　/　政策与商业</div><h2>活动能拿补贴，是否值得做？</h2><p>深圳 2026 年数字创意产业扶持规程第八条要求，申报单位须为主办方或有承办权，项目须在深圳举办，并在申报通知发布前一个年度内完成。另有规模、类别等条件。</p>'+links('rule apply notice')+'<div class="call"><b>先读第八条，再做预算</b><p>假设全部支出符合资助范围，且其余条件均满足。输入活动投入，比较资助上限和活动前需要准备的现金。</p><label>假设投入（万元）<input id="cost" type="number" min="0" max="1000000" step="any" value="200" oninput="calc()"></label><div id="answer" aria-live="polite">'+costs(200)+'</div></div><p>仅按“不超过投入的 30%、最高 500 万元”计算上限。若没有其他资金来源且费用均需预付，举办时仍须准备全部投入。此为历史规则练习。</p><details><summary>政策、商业和经济各问一次</summary><p>谁有权申报，谁被门槛挡在外面？没有资助时，门票和赞助能否覆盖成本？如果没有这项政策，活动本来会不会举办？</p><p>申报通知证明申报环节，拟资助公示证明拟资助阶段。要说政策创造了额外活动，还需找条件相近、未受支持项目对照，并考虑入选差异。</p></details><button class="primary" onclick="go(3)">用这个思路写一条决策</button></article><article class="box"><div class="tag">02　/　预测与核验</div><h2>12 月国产游戏审批会达到 200 条吗？</h2><p>先看 2026 年 6 至 11 月的国产网络游戏审批名单，点击月份可逐一核对。只数该月官方国产名单的条目，进口和变更等其他栏目不计入。</p><table><thead><tr><th>2026 年</th><th>名单条目</th><th>达到 200 条</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td><a href="'+rootURL+monthly[i]+'" target="_blank" rel="noopener noreferrer">'+(i+6)+' 月</a></td><td>'+v+'</td><td>'+(v>=200?'是':'否')+'</td></tr>').join('')+'</tbody></table><div class="call"><b>朴素基准　3 / 6 = 50%</b><p>预先固定 6 个月的窗口。若只取最近 3 个月，结果会变成 2 / 3。选择窗口的理由必须写在看到结果之前。</p></div><p>以国家新闻出版署对应月份首次公示为准。未发布时保持待定。条目数无法告诉你申请总量、实际发行量或政策松紧。</p>'+links('nppa')+'<button class="primary" onclick="sample()">载入第一个预测草稿</button><p class="quiet spacer">先查是否已公布。若已知答案，只做回看练习，或换至尚未公布的月份，重算基准。</p></article></div>'}
@@ -770,10 +1172,10 @@ function laboratory(){const link=db.draft.rel,related=Number.isInteger(+link)&&q
  ${mode===2&&related?'<div class="quoteBox"><b>原问题</b><p>'+related.title+'</p>'+(db.answers[+link]?'<details><summary>查看我的判断</summary><p class="copy">'+esc(db.answers[+link])+'</p></details>':'')+'<p class="meta">把观点改成有截止时间和明确判断标准的是非题。'+related.action+'</p></div>':''}
  ${mode===1?examples():mode===2?forecast():decisions()}</div>`
 }
-function addTakeaway(f){const t=f.elements['take'].value.trim();if(!t)return false;db.log.unshift({at:now(),note:t});db.reflection='';save();redraw();msg('反思已记录');return false}
+function addTakeaway(f){const t=f.elements['take'].value.trim();if(!t)return false;db.log.unshift({at:now(),note:t});db.reflection='';save();redraw();msg('随记已保存');return false}
 function growth(){const n=db.history.reduce((n,x)=>n+x.length,0),pens=db.notes.filter(x=>x.trim()).length+db.booknotes.filter(x=>x.trim()).length;
- return head('成长记录','回看自己写过什么，又因为什么改变了想法。')+'<div class="statrow">'+stat('完成周数',db.done.length+' / 12')+stat('读过的书',db.states.filter(x=>x>=2).length+' / 10')+stat('观点版本',n)+stat('学习笔记',pens)+'</div><div class="dual"><div>'+
- '<div class="box"><h2>我曾经错在哪里</h2><form onsubmit="return addTakeaway(this)"><textarea name="take" oninput="db.reflection=this.value;save()" required aria-label="写下反思" placeholder="当时我忽略了什么？下次先核实哪条信息？">'+esc(db.reflection||'')+'</textarea><button class="primary spacer">保存反思</button></form>'+db.log.map(x=>'<hr class="softline"><small>'+esc(x.at)+'</small><p class="copy">'+esc(x.note)+'</p>').join('')+'</div>'+
+ return head('成长记录','回看自己写过什么，又因为什么改变了想法。')+Today.history()+'<div class="statrow">'+stat('完成周数',db.done.length+' / 12')+stat('读过的书',db.states.filter(x=>x>=2).length+' / 10')+stat('观点版本',n)+stat('学习笔记',pens)+'</div><div class="dual"><div>'+
+ '<div class="box" id="journal"><h2>随手记</h2><form onsubmit="return addTakeaway(this)"><textarea name="take" oninput="db.reflection=this.value;save()" required aria-label="写下反思" placeholder="留住一个想法、一个疑问，或一次改变主意的原因。">'+esc(db.reflection||'')+'</textarea><button class="primary spacer">保存随记</button></form>'+db.log.map(x=>'<hr class="softline"><small>'+esc(x.at)+'</small><p class="copy">'+esc(x.note)+'</p>').join('')+'</div>'+
  section('我的判断',btn('问题库','jump(2)'))+(db.history.some(a=>a.length)||db.answers.some(a=>a.trim())?panel(qs.map((q,k)=>db.history[k].length||db.answers[k].trim()?oneQ(k):'').join('')):'<p class="empty">在问题库里保存一版判断，就能在这里回看。</p>')+'</div><div>'+
  panel(item('12 周计划','切换本周、复习课题、写下结论','cal',"switchPage('plan')")+item('预测与决策',db.pred.length+' 项预测 · '+db.dec.length+' 条决策','lab','go(2)')+item('我的收藏',db.fav.length+' 个问题','flag',"group=4;search='';switchPage('questions')"))+
  (pens?section('笔记索引')+panel(db.booknotes.map((x,k)=>x.trim()?oneBook(k):'').join('')+db.notes.map((x,k)=>x.trim()?item(course[k][0],esc(x.slice(0,55)),'pen',"switchPage('lesson',"+k+")"):'').join('')):'')+
@@ -1702,9 +2104,11 @@ function startStudy(uid){
  key='zhixinglu_v1:'+uid;
  loadStudy();Sync.load();
  $('#symbol').innerHTML=icon('book',23);
- $('#planOpen').insertAdjacentHTML('afterbegin',icon('cal',19));
+ $('#quickOpen').insertAdjacentHTML('afterbegin',icon('pen',18));
  function openSection(){
    if(!Account.enabled())return false;
+   if(location.hash==='#note'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#note'&&page==='today')Today.write()});return true}
+   if(location.hash==='#resume'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#resume'&&Account.enabled())Today.resume()});return true}
    if(location.hash==='#daily'){
      jump(0);
      requestAnimationFrame(()=>document.querySelector('.daily-life')?.scrollIntoView({block:'center'}));
@@ -1906,7 +2310,8 @@ const Edition=(()=>{
        get('wait').hidden=true;get('toc').disabled=get('notes').disabled=body.hidden=foot.hidden=false;
        text.style.fontSize=font+'px';
        const pos=position(i),first=Math.max(1,1+book.pages.findIndex(t=>!/^(封面|插图)$/.test(t.trim())));
-       if(pos&&pos.pages===total)show(pos.page,pos.ratio,false);
+       db.openedAt[i]=Date.now();
+       if(pos&&pos.pages===total){show(pos.page,pos.ratio,false);save()}
        else show(first);
        Sync.paint()
      }catch(e){
@@ -1920,7 +2325,7 @@ const Edition=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)current?.capture?.()});
  addEventListener('pagehide',()=>{if(current){current.capture?.();Sync.run()}});
  addEventListener('pageshow',e=>{if(e.persisted&&current&&Account.enabled())Sync.run()});
- return Object.freeze({open,button,description,progress,refresh,clear})
+ return Object.freeze({open,button,description,progress,position,refresh,clear})
 })();
 
 const Sync=(()=>{
@@ -1929,7 +2334,7 @@ const Sync=(()=>{
  let status=network?'正在检查同步':'离线文件 · 仅本机保存',settled=Promise.resolve();
  const copy=x=>JSON.parse(JSON.stringify(x));
  const focused=()=>!!document.querySelector('dialog[open]:not(.zx-reader),textarea:focus,input:focus:not([type="range"]),select:focus,form details[open],details[open] form');
- const errors={locations:'电子书页码',notes:'每周结论',booknotes:'读书笔记',answers:'问题草稿',states:'阅读状态',pin:'长期追问',week:'本周课程',history:'观点历史',pred:'预测',dec:'决策',log:'反思',draft:'预测草稿',memo:'决策草稿',reflection:'反思草稿'};
+ const errors={moments:'情景选择记录',locations:'电子书页码',notes:'每周结论',booknotes:'读书笔记',answers:'问题草稿',states:'阅读状态',pin:'长期追问',week:'本周课程',history:'观点历史',pred:'预测',dec:'决策',log:'反思',draft:'预测草稿',memo:'决策草稿',reflection:'反思草稿'};
  function load(){meta=key+':base';recovery=key+':safety';if(network&&storage)try{
    const old=JSON.parse(localStorage.getItem(meta)||'null');
    if(old){if(!Number.isSafeInteger(old.rev)||old.rev<0||!valid(old.data))throw Error();
