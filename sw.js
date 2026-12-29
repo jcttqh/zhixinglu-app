@@ -4,10 +4,13 @@ const base = new URL('./', self.registration.scope).href;
 const local = file => new URL(file, base).href;
 const index = local('./index.html');
 const prefix = 'zhixinglu-shell:' + encodeURIComponent(base) + ':';
-const version = prefix + '4948bc27cde683';
+const version = prefix + '40c741f7e6c88e';
 const marker = '<meta name="app-id" content="zhixinglu">';
 const manifest = local('./manifest.webmanifest');
-const assets = [manifest, local('./icon-180.png'), local('./icon-192.png'), local('./icon-512.png')];
+const launchers = [local('./icon-180.png'), local('./icon-192.png'), local('./icon-512.png')];
+const assets = [manifest, ...launchers];
+// Only build-generated icon URLs can share the query-free cache keys.
+const iconKeys = new Map(launchers.map(url => [url + '?v=87c101cb60e7', url]));
 
 // Only the generic, self-contained client is eligible. Never substitute an
 // offline page for a server response, including a sign-in redirect or error.
@@ -29,7 +32,7 @@ async function verify(path, response) {
     const data = await response.json();
     return data.name === '知行录' && data.start_url === './' && data.scope === './';
   }
-  if (mime !== 'image/png' || !assets.includes(path)) return false;
+  if (mime !== 'image/png' || !launchers.includes(iconKeys.get(path) || path)) return false;
   const bytes = new Uint8Array(await response.arrayBuffer());
   return [137,80,78,71,13,10,26,10].every((v,i) => bytes[i] === v);
 }
@@ -73,12 +76,13 @@ async function refresh(path, key, response) {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || ['range','authorization','proxy-authorization','apikey','x-api-key'].some(h => req.headers.has(h))) return;
-  // Strict absolute equality excludes queries, embedded credentials, API
+  // Strict absolute equality excludes arbitrary queries, embedded credentials, API
   // endpoints, other projects on this host and every cross-origin request.
   const path = req.url;
+  const asset = iconKeys.get(path) || path;
   const shell = path === base || path === index;
-  if (shell ? req.mode !== 'navigate' : !assets.includes(path)) return;
-  const key = shell ? base : path;
+  if (shell ? req.mode !== 'navigate' : !assets.includes(asset)) return;
+  const key = shell ? base : asset;
   const network = fetch(req);
   // Keep the network response intact even if the local cache is full.
   event.waitUntil(network.then(res => refresh(path, key, res.clone())).catch(() => {}));
