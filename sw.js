@@ -4,13 +4,13 @@ const base = new URL('./', self.registration.scope).href;
 const local = file => new URL(file, base).href;
 const index = local('./index.html');
 const prefix = 'zhixinglu-shell:' + encodeURIComponent(base) + ':';
-const version = prefix + '40c741f7e6c88e';
+const version = prefix + '9334f97e4706b6';
 const marker = '<meta name="app-id" content="zhixinglu">';
 const manifest = local('./manifest.webmanifest');
 const launchers = [local('./icon-180.png'), local('./icon-192.png'), local('./icon-512.png')];
 const assets = [manifest, ...launchers];
 // Only build-generated icon URLs can share the query-free cache keys.
-const iconKeys = new Map(launchers.map(url => [url + '?v=87c101cb60e7', url]));
+const iconKeys = new Map(launchers.map(url => [url + '?v=2c2d09aefee1', url]));
 
 // Only the generic, self-contained client is eligible. Never substitute an
 // offline page for a server response, including a sign-in redirect or error.
