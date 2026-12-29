@@ -1178,6 +1178,26 @@ body .jn>.jn-head,body .wb-lab>.spread:first-of-type{flex-direction:row;flex-wra
  .op-stats>div{padding:9px}
  .op-stats strong{font-size:1.04rem}
 }
+.op-page .op-mode button{white-space:nowrap;font-size:.9rem}
+.op-filterline,.op-credits{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.op-page .op-filterline p{color:var(--ink);font-weight:650;font-size:.94rem}
+.op-page .op-disclaimer,.op-credits{font-size:.82rem;color:var(--dim);line-height:1.6;margin:2px 0 13px}
+.op-credits{margin:14px 0 0}
+.op-lead-card strong{font-size:1.06rem}
+.op-lead-card .op-cost b{color:var(--mark);font-size:1.08rem}
+.op-offer{border-radius:15px;padding:16px;background:var(--quiet);margin:15px 0 9px}
+.op-offer>b{font-size:1.25rem;color:var(--leaf)}
+.op-offer p{font-size:.91rem;line-height:1.68}
+.op-detail .op-source{display:block;text-align:center;background:var(--leaf);color:var(--onLeaf);border-radius:12px;text-decoration:none;font-weight:630;margin-top:12px;padding:10px 8px}
+.op-detail .op-plan-title{margin:20px 0 6px;border-top:1px solid var(--line);padding-top:16px}
+.op-detail .op-intro h1{font-size:clamp(1.24rem,4.8vw,1.59rem);line-height:1.45}
+.op-page .op-signals .op-lead b{letter-spacing:.04em}
+@media(max-width:380px){
+ .op-page .op-mode button{font-size:.78rem;padding:5px 1px}
+ .op-page .op-filterline p{font-size:.84rem}
+ .op-lead-card strong{font-size:1rem}
+ .op-lead-card .op-cost b{font-size:.95rem}
+}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -3172,7 +3192,7 @@ const Field=(()=>{
    <button class="fd-main" onclick="${action}"><span>今日一问　·　${name}</span><strong>${headline}</strong><b>${invite}　→</b></button>
    <button class="fd-skip" onclick="Field.next()" aria-label="换个案例">↻　换一个</button></section>
    <button class="fd-cash" onclick="switchPage('money')"><svg class="fd-coin" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M4 34V10m0 24h35" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="18" r="13" fill="#ffbf5a"/><circle cx="22" cy="18" r="9" stroke="#fff1bd" stroke-width="2"/><path d="m4 31 11-10 7 4L39 8h-9m9 0v9" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
-   <span><strong>钱流向哪里？</strong><small>每周 6 个试单点子 · 看投入和风险</small></span><b>看机会 ›</b></button></div>`
+   <span><strong>钱流向哪里？</strong><small>每周新需求 · 原帖、报价与风险</small></span><b>看机会 ›</b></button></div>`
  }
  function next(){
    chosen=(chosen+1)%deck.length;
@@ -3289,7 +3309,474 @@ const Field=(()=>{
  return Object.freeze({banner,study,money,pick,draft,note,next,update,calculate,current,news:i=>Weekly.enter(i)})
 })();
 
-// Only public headlines and stable project ids are published with an issue.
+// Every scope below is a proposal for a small paid trial, separate from the listing.
+// Titles only select a guide. Never interpolate publisher content into guidance.
+const MarketGuide=(()=>{
+  const sheet='已有电脑和表格软件',
+    doc='已有电脑和文字处理软件',
+    edit='已有电脑、耳机和剪辑软件',
+    draw='已有电脑和可商用的排版工具';
+  const guides={
+    social:{
+      label:'社媒发布助理',kit:'已有手机或电脑和表格软件',work:1,
+      steps:[
+        '从原帖核实公司和发布渠道，问清谁供稿、谁审稿、谁点发布。',
+        '谈妥试做费后，用一条授权文案做发布预览，附封面、链接和排期检查表。',
+        '让负责人逐项验收并结清试做费，再谈每周条数和临时撤稿怎么算。'
+      ],
+      pitch:'你们更需要改文案还是安排发布？能否先付费试排一条，只看预览，由你们确认后发布？',
+      charge:'按条或按实际工时结算，事先约定校对范围和工时上限，预览验收后付款。',
+      risk:'借个人号发广告可能牵连账号。试做不登录、不代发，不提供密码或验证码。'
+    },
+    sourcing:{
+      label:'采购寻源',kit:sheet,work:2,
+      steps:[
+        '先核实采购方身份，问清一种货品的材质、规格、交付地区和最小起订量。',
+        '议定费用后，找两条公开供应信息，列出规格、起订量、来源日期和待询事项。',
+        '请采购方按规格逐行核对，收款后再谈下一款或追加询价的费用。'
+      ],
+      pitch:'这款货最不能改的是哪项规格？我先把两家公开资料整理成一页，没确认的价格和交期单列。您能接受按页付试做费吗？',
+      charge:'按品类和候选数量计费，交一张带来源的对照表，核对后结清。询价或验样另约。',
+      risk:'公开标价可能过期。注明待核实项，不替买家下单、垫资、代收货款或担保供货。'
+    },
+    script:{
+      label:'短剧编剧',kit:doc,work:2,
+      steps:[
+        '向原帖联系人核实题材、单集时长和版权归属，先给自己写过的可公开片段。',
+        '约定试写费，用对方确认的虚构人物写一场对话，标出场景、动作和结尾悬念。',
+        '按约定改一轮，验收结清后再谈整集稿费和后续集数。'
+      ],
+      pitch:'这次想先看对白还是情节推进？能否约一场戏付费试写，先把角色设定和使用范围说好？',
+      charge:'试写按场计费，双方确认角色和篇幅，验收付款。整集改稿次数、署名与使用授权另谈。',
+      risk:'大纲和人设也有复用价值。保留有日期的原稿，未谈妥用途前不交整季故事线。'
+    },
+    video:{
+      label:'视频剪辑',kit:edit,work:2,
+      steps:[
+        '经原帖联系，核实素材时长、横竖比例和参考风格，先发已有作品链接。',
+        '约好试剪费后，用授权素材剪 15 秒，做一段完整动作和字幕，交带水印预览。',
+        '确认画面、节奏和字幕后结清，交成片，再按下批素材长度谈价。'
+      ],
+      pitch:'这条片最想让人看清哪个动作？我想先用授权片段付费试剪 15 秒，您确认节奏再谈整条。',
+      charge:'按成片条数报价，同时写明原片时长上限和一次修改范围，预览验收收款后交无水印文件。',
+      risk:'原片、字体和音乐可能缺授权。只用获准素材，先约定源工程是否交付，不承诺播放量。'
+    },
+    subtitles:{
+      label:'字幕校对',kit:'已有电脑、耳机和字幕编辑器',work:1,
+      steps:[
+        '核实语言、专业词表、是否已有字幕，以及要字幕文件还是压进画面。',
+        '确认试做费，选 30 秒授权片段逐句核对时间轴、数字和人名，标记听不清处。',
+        '让对方回放核对，结清后交约定格式的字幕，再商量整片排期。'
+      ],
+      pitch:'有原字幕和术语表吗？能否按约定的试做费先校对半分钟？疑难处我会标出时间点，请您确认。',
+      charge:'按素材分钟数和语言计费，先定试做最低费用，回放验收后收款。翻译、压制另谈。',
+      risk:'含糊的数字和姓名容易听错。交由作者确认，未发布音视频不上传第三方。'
+    },
+    ui:{
+      label:'界面设计',kit:'已有电脑和界面设计工具',work:2,
+      steps:[
+        '通过原帖核对产品和负责人，问清设备尺寸、现有组件和页面主任务。',
+        '谈妥费用，拿虚构数据做一屏静态稿，标出入口、主按钮和下一步动作。',
+        '让对方按任务走一遍，确认结算后交约定文件，另谈后续页面。'
+      ],
+      pitch:'您最想让用户在这页完成哪一步？能否先约一屏付费试做，确认布局，再决定是否扩展到其他页面？',
+      charge:'按屏及状态数计价，预览确认后收款交稿，源文件、交互演示和多端适配单列。',
+      risk:'一屏可能被扩成整条流程。写明只含一个设备尺寸和一个状态，不用真实用户数据。'
+    },
+    design:{
+      label:'平面设计',kit:draw,work:2,
+      steps:[
+        '核验委托人，确认使用场景、尺寸、文案定稿和图片授权，展示一张已有作品。',
+        '确认试做费，按一个尺寸排一版预览图，重点检查小屏可读性和信息顺序。',
+        '让对方核对文字与尺寸，结清交约定格式，系列图按新增张数另谈。'
+      ],
+      pitch:'这张图主要给谁看、放在哪里？能否先按一个尺寸做一张付费样稿，把文字和排版定下来？',
+      charge:'按张和尺寸计价，约定一轮修改，带水印小样验收后收款交成图，源文件另约。',
+      risk:'字体、图库可能限制商用。确认授权范围，不提前交可编辑全稿，不垫付素材费。'
+    },
+    writing:{
+      label:'文案编辑',kit:doc,work:1,
+      steps:[
+        '按原帖渠道核实读者、发布平台和事实来源，先给一个本人公开作品链接。',
+        '约定试稿费后，就一个主题写标题和约 150 字导语，附需对方确认的事实清单。',
+        '确认语气和事实，按约修改并结清，再谈每周篇数。'
+      ],
+      pitch:'这段文字希望读者看完做什么？可以先约一个标题加一小段导语，付费试一下语气吗？',
+      charge:'按段或按篇计价，写清字数、资料由谁提供及改稿轮数，确认试稿后付款，长稿另谈。',
+      risk:'拒绝虚构使用体验和夸大效果。对方提供的数字要有出处，保留修订记录。'
+    },
+    translation:{
+      label:'文字翻译',kit:'已有电脑、文档工具和可用词典',work:2,
+      steps:[
+        '先核实语种、地区、读者和用途，确认材料可外发，只接自己能复核的领域。',
+        '谈好试译费，取一小段脱敏原文做双语对照，标出专名、单位和歧义。',
+        '请对方确认术语并结清，交对照稿，按剩余原文量谈后续。'
+      ],
+      pitch:'这段译文是给哪个地区的读者看的？可以先付费试译一段，确认几个关键词的译法再继续吗？',
+      charge:'按原文字数或词数计费，先定试译最低费用和术语验收人，核对后结清。排版另议。',
+      risk:'未经许可不把文稿传到在线翻译工具。遇到需执业资质、认证或签章的文件就退出。'
+    },
+    marketing:{
+      label:'内容运营',kit:sheet,work:2,
+      steps:[
+        '从原帖核实品牌、目标人群、渠道和考核方式，问清是否要求自己出钱投放。',
+        '确认费用后，选一个产品列两条选题，写清目标读者、内容形式和检查效果的方法。',
+        '请负责人选出可用方向并结清，再谈一周选题排期或实际制作。'
+      ],
+      pitch:'这轮想收到更多咨询，还是让老客户了解新产品？能否先付费试做两条选题，再定一周计划？',
+      charge:'按一份选题表计费，明确条数和验收时间，确认后收款。执行、投放和复盘另计。',
+      risk:'不垫广告费，不刷量，不代买账号。先约定固定服务费，警惕只按无法核实的转化数付钱。'
+    },
+    support:{
+      label:'客户服务',kit:'已有电脑、耳机和网络',work:1,
+      steps:[
+        '向原帖单位核实班次、服务语言和售后权限，确认培训和试岗是否计薪。',
+        '约定付费后，用两条虚构咨询写回复，分别演示普通解答和转交主管。',
+        '让负责人按现有规则检查，结清试岗工时，再商量排班和交接。'
+      ],
+      pitch:'这个岗位最常见的两类咨询是什么？我可以按你们的规则做两条模拟回复，想先确认试岗如何计薪。',
+      charge:'按时或按班次核算，书面约定培训时间、工时记录和结算日，模拟通过后再排正式班。',
+      risk:'不接收顾客验证码、银行卡照片，不用个人账户退款。未获授权不接触真实客户。'
+    },
+    matching:{
+      label:'商品匹配',kit:sheet,work:1,
+      steps:[
+        '找原帖发布方确认同款判定规则，问清颜色、容量、套装不同分别怎么算。',
+        '谈好费用后，用 5 对公开或授权商品做表，标同款、不同款或待核实，附判断依据。',
+        '请对方抽查有争议的一对，统一口径并结清，再谈下批数量。'
+      ],
+      pitch:'同型号但套装数量不同，算同款吗？能否先拿五对商品付费试标，把容易分歧的规则定下来？',
+      charge:'按商品对数计价，约定抽检办法、争议复核人和结款时间，首批验收结清后再扩量。',
+      risk:'相似图片可能对应不同规格。保留判断依据，不做垫资下单、虚假评价或绕过权限采集。'
+    },
+    annotation:{
+      label:'数据标注',kit:sheet,work:1,
+      steps:[
+        '从原帖核实项目方，索要脱敏示例和标注规则，确认有争议的样本怎么处理。',
+        '约定费用后，选 5 条短样本标类别、理由和不确定项，记录实际用时。',
+        '和验收人逐条对照，收齐试做费后用实际耗时核算下一批。'
+      ],
+      pitch:'可以给两条已判好的例子吗？我想先付费标五条，有争议的单独列出来，一起把标准对齐。',
+      charge:'按条或按时计费，提前写明抽检比例、复核办法和结算日，首批结清再接下一批。',
+      risk:'不处理来源不明的身份、面部或私密信息。不交培训押金，不接受整批无依据扣费。'
+    },
+    data_entry:{
+      label:'表格录入',kit:sheet,work:1,
+      steps:[
+        '按原帖核验委托方，索取空表和脱敏样本，确认日期格式、计量单位和必填列。',
+        '商定费用后，录入 10 行样例，保留原行号，将缺失、疑似重复项单列。',
+        '请对方抽查 3 行，结清后交表，再按实际耗时谈每批行数。'
+      ],
+      pitch:'有空表和去掉个人信息的例子吗？能否先付费录十行，看看日期和空值这样处理行不行？',
+      charge:'按行数和列数计价，约定抽检和更正范围，样表核对后结清，额外查重另计。',
+      risk:'保留原件，离线用副本操作，不运行陌生宏。拒绝先充值解锁任务或购买录入软件。'
+    },
+    teaching:{
+      label:'教学辅导',kit:'已有电脑、耳机和演示工具',work:2,
+      steps:[
+        '核验机构、学员年龄和课程范围，先确认自身资格、授课方式与试讲报酬。',
+        '谈好后向负责人做 5 分钟模拟讲解，用一道自编题展示讲解、提问和反馈。',
+        '请负责人按讲解清晰度验收并结清，后续再谈备课和排课时间。'
+      ],
+      pitch:'学员现在最容易卡在哪一步？可以先向负责人付费试讲五分钟吗？想提前确认备课和试讲如何结算。',
+      charge:'试讲单独约价，完成并验收后付款。正式课程按课时谈，写明每节时长、备课和取消规则。',
+      risk:'不代写作业或替考。缺少必要资格就退出，不私下收集未成年人信息，不擅自录音录像。'
+    },
+    other:{
+      label:'小任务试做',kit:'已有手机或电脑和文档工具',work:1,
+      steps:[
+        '通过原帖渠道核实单位和工作内容，请对方说明最终要什么文件、由谁验收。',
+        '先谈费用，选一个能单独检查的小任务，用脱敏材料做一份预览，标明未包含的部分。',
+        '让约定的验收人书面确认，结清试做费，再决定是否承接下一批。'
+      ],
+      pitch:'能给我看一个不含隐私的成品例子吗？我想先确定一个能独立验收的小任务，再商量试做费和交期。',
+      charge:'按一个明确交付物或限定工时计费，开工前写清验收人、修改次数和付款时间，验收后结清。',
+      risk:'说不清交付物、身份或结算规则就不开始。不交进场费，不出借账号，不做代收转账。'
+    }
+  };
+
+  const rules=[
+    ['sourcing',/采购|寻源|供应商搜寻|找货源|\b(?:sourcing|procurement|purchasing|buyer)\b/i],
+    ['matching',/(?:商品|货品|电商|产品|sku).{0,12}(?:匹配|标注|比对|同款|对码)|(?:同款|比对|匹配).{0,10}(?:商品|产品|货品)|\b(?:sku|product|catalog|item)\s+(?:matching|labeling|mapping)\b/i],
+    ['annotation',/标注|数据打标|语料分类|\b(?:annotators?|annotation|data labell?ing|data raters?)\b/i],
+    ['script',/编剧|剧本创作|短剧脚本|\b(?:screenwriter|scriptwriter|script writer|screenwriting)\b/i],
+    ['ui',/界面设计|交互设计|(?:ui|ux)设计|\b(?:ui|ux|product designer|interface designer)\b/i],
+    ['subtitles',/字幕|听打|听译|\b(?:subtitl\w*|captioning|transcriptionist)\b/i],
+    ['video',/剪辑|剪映|视频后期|后期制作|\b(?:video editor|video editing|film editor)\b/i],
+    ['support',/客服|客诉|客户支持|客户服务|\b(?:customer (?:support|care|service)|support (?:agent|representative|specialist))\b/i],
+    ['social',/社媒|社交媒体|新媒体运营|图文发布|内容发布|账号运营|\bsocial media\b|(?:小红书|抖音|tiktok).{0,8}(?:运营|助理|发布)/i],
+    ['translation',/翻译|译员|笔译|\b(?:translator|translation|localization)\b/i],
+    ['data_entry',/数据录入|资料录入|表格整理|\bdata entry\b/i],
+    ['teaching',/讲师|家教|老师|教学|\b(?:teacher|tutor|instructor)\b/i],
+    ['writing',/文案|撰稿|写手|\b(?:copywriter|content writer|proofreader)\b/i],
+    ['design',/海报|平面设计|美工|\b(?:graphic designer|visual designer)\b/i],
+    ['marketing',/市场推广|营销|\bmarketing\b/i]
+  ];
+  const checkpoints={
+    social:'谁审批和谁发布',sourcing:'采购规格与结算人',script:'稿酬和使用权',video:'素材授权和试剪费',
+    subtitles:'素材授权与校对范围',ui:'要做的页面与状态数',design:'尺寸和授权范围',writing:'资料来源与试稿费',
+    translation:'译文用途和计费单位',marketing:'交付标准和固定费用',support:'培训计薪和班次',
+    matching:'同款规则和复核办法',annotation:'样例和抽检标准',data_entry:'表格格式和结款方式',
+    teaching:'授课资格和试讲费',other:'交付物和付款时间'
+  };
+  function forLead(a){
+    const title=typeof a?.title==='string'?a.title.slice(0,400):'';
+    const key=rules.find(([,pattern])=>pattern.test(title))?.[0]||
+      (Object.prototype.hasOwnProperty.call(guides,a?.kind)?a.kind:'other');
+    const g=guides[key];
+    const intern=/实习|见习|\b(?:intern|internship)\b/i.test(title);
+    const hired=intern||/全职|正式岗|\bfull[- ]time\b/i.test(title);
+    const abroad=a?.vendor==='jobicy';
+    const confirm=abroad?'先查是否接受中国境内申请，核对时区、币种和收款渠道。':'';
+    const steps=[...g.steps];
+    let {label,pitch,charge,risk}=g;
+    let stop='7 天内跟进一次，仍未确认'+checkpoints[key]+'就停止投入，不追加免费样品。';
+    if(hired){
+      if(intern)label=key==='other'?'实习申请':label+'实习';
+      const role=intern?'实习':'全职';
+      steps[0]=confirm+'核实招聘单位、投递入口、'+(intern?'在校要求、每周到岗天数和实习补贴。':'上班地点、工时和薪资范围。')+'先投简历与本人已有作品。';
+      steps[1]='仅当对方接受付费试做时再继续。'+steps[1];
+      steps[2]='试做按约验收结算，另行确认录用条件、到岗时间和发薪日。';
+      pitch='您好，这个'+role+'岗位还在招聘吗？我想先确认到岗和薪酬要求。可以先交本人已有的作品吗？如需试做，费用怎么结算？';
+      charge='先谈'+role+'报酬和发薪日。如另约付费试做，先确认范围和结款日。'+charge;
+      risk='警惕以招聘为名索要可直接商用的整批成果。'+risk;
+      stop='7 天内跟进一次，仍无法核实招聘单位或薪酬范围就停止投递该岗位。';
+    }else{
+      steps[0]=confirm+steps[0];
+    }
+    return {
+      label,tools:g.kit+'，使用现有网络和已授权材料，预计新增现金支出 0 元。',
+      budget:[0,0],hours:[g.work+1,g.work+3],steps,pitch,charge,risk,stop,work:g.work
+    };
+  }
+  return Object.freeze({forLead});
+})();
+
+// The weekly feed validates dates and sources. Headlines suggest experiments only.
+// Never pass a reported sum, a publisher contact or a full headline into an offer.
+const MarketLocal=(()=>{
+ const places=/内蒙古|黑龙江|上海|北京|天津|重庆|安徽|江苏|江西|浙江|福建|山东|河南|河北|湖南|湖北|云南|四川|贵州|广东|广西|甘肃|陕西|山西|青海|宁夏|新疆|海南|西藏|辽宁|吉林|香港|澳门|广州|深圳|杭州|南京|苏州|成都|武汉|襄阳|宜昌|西安|长沙|哈尔滨|大连|银川|青岛|济南|厦门|福州|昆明|贵阳|兰州|南宁|南昌|合肥|长春|郑州|太原|沈阳|西宁|呼和浩特|乌鲁木齐/;
+ const interest=/热卖|赶工|热销|升温|火热|走俏|旺销|带旺|回暖|卖出|售出|供不应求|热潮|爆单|激增|增长|同比增|创(?:历史)?新高|[达超破]\s*\d/;
+ const sales=/消费|零售|销售|销量|购物|订单|成交|交易|售出|卖出|热卖|热销|旺销|走俏|爆单|供不应求/;
+ function fromNews(article){
+   const t=article?.title;
+   if(typeof t!=='string'||t.length>200||/[<>\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(t))return null;
+   if(/将于|将举行|即将|有望|拟建|计划投资|规划投资|拟投资|拟投入|预计|预测|预期|力争|目标|谣言|辟谣|诈骗|警惕|事故|投诉|停运|召回|禁售|隐患|下降|下滑|同比降|下跌|减少|滞销|亏损|遇冷|股价|概念股/.test(t))return null;
+   const city=t.match(/在([\u4e00-\u9fff]{2,5})(?:举行|开幕|举办|启动|开市)/)?.[1]||t.match(places)?.[0]||'';
+   const selling=sales.test(t)&&interest.test(t);
+   const trial={kind:'local',label:'本地试单'};
+
+   const second=t.match(/二手商品|二手市集|旧物市集|跳蚤市场|闲置物品|闲置市集|二手书/);
+   if(second&&(selling||/举行|开幕|举办|开市|开集/.test(t))&&!/汽车|二手车|二手房/.test(t)){
+     const topic=city+second[0];
+     return {...trial,name:topic+' · 撤摊打包',
+       buyer:'带几箱低价小件出摊的旧物摊主',need:'收摊时间短，散件和配件容易装错箱。先问摊主平时一个人收多久。',
+       channel:'查公开市集招募页，请主办方转发试单说明。只接附近仍有场次、允许助手入场的摊主。',
+       tools:'自带记号笔，摊主提供纸箱。标签和胶带 3–8 元，往返 0–12 元。',budget:[3,20],hours:[3,5],work:1,
+       steps:['问三位摊主收摊最费时的是哪类物件，确认入场规则。','约一小时付费试做，先按物主指定的两类分箱，贴上编号并一起清点。','当场交箱，记下实际用时，省事的话再约下一场。'],
+       pitch:'您下次出摊要不要试一次收摊帮手？我把两箱轻便小件分好贴签，您当面点完就能走。',
+       charge:'按一小时内两箱小件约定总价，双方点清后收款。下一场按箱数重议。',
+       risk:'物主全程在场。拒收贵重品和易碎品，不搬重物、不代运、不经手货款。',
+       stop:'7 天内问过三位摊主，都没有后续场次或不愿为收摊单独付费就停。'}
+   }
+
+   const transit=t.match(/(?:^|[\s，。；：、！“”】]|开通|抵达)([\u4e00-\u9fff]{2,6}站)(?=客流|旅客|单日|累计|发送|到发|迎来|\s|，|：)/)?.[1]||t.match(/高铁|火车站|客运站|地铁站|机场/)?.[0];
+   if(transit&&/客流|发送旅客|旅客(?:吞吐量|到发)|进出站人数/.test(t)&&/增长|增幅|创(?:历史)?新高|[超达破]\s*\d|突破|累计|高峰/.test(t)){
+     return {...trial,name:transit+'周边小店分时数客流',
+       buyer:'想调整营业时间的车站附近便利店老板',need:'站内人多，门店不一定有客。店主可能想比较两个时段实际进店的人数。',
+       channel:'先找步行范围内的站外便利店，避开忙时问当班店长有没有准备试调营业时间。',
+       tools:'自有手机计时和纸笔，步行到店，新增支出 0 元。',budget:[0,0],hours:[4,6],work:2,
+       steps:['拿一张空计数表去问三家店，找正在犹豫何时排班的老板。','先约好费用，在店内选两个时段各数半小时，每十分钟记一次进店人次。','交分时记录，注明日期和天气。想核对差异再约周末同一时段。'],
+       pitch:'您最想比较哪两个营业时段？我可以各数半小时，把每十分钟进店多少人列出来。',
+       charge:'按同一天两个时段和一张记录表计费，交表核对后收款。跨日另约。',
+       risk:'只在店主授权的店内计总数，不进站揽客、不拍脸、不跟踪个人。短时样本不能推算全天营收。',
+       stop:'7 天内问过三家店，若已有计数设备或没人愿为两个时段付费就停。'}
+   }
+
+   const renewal=t.match(/城市更新|老旧小区改造|街区改造|旧城改造|街区更新/);
+   if(renewal&&/完成.{0,16}投资|投资.{0,5}(?:达|超|完成|突破|增长)|已投入|竣工|完工|改造完成|开街/.test(t)){
+     return {...trial,name:city+renewal[0]+'周边店铺入口核对',
+       buyer:'门口围挡或入口变动过的沿街店主',need:'老导航点可能还指着旧门，先问有没有顾客最近打电话找路。',
+       channel:'在本地实际有入口变动的营业街区，白天从公共人行道查看店招，进店问负责人。',
+       tools:'自有手机和地图应用，步行核查，新增支出 0 元。',budget:[0,0],hours:[3,5],work:1,
+       steps:['先找三家确实换过入口的店，问是否要对照两个公开地图应用。','约定试单费，各导航一次，记录落点差异，拍一张获准使用的入口照。','把差异清单和更正说明交店主自行提交，围挡变化再约复查。'],
+       pitch:'您最近接到过顾客说找不到门吗？我可以从路口按两个地图实际走一遍，标清哪里容易走错。',
+       charge:'按一家店、两个地图的实测记录和一张入口照计费，店主验收后收款。',
+       risk:'先确认附近真有改动。只走开放路段，避开人脸车牌，不进工地、不代登录、不承诺平台改点成功。',
+       stop:'7 天内找不到入口有变的门店，或问过三家都不需要付费核对就停。'}
+   }
+
+   const device=t.match(/AI眼镜|智能眼镜|运动手表|智能手表|智能手环|智能戒指/i)||t.match(/智能穿戴(?:设备)?/);
+   if(device&&selling){
+     const item=device[0];
+     return {...trial,name:item+'门店新手体验测试',
+       buyer:'有样机体验区的数码门店负责人',need:'店员很熟悉产品，可能看不出第一次上手的顾客在哪一步会卡住。',
+       channel:'去附近商场确认有对应样机的专柜，请店长指定两项顾客常问的功能。',
+       tools:'自备纸笔，使用门店样机的离线演示模式，来回公交 0–10 元。',budget:[0,10],hours:[3,4],work:1,
+       steps:['问三家专柜是否在调整体验台，先展示一份空白试用记录。','谈妥试单费后按台面指引试两项功能，记录用时、停顿和需要店员提醒的步骤。','交一页观察记录和两条改法。店长需要复测时建议另找一位新手。'],
+       pitch:'您想看看第一次接触'+item+'的人能否照提示试完吗？我可以试两项功能，记下哪里需要店员帮忙。',
+       charge:'按一台样机、两项体验记录计费，交表确认后收款。其他新型号另约。',
+       risk:'只做受邀的店内体验，不录音录像、不绑个人账号、不测试健康指标。拒绝垫款购买或发布指定好评。',
+       stop:'7 天内问完三家专柜都不愿付费就停。任何要求先买样机返现的邀约立即拒绝。'}
+   }
+
+   const pet=t.match(/宠物服饰|宠物用品|宠物消费|宠物经济|毛孩子|它经济|宠物/);
+   if(pet&&(selling||/购物车升级|消费升级|消费扩容/.test(t))){
+     return {...trial,name:pet[0]+' · 样衣实量对照卡',
+       buyer:'卖宠物服装的社区宠物店店主',need:'不同品牌同样写着 M 码，平铺尺寸却可能不同。先看店里是否常被问到这一点。',
+       channel:'到附近宠物用品店的服饰区，问负责选品的人哪几个款最容易被问尺码。',
+       tools:'自有软尺和笔，步行到店，卡纸和挂绳 3–10 元。',budget:[3,10],hours:[3,5],work:1,
+       steps:['带自制的示意卡问三家店，确认是否需要摆在货架上对照。','谈好费用，选三件样衣按同一方法量平铺宽度和背长，标注量法和单位。','请店主抽测后交三张实量卡，换季上新再询问。'],
+       pitch:'这几件衣服都写 M 码，平铺宽度一样吗？我可以实量三件做成对照卡，让客人一眼看到差多少。',
+       charge:'按三件样衣和三张纸卡计费，店主复核后付款。其他款按批另约。',
+       risk:'只量店主指定的衣物，不接触动物，不改原标签。平铺宽度和胸围分开标，不能保证穿着合身。',
+       stop:'7 天内问过三家宠物店，都有完整样卡或没人愿付费就停，不囤辅料。'}
+   }
+
+   const gift=t.match(/(?:[鼠牛虎兔龙蛇马羊猴鸡狗猪]年|非遗|生肖|博物馆|新春|春节|国潮)?文创(?:产品)?|年货礼盒|伴手礼|年货|文创礼品/);
+   if(gift&&selling){
+     return {...trial,name:gift[0]+'礼袋试装',
+       buyer:'准备批量订礼袋的文创小店或礼品摊主',need:'袋子太窄容易压盒角，太宽又占柜台空间。先确认店主手头有两种样袋可比较。',
+       channel:'在本地文创街区找正在摆礼盒的店，问负责包装采购的人下一批袋子定了没有。',
+       tools:'自有尺子、手机和纸笔，只用店主现成的空盒与样袋，步行到店，新增支出 0 元。',budget:[0,0],hours:[3,4],work:1,
+       steps:['向三位店主展示一张尺寸记录样表，找尚未定袋型的一位。','约好试装费，用两款空盒分别装进两种袋子，记录余量、露边和提手位置。','把四种组合的实测结果交给店主，问换新盒型时是否要再试。'],
+       pitch:'这批'+gift[0]+'定礼袋前，要不要拿两种袋子试一下？我把两个盒型分别装进去，量清楚各剩多少空间。',
+       charge:'按四种组合的一张试装表计费，店主复核后收款。换规格另约。',
+       risk:'只试空盒，不拆封商品，不评估承重和运输安全。不替商家下单，不垫钱买包装。',
+       stop:'7 天内问完三家都已定好袋型或只接受免费试装就停，不自购样袋。'}
+   }
+
+   const travel=t.match(/入境游|旅游目的地|旅游|游客|文旅|民宿|酒店/);
+   if(travel&&/接待游客|游客量|游客人数|客流|入住率|住宿订单|过夜游客|入境游|旅游收入|旅游消费/.test(t)&&/增长|年均增|同比增|升温|上升|回暖|创(?:历史)?新高|[达超破]\s*\d|突破|高峰|翻番/.test(t)){
+     const prefix=city||travel[0];
+     return {...trial,name:prefix+' · 旅店行李双联牌',
+       buyer:'已有行李寄存服务的小旅店老板',need:'退房高峰时几只箱子外观相像，临时写便条容易搞混。先问前台现用的核对办法。',
+       channel:'从公开门店页找附近注明可寄存的民宿，午后避开退房时间，预约向负责人展示一对样牌。',
+       tools:'自有剪刀、直尺和笔，步行送样。卡纸 3–8 元，挂绳 2–6 元。',budget:[5,14],hours:[3,5],work:1,
+       steps:['做一对同号样牌，问三家旅店是否需要分颜色、分批编号。','先约一批付费试单，按店主指定号段做十对，逐对核查不重号。','用空箱演示一张挂箱、一张留客，交牌后询问后续补做数量。'],
+       pitch:'退房后寄存的行李，您现在怎么核对？我做了两张同号样牌，您可以先看一眼，再决定要不要做十对。',
+       charge:'按十对双联牌计费，交货清点后收款。后续按原编号规则补做。',
+       risk:'只做编号牌，不接触客人信息、不保管行李。双联牌仅作辅助，取件仍由店员按原流程核验。',
+       stop:'7 天内问过三家旅店都已有系统或无人愿意付费，就不再买材料。'}
+   }
+   return null
+ }
+ return Object.freeze({fromNews})
+})();
+
+// The weekly feed has no dependency on the starter catalog. Untrusted content
+// is checked before rendering and never inserted in an event handler.
+const Market=(()=>{
+ const paths=[
+   ['电鸭社区',/^https:\/\/eleduck\.com\/posts\/[A-Za-z0-9_-]+$/],
+   ['V2EX',/^https:\/\/www\.v2ex\.com\/t\/[0-9]+$/],
+   ['程序员客栈',/^https:\/\/job\.proginn\.com\/d\/[a-z0-9]+$/],
+   ['GitHub',/^https:\/\/github\.com\/rebase-network\/who-is-hiring\/issues\/[0-9]+$/],
+   ['Jobicy',/^https:\/\/jobicy\.com\/jobs\/[0-9]+-[A-Za-z0-9_-]+$/]
+ ];
+ const groups={video:'media',design:'media',writing:'media',translation:'desk',marketing:'shop',support:'shop',data_entry:'desk',teaching:'desk',other:'desk'};
+ const day=86400000,validDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+ const text=(s,n)=>typeof s==='string'&&!/[<>\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(s)?s.trim().slice(0,n):'';
+ const inWeek=(d,w)=>validDate(d)&&d<w&&Date.parse(d)>=Date.parse(w)-7*day;
+ const domestic='https://www.wujiework.com/domestic/';
+ const ext=(url,body,cl='')=>`<a class="${cl}" href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${esc(body)} ↗</a>`;
+ const credit=vendor=>vendor==='jobicy'?ext('https://jobicy.com/','Jobs powered by Jobicy'):ext(domestic,'来源：无界岛 www.wujiework.com');
+ function price(s,vendor){
+   const v=text(s,48);
+   return (vendor==='jobicy'?/^\d+(?:\.\d+)?(?:–\d+(?:\.\d+)?)? [A-Z]{3}\/(?:小时|天|周|月)$/:
+    /^(?:(?:￥)?[\d,.]+(?:[-~至–—～][\d,.]+)?[Kk万]?元?\/(?:小时|分钟|千字|天|时|单|套|张|件|篇|条|次|月|周|页|个|字|幅|份|期)|预算[\d,.~至～–—-]+元)$/).test(v)?v:''
+ }
+ const rateKind=q=>!q?'待询价':/\/月$/.test(q)?'月薪':/\/周$/.test(q)?'周薪':/\/天$/.test(q)?'按天':/\/(小时|时)$/.test(q)?'时薪':/^预算/.test(q)?'预算':'计件';
+ function lead(a,w,news,id){
+   if(!a||!Object.hasOwn(groups,a.kind)||typeof a.url!=='string'||a.url.length>300||!inWeek(a.published,w))return;
+   const site=paths.find(([,re])=>re.test(a.url))?.[0];
+   if(!site||a.vendor!==(site==='Jobicy'?'jobicy':'cn'))return;
+   const title=text(a.title,125),company=text(a.company,52),quote=price(a.quote,a.vendor),expires=a.expires;
+   if(!title||expires!=null&&(!validDate(expires)||expires<a.published))return;
+   if(/刷单|套现|保证金|代付|垫资|代收款|跑分|返利|币圈|博彩|贷款|账号出租|代考|人机验证|[0-9]{8,}/.test(title))return;
+   const guide=MarketGuide.forLead({title,company,kind:a.kind,quote,vendor:a.vendor});
+   const evidence=news.find(x=>x.url===a.evidence);
+   const tag=evidence?text(a.tag,12):'';
+   const name=title;
+   const languages=[['Korean','韩语'],['Japanese','日语'],['English','英语'],['French','法语'],['German','德语'],['Spanish','西班牙语']];
+   const lang=languages.find(([s])=>title.toLowerCase().includes(s.toLowerCase()))?.[1];
+   return {...guide,name,group:groups[a.kind],id,week:w,type:'demand',site,vendor:a.vendor,quote,unit:rateKind(quote),
+    company,lang,published:a.published,expires,url:a.url,evidence,tag,place:'原帖核实'}
+ }
+ function clean(rows,today){
+   if(!Array.isArray(rows))throw Error('format');
+   const valid=new Map();
+   for(const row of rows.slice(0,8)){
+     const w=row?.week;
+     if(!validDate(w)||new Date(w).getUTCDay()!==1||w>today||valid.has(w)||!Array.isArray(row.leads)||!Array.isArray(row.items))continue;
+     const news=[],seen=new Set(),leads=[],local=[];
+     for(const raw of row.items.slice(0,14)){
+       const a=Weekly.restore(raw);
+       if(!a||seen.has(a.url)||!inWeek(a.published,w))continue;
+       seen.add(a.url);news.push(a);
+       const plan=MarketLocal.fromNews(a);
+       if(plan&&local.length<4&&!local.some(l=>l.name===plan.name)){
+         local.push({...plan,id:'town-'+w+'-'+news.length,week:w,type:'local',group:'local',place:'线下',evidence:a})
+       }
+     }
+     for(const [i,raw] of row.leads.slice(0,12).entries()){
+       const p=lead(raw,w,news,'job-'+w+'-'+i);
+       if(!p||seen.has(p.url)||leads.some(x=>x.name===p.name))continue;
+       seen.add(p.url);leads.push(p)
+     }
+     if(news.length||leads.length)valid.set(w,{week:w,news,leads,local})
+   }
+   return [...valid].sort(([a],[b])=>b.localeCompare(a))
+ }
+ const expired=p=>p.expires&&p.expires<date();
+ const dated=p=>Math.floor((Date.parse(date())-Date.parse(p.published))/day)>9;
+ function report(a){
+   return `<div class="op-story"><small>${esc(a.source)} · ${a.published}</small>${ext(a.url,a.title)}</div>`
+ }
+ function signals(row,expanded){
+   const first=row.news.find(a=>/投资|订单|采购|营业额|成交额|销售额|消费额|零售额|融资|增资|中标/.test(a.title))||row.news[0];
+   if(!first)return '<p class="op-note">这期没有可核实的资金报道。</p>';
+   const more=row.news.filter(a=>a!==first);
+   return `<section class="op-signals"><div class="op-lead"><b>本期资金线索</b><span>${esc(first.source)} · ${first.published.slice(5)}</span></div>
+     ${ext(first.url,first.title)}
+     <details ontoggle="Money.expand(this)" ${expanded===row.week?'open':''}><summary>查看 ${row.news.length} 条报道的来源与选题方法</summary>
+       <p>按上周一到周日的原帖日期找需求，优先显示计价明确、有同主题市场报道的项目。跳过近期重复帖，每类最多两条。主题相近只能提供背景，无法证明双方有业务往来。</p>
+       ${more.map(report).join('')}</details></section>`
+ }
+ function card(p){
+   const town=p.type==='local';
+   const flag=town?'待验证':expired(p)?'已过截止日':p.unit;
+   return `<button class="op-card ${town?'op-town-card':'op-lead-card'}" data-group="${p.group}" onclick="switchPage('opportunity','${p.id}')">
+     <span class="op-top"><span class="op-badge">${esc(town?p.label:p.site+' · '+p.published.slice(5))}</span><small>${esc(flag)}</small></span>
+     <strong>${esc(p.name)}</strong><span class="op-buyer">${town?esc(p.buyer):esc([p.lang&&p.lang+'要求',p.label,p.tag&&'相关报道 · '+p.tag].filter(Boolean).join(' · '))}</span>
+     <span class="op-cost"><b>${town?'先找客户询价':esc(p.quote||'未注明单价')}</b><em>${town?'怎么验证':'查看需求'} ›</em></span></button>`
+ }
+ function source(p){
+   if(p.type==='local')return `<p class="op-note">由市场报道推导的试单想法，尚未找到付费客户。</p>
+    <p><b>潜在客户　</b>${esc(p.buyer)}</p><p>${esc(p.need)}</p><div class="op-offer"><b>去哪问价</b><p>${esc(p.channel)}</p></div>`;
+   const abroad=p.vendor==='jobicy';
+   const warning=expired(p)?'已过公布的截止日，仅供回看。':dated(p)?'这条需求发布已超过 9 天，先确认是否还招人。':'请先核实是否仍可申请，勿转账或整单免费试做。';
+   return `<p class="meta">${esc([p.company,p.site,p.published+' 发布',p.expires&&p.expires+' 截止'].filter(Boolean).join(' · '))}</p>
+    <div class="op-offer"><b>${esc(p.quote||'原帖未列明确单价')}</b>
+     <p>${p.quote?'发布方标价 · '+p.unit+'。实际结算看工作量、验收和书面约定。':'先让对方确认预算、计价单位、交付数量和修改次数。'}</p>
+     ${abroad?`<p>${p.lang?'涉及'+p.lang+'，请核实语言水平要求。':''}核对地区、合同、时区和跨境收款条件。保留原币种。</p>`:''}
+     <p>${warning}${p.site==='电鸭社区'?' 电鸭可能要求验证后查看。':''}</p>
+     ${ext(p.url,(expired(p)?'回到':'去')+p.site+'看原帖','op-source')}</div>
+    <small>${credit(p.vendor)}</small>`
+ }
+ function refs(p){
+   return `<section class="box op-refs"><h2>${p.type==='local'?'想法依据':'需求与市场背景'}</h2>
+    ${p.evidence?report(p.evidence):'<p>本期没有匹配的行业报道，依据为发布方的需求帖。</p>'}
+    <small>${p.type==='local'?'收入、当地需求和接单资格都需要自己确认。':'报道仅供对照。以上试做范围、开销与工时为建议，发布方未承诺录用或成交。'}</small>
+    ${p.url?`<p>${ext(p.url,'回到'+p.site+'原帖')}</p><small>${credit(p.vendor)}</small>`:''}</section>`
+ }
+ function credits(list){
+   return `<div class="op-credits">${[...new Set(list.map(p=>p.vendor))].map(credit).join(' ')}</div>`
+ }
+ return Object.freeze({clean,signals,card,source,refs,credits,expired})
+})();
+
+// The starter library is separate from the weekly demand feed.
 // Budgets, filters and quote experiments stay in memory until a draft is requested.
 const Money=(()=>{
  const groups={local:'社区便民',shop:'小店服务',reuse:'闲置循环',desk:'居家办公',trip:'文旅活动',media:'数字内容'};
@@ -3305,34 +3792,11 @@ const Money=(()=>{
  const catalog=new Map(ideas.map(p=>[p.id,p]));
  const byWeek=new Map(),quotes=new Map();
  const day=86400000, monday=()=>new Date(Date.parse(date())-(new Date(date()).getUTCDay()+6)%7*day).toISOString().slice(0,10);
- let expanded='',selected='',busy=false,failed=false,last=0,all=false,online=false,cheap=false,short=false,group='';
+ let expanded='',selected='',busy=false,failed=false,last=0,view='week',priced=false,online=false,cheap=false,short=false,group='';
  const current=()=>byWeek.get(selected)||byWeek.values().next().value;
  const amount=v=>v[0]===v[1]?String(v[0]):v.join('–');
  const link=(url,body)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${body} ↗</a>`;
  const advice=()=>`<aside class="op-warning">凡是让你先垫钱刷单、交保证金抢单或付费解锁提现的，立即停止转账。${link('https://www.jsxishan.gov.cn/doc/2024/07/02/4343365.shtml','看防骗案例')}</aside>`;
- function clean(rows){
-   const valid=new Map(),today=monday();
-   if(!Array.isArray(rows))throw Error('format');
-   for(const row of rows.slice(0,8)){
-     const w=row?.week;
-     if(typeof w!=='string'||!/^\d{4}-\d\d-\d\d$/.test(w)||new Date(w).getUTCDay()!==1||w>today||new Date(w).toISOString().slice(0,10)!==w||valid.has(w))continue;
-     if(!Array.isArray(row.picks)||row.picks.length!==6||!Array.isArray(row.items))continue;
-     const picks=row.picks.map(id=>catalog.get(id));
-     if(!picks.every(Boolean)||new Set(picks.map(p=>p.group)).size!==6)continue;
-     const news=[],seen=new Set(),links=new Map();
-     for(const item of row.items.slice(0,9)){
-       const a=Weekly.restore(item);
-       if(!a||seen.has(a.url)||!(Date.parse(a.published)>=Date.parse(w)-7*day&&a.published<w))continue;
-       seen.add(a.url);news.push(a);
-       for(const p of picks){
-         const tag=item.related?.[p.id];
-         if(p.tags.includes(tag)&&a.title.includes(tag))links.set(p.id,{a,tag})
-       }
-     }
-     if(news.length)valid.set(w,{week:w,picks,news,links})
-   }
-   return [...valid].sort(([a],[b])=>b.localeCompare(a))
- }
  function paint(){
    const root=$('#op-issues');
    if(root)root.innerHTML=list()
@@ -3341,12 +3805,16 @@ const Money=(()=>{
    if(!Account.enabled()||busy)return;
    const owner=Account.owner();busy=true;paint();
    try{
-     const res=await Account.api('/rest/v1/zx_opportunity_weekly?select=week,picks,items&order=week.desc&limit=8',{timeout:15000});
+     const res=await Account.api('/rest/v1/zx_market_weekly?select=week,leads,items&order=week.desc&limit=8',{timeout:15000});
      if(!res.ok)throw Error('network');
-     const rows=clean(await res.json());
+     const rows=Market.clean(await res.json(),monday());
      if(!Account.enabled()||Account.owner()!==owner)return;
      if(!rows.length||byWeek.size&&rows[0][0]<byWeek.keys().next().value)throw Error('empty');
-     byWeek.clear();for(const [k,v] of rows)byWeek.set(k,v);
+     byWeek.clear();
+     for(const [k,v] of rows){
+       byWeek.set(k,v);
+       for(const p of [...v.leads,...v.local])catalog.set(p.id,p)
+     }
      if(!byWeek.has(selected))selected='';
      last=Date.now();failed=false
    }catch{failed=true}finally{busy=false;if(Account.enabled())paint()}
@@ -3364,65 +3832,53 @@ const Money=(()=>{
  }
  function issue(w){
    if(!byWeek.has(w))return;
-   selected=w===byWeek.keys().next().value?'':w;all=false;reset()
+   selected=w===byWeek.keys().next().value?'':w;view='week';reset()
  }
- function reset(){online=cheap=short=false;group='';paint()}
+ function reset(){online=cheap=short=priced=false;group='';paint()}
  function filter(k){
-   if(k==='all'||k==='week'){all=k==='all';reset();return}
+   if(['all','week','town'].includes(k)){view=k;reset();return}
+   if(k==='priced')priced=!priced;
    if(k==='online')online=!online;
    if(k==='cheap')cheap=!cheap;
    if(k==='short')short=!short;
    if(!k||Object.hasOwn(groups,k))group=k;
    paint()
  }
- function report(a){
-   return `<div class="op-story"><small>${esc(a.source)} · ${a.published.slice(5).replace('-','月')}日</small>${link(a.url,esc(a.title))}</div>`
- }
- function angle(row,a){
-   const matches=row.picks.filter(p=>row.links.get(p.id)?.a===a);
-   if(matches.length)return matches.map(p=>btn('试单方向　'+esc(p.name)+' ›',"switchPage('opportunity','"+p.id+"')",'op-angle')).join('');
-   const hint=/融资|增资|募集资金/.test(a.title)?'融资流向企业。先核实团队有无对外采购计划。':
-     /采购|投资|中标|投入/.test(a.title)?'项目预算和个人能接的单子相隔几步。先找承接单位，问哪些环节允许外包。':
-     /客流|游客|遊客/.test(a.title)?'客流增加未必会增加单店收入。先问店主客人在哪一步流失。':
-     /销售额|成交额|零售额|交易额|营收/.test(a.title)?'销售额没有扣掉成本。先核实商家最想省下哪笔开销。':'';
-   return hint?'<small class="op-hint">'+hint+'</small>':''
- }
- function expand(el){
-   if(el.isConnected)expanded=el.open?current()?.week:''
- }
- function signals(row){
-   if(!row)return '';
-   const [first,...more]=row.news;
-   return `<section class="op-signals"><div class="op-lead"><b>市场线索</b><span>${esc(first.source)} · ${first.published.slice(5).replace('-','月')}日</span></div>
-   ${link(first.url,esc(first.title))}${angle(row,first)}
-   <details ontoggle="Money.expand(this)" ${expanded===row.week?'open':'' }><summary>${more.length?'其余 '+more.length+' 条线索与选题依据':'查看选题依据'}</summary>${more.map(a=>report(a)+angle(row,a)).join('')}
-    <p>每周一汇总上周一至周日的公开报道，筛选销售、采购、消费和融资等线索。六类项目各选一项，优先考虑标题关键词匹配的项目，避开最近两期。没有匹配的项目按轮换补足。报道只提供行业背景，具体需求要向买家核实。</p></details></section>`
- }
- function card(p,row){
-   const tag=row?.links.get(p.id)?.tag;
+ function expand(el){if(el.isConnected)expanded=el.open?current()?.week:''}
+ function card(p){
    return `<button class="op-card" data-group="${p.group}" onclick="switchPage('opportunity','${p.id}')">
     <span class="op-top">${badge(p.group)}<small>${p.place==='均可'?'线上线下':p.place}</small></span>
     <strong>${esc(p.name)}</strong><span class="op-buyer">${esc(p.buyer)}</span>
-    <span class="op-cost"><b>${amount(p.budget)} 元</b><span>${amount(p.hours)} 小时</span><em>看做法 ›</em></span>
-    ${tag?`<span class="op-match">相关报道 · ${esc(tag)}</span>`:row?.picks.includes(p)?'<span class="op-match">轮换推荐</span>':''}</button>`
+    <span class="op-cost"><b>${amount(p.budget)} 元</b><span>${amount(p.hours)} 小时</span><em>看做法 ›</em></span></button>`
+ }
+ const pick=(label,k,on)=>btn(label,`Money.filter('${k}')`,'op-'+k,`aria-pressed="${on}"`);
+ function library(){
+   const pool=ideas.filter(p=>(!online||p.place!=='线下')&&(!cheap||!p.budget[1])&&(!short||p.hours[1]<=5)&&(!group||p.group===group));
+   return `<div class="op-filters" role="group" aria-label="筛选常备项目">${pick('可线上','online',online)}${pick('零新增支出','cheap',cheap)}${pick('5 小时内','short',short)}
+    <select aria-label="项目分类" onchange="Money.filter(this.value)"><option value="">全部类别</option>${Object.entries(groups).map(([k,v])=>`<option value="${k}" ${k===group?'selected':''}>${v}</option>`).join('')}</select></div>
+    <p class="op-caption" role="status">${pool.length} 项常备练习 · 首单支出和工时均为估算</p>
+    <div class="op-grid">${pool.map(card).join('')}</div>
+    ${!pool.length?`<div class="box">没有符合条件的项目。${btn('清除筛选','Money.reset()','soft')}</div>`:''}`
+ }
+ function demand(row){
+   const town=view==='town',n=row.leads.filter(p=>p.quote).length;
+   const pool=town?row.local:row.leads.filter(p=>!priced||p.quote);
+   const intro=town?'<p class="op-caption">从本期消费、投资和客流报道中找本地服务机会。还没有客户报价，先问需求再花钱。</p>':
+    `<div class="op-filterline"><p class="op-caption" role="status">${row.leads.length} 条需求 · ${n} 条标明报酬</p>
+     <div class="op-filters">${pick('只看有价','priced',priced)}</div></div>
+     <p class="op-disclaimer">原帖标价仅供参考。接单或应聘前请核实是否仍开放。</p>`;
+   const empty=town?'本期没有足够具体的本地服务线索。':priced?'本期没有单位明确的报价。':'本期未采集到符合条件的新需求。';
+   return intro+(pool.length?`<div class="op-grid">${pool.map(Market.card).join('')}</div>`:`<div class="box">${empty}</div>`)+(town?'':Market.credits(row.leads))
  }
  function list(){
    const row=current(),w=monday(),stale=row&&row.week!==w,prev=!!selected;
-   const full=all||!row;
-   const source=full?ideas:row.picks;
-   const pool=source.filter(p=>(!online||p.place!=='线下')&&(!cheap||p.budget[1]===0)&&(!short||p.hours[1]<=5)&&(!group||p.group===group));
-   const pick=(label,k,on)=>btn(label,`Money.filter('${k}')`,'op-'+k,`aria-pressed="${on}"`);
-   const note=busy?'正在读取周报…':failed?(row?'更新失败，保留已加载的期次。':'暂时取不到周报，先看内置项目库。'):!row?'正在准备周报…':prev?'正在查看往期。':stale?'本期暂未发布，显示最近一期。':'';
+   const note=busy?'正在读取周报…':failed?(row?'更新失败，保留已加载的期次。':'周报暂不可用，可以手动查看常备库。'):!row?'正在准备周报…':prev?'正在看往期，岗位可能已结束。':stale?'本期暂未发布，显示最近一期。':'';
    return `<div class="op-when"><span>每周一 08:15 更新 · 北京时间</span>${btn(busy?'读取中':'刷新','Money.refresh()','op-refresh flat',busy?'disabled':'')}</div>
     <div class="op-head"><h1>钱流向哪里？</h1>${row?`<select aria-label="选择期次" class="op-issue" onchange="Money.issue(this.value)">${[...byWeek.keys()].map(k=>`<option value="${k}" ${k===row.week?'selected':''}>${k.replaceAll('-','.')} 期</option>`).join('')}</select>`:''}</div>
     ${note?`<div class="op-note" role="status">${note}</div>`:''}
-    ${signals(row)}
-    <div class="op-mode" role="group" aria-label="项目范围">${row?pick((prev||stale?'当期':'本周')+'推荐 · 6','week',!full):''}${pick('全部项目 · '+ideas.length,'all',full)}</div>
-    <div class="op-filters" role="group" aria-label="筛选试单项目">${pick('可线上','online',online)}${pick('零新增支出','cheap',cheap)}${pick('5 小时内','short',short)}
-    ${full?`<select aria-label="项目分类" onchange="Money.filter(this.value)"><option value="">全部类别</option>${Object.entries(groups).map(([k,v])=>`<option value="${k}" ${k===group?'selected':''}>${v}</option>`).join('')}</select>`:''}</div>
-    <p class="op-caption" role="status">${pool.length} 项 · 预计首单支出和总工时，含找客户的时间</p>
-    <div class="op-grid">${pool.map(p=>card(p,row)).join('')}</div>
-    ${!pool.length?`<div class="box">没有符合条件的项目。${btn('清除筛选','Money.reset()','soft')} ${full?'':btn('查看全部','Money.filter(\'all\')','flat')}</div>`:''}
+    ${row&&view!=='all'?Market.signals(row,expanded):''}
+    <div class="op-mode" role="group" aria-label="项目范围">${pick((prev||stale?'当期':'本周')+'需求','week',view==='week')}${pick('本地试单'+(row?' '+row.local.length:''),'town',view==='town')}${pick('常备库 '+ideas.length,'all',view==='all')}</div>
+    ${view==='all'?library():row?demand(row):''}
     ${advice()}
     ${btn('往期行业案例　·　游戏、AI、机器人与算力 ›',"switchPage('industry')",'op-history')}`
  }
@@ -3430,6 +3886,10 @@ const Money=(()=>{
 
  const num=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:2});
  function example(p){
+   if(p.type){
+     const work=p.work,redo=0.5;
+     return [null,p.budget[1],Math.max(0,(p.hours[0]+p.hours[1])/2-work-redo),work,redo,30]
+   }
    const [price,cost,work,redo]=p.example;
    return [price,cost,Math.max(0,(p.hours[0]+p.hours[1])/2-work-redo),work,redo,30]
  }
@@ -3441,13 +3901,15 @@ const Money=(()=>{
    return {hours,net,per:net/hours,min,room:price-min}
  }
  function total(p){
-   const r=calculate(values(p));
+   const v=values(p),blank=p.type&&v[0]===null;
+   const r=calculate(blank?[0,...v.slice(1)]:v);
+   if(r&&blank)return `<strong>试做成本与时间合计约 ${num(r.min)} 元</strong><span>含 ${num(r.hours)} 小时按目标时薪折算的时间成本。请填实际能收到的人民币总额，再看时薪。</span>`;
    if(!r)return '请填完所有项目。金额和时间不能为负，交付工时要大于零。';
    return `<strong>每小时约 ${num(r.per)} 元</strong><span>扣掉直接成本，${r.net<0?'亏损':'剩下'} ${num(Math.abs(r.net))} 元 · 共 ${num(r.hours)} 小时</span>
     <span>按目标时薪，至少报 ${num(r.min)} 元。${r.room<0?'目前还差 '+num(-r.room)+' 元。':''}</span>`
  }
  function update(i,el){
-   const p=catalog.get(index),v=values(p);v[i]=el.valueAsNumber;quotes.set(p.id,v);
+   const p=catalog.get(index),v=values(p);v[i]=p.type&&i===0&&el.value===''?null:el.valueAsNumber;quotes.set(p.id,v);
    $('#op-total').innerHTML=total(p)
  }
  function restoreQuote(){
@@ -3456,17 +3918,17 @@ const Money=(()=>{
  function calculator(p){
    const v=values(p);
    return `<section class="box op-calc"><div class="spread"><h2>这一单划算吗？</h2>${btn('重置示例','Money.restoreQuote()','flat')}</div>
-    <p class="meta">下面是可改的试算数字，单位为人民币和小时。示例报价仅供试算。成本记得算上交通、耗材和平台费。</p>
-    <div class="op-inputs">${['报价 / 元','直接成本 / 元','找客沟通 / 时','实际交付 / 时','返工预留 / 时','目标时薪 / 元'].map((label,i)=>`<label>${label}<input type="number" inputmode="decimal" min="0" max="1000000" step="any" value="${Number.isFinite(v[i])?v[i]:''}" oninput="Money.update(${i},this)"></label>`).join('')}</div>
+    <p class="meta">${p.type?'按一次小试算投入，首格留空。外币请自行折算成人民币。月薪、时薪和单价不能直接当成试做总收入。':'示例报价仅供试算。'} 请计入交通、耗材和平台费。</p>
+    <div class="op-inputs">${[p.type?'预计实收 / 元':'报价 / 元','直接成本 / 元','找客沟通 / 时','实际交付 / 时','返工预留 / 时','目标时薪 / 元'].map((label,i)=>`<label>${label}<input type="number" inputmode="decimal" min="0" max="1000000" step="any" value="${Number.isFinite(v[i])?v[i]:''}" oninput="Money.update(${i},this)"></label>`).join('')}</div>
     <div id="op-total" role="status">${total(p)}</div><small>时薪按报价减直接成本，再除以全部工时。假设足额收到款，未计税费和设备折旧。没有成交，前期时间和开销仍要自己承担。</small></section>`
  }
  function draft(){
-   const p=catalog.get(index),v=values(p),r=calculate(v);
+   const p=catalog.get(index),v=values(p),blank=p.type&&v[0]===null,r=calculate(blank?[0,...v.slice(1)]:v);
    if(!r)return msg('请先检查试算中的金额和时间');
    if(Object.values(db.memo).some(Boolean)&&!confirm('替换已有的决策草稿？已保存的决策不变。'))return;
    const old=db.memo;
    db.memo={q:'要继续接「'+p.name+'」的单吗？',
-     a:p.steps[0]+' 试报 '+num(v[0])+' 元，成本预计 '+num(v[1])+' 元，预留 '+num(r.hours)+' 小时。'+p.charge,
+     a:p.steps[0]+(blank?' 先核实报酬与结算单位，':p.type?' 试做预计收款 '+num(v[0])+' 元，':' 试报 '+num(v[0])+' 元，')+'成本预计 '+num(v[1])+' 元，预留 '+num(r.hours)+' 小时。'+p.charge,
      b:'先问清对方上次如何解决、花了多少钱。未确认付费意向前，暂缓制作和采购。',
      risk:p.risk,rule:p.stop+' 记下联系人数、付费数、实收和工时，对照目标时薪 '+num(v[5])+' 元。',due:date(7)};
    if(!save()){db.memo=old;return msg('未能保存，原草稿已保留')}
@@ -3479,13 +3941,15 @@ const Money=(()=>{
  }
  function detailView(){
    const p=catalog.get(index);if(!p)return pageView();
-   const row=current(),match=row?.links.get(p.id);
-   const ref=match?`<div class="op-proof"><b>相关报道 · ${esc(match.tag)}</b>${report(match.a)}<small>这是选题线索。先问买家上次怎样解决、实际花了多少。</small></div>`:
-     row?.picks.includes(p)?'<p class="meta">轮换推荐 · 本期没有匹配报道，先确认本地或线上是否有人愿意付费。</p>':'';
+   const ref=p.type?Market.refs(p):`<section class="box op-refs"><h2>这个想法从哪来</h2>
+     <p>${link(p.ref[1],esc(p.ref[0]))}</p>
+     <small>资料只说明使用场景或操作方法，公益案例也可能没有付费需求。项目、投入和报价均为试算，不保证接单或收益。</small></section>`;
    return `<div class="widecol op-detail" data-group="${p.group}">${back()}
-    <section class="box op-intro"><div class="op-top">${badge(p.group)}<small>${p.place==='均可'?'线上线下均可':p.place}</small></div>
-     <h1>${esc(p.name)}</h1><p><b>找谁谈　</b>${esc(p.buyer)}</p><p>${esc(p.need)}</p>
-     <div class="op-stats"><div><small>首单新增现金</small><strong>${amount(p.budget)} 元</strong></div><div><small>含获客的总工时</small><strong>${amount(p.hours)} 小时</strong></div></div>
+    <section class="box op-intro"><div class="op-top">${p.type?`<span class="op-badge">${esc(p.label)}</span>`:badge(p.group)}<small>${p.type==='demand'?'公开需求':p.place==='均可'?'线上线下均可':p.place}</small></div>
+     <h1>${esc(p.name)}</h1>
+     ${p.type?Market.source(p):`<p><b>找谁谈　</b>${esc(p.buyer)}</p><p>${esc(p.need)}</p>`}
+     ${p.type?'<h2 class="op-plan-title">建议先试一小单</h2><p class="meta">下方是申请和试做的估算，请先与对方确认范围。</p>':''}
+     <div class="op-stats"><div><small>${p.type?'试做新增支出':'首单新增现金'}</small><strong>${amount(p.budget)} 元</strong></div><div><small>含沟通的总工时</small><strong>${amount(p.hours)} 小时</strong></div></div>
      <p class="op-tools">${esc(p.tools)}</p><div class="op-charge"><h2>怎么收钱</h2><p>${esc(p.charge)}</p></div>
     </section>
     <section class="box op-steps"><h2>第一单怎么做</h2><ol>${p.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
@@ -3494,10 +3958,8 @@ const Money=(()=>{
     <section class="box op-risk"><h2>先防什么风险</h2><p>${esc(p.risk)}</p>
      <h2>七天后怎么决定</h2><p>${esc(p.stop)}</p>${advice()}</section>
     ${calculator(p)}
-    <div class="op-action">${btn('带去实验室，试做七天 ›','Money.draft()','primary op-draft')}<small>带入当前报价和风险，确认后再登记。</small></div>
-    <section class="box op-refs"><h2>这个想法从哪来</h2>${ref}
-     <p>${link(p.ref[1],esc(p.ref[0]))}</p>
-     <small>资料只说明使用场景或操作方法，公益案例也可能没有付费需求。项目、投入和报价均为试算，不保证接单或收益。</small></section>
+    <div class="op-action">${btn('带去实验室，试做七天 ›','Money.draft()','primary op-draft')}<small>带入试算和风险，确认后再登记。</small></div>
+    ${ref}
     ${back()}</div>`
  }
  return Object.freeze({start,expand,page:pageView,detail:detailView,issue,filter,reset,refresh,update,restoreQuote,copyPitch,draft,calculate})
