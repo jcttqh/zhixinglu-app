@@ -1389,6 +1389,56 @@ dialog.circle-editor select{width:auto;margin:0;min-height:40px;padding:5px 10px
   .ce-switch button{padding:3px 8px}
   .ce-head button.primary{padding:6px 12px}
 }
+
+#ask-panel{--ask-accent:var(--second,var(--leaf));background:linear-gradient(155deg,color-mix(in srgb,var(--cool) 70%,var(--page)) 0,transparent 190px),var(--page)}
+#ask-panel [hidden]{display:none!important}
+#ask-panel button:disabled{opacity:.58;cursor:default;transform:none}
+.ask-head,.ask-by,.ask-form>div{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#ask-heading,.ask-by b{display:flex;align-items:center;gap:7px}
+#ask-heading svg,.ask-by b{color:var(--ask-accent)}
+#ask-panel .ask-refresh{font-size:.85rem;min-height:36px;padding:0 4px;gap:4px}
+.ask-engine:empty,.ask-status:empty,.ask-history:empty{display:none}
+.ask-engine{padding-bottom:2px}
+#ask-panel .ask-first p{font-size:.93rem;line-height:1.7;margin:12px 0 14px}
+.ask-start{display:flex;align-items:center;width:100%;font-weight:650;gap:6px}
+#ask-panel .ask-privacy{line-height:1.65;margin-top:13px;font-size:.78rem}
+.ask-status,.ask-pending,.ask-error{padding:10px 12px;line-height:1.65;border-radius:12px;margin:10px 0;background:var(--quiet);font-size:.89rem}
+.ask-status{color:var(--dim);padding:0;background:none}
+.ask-error{background:var(--warm);color:var(--red)}
+.ask-pending{color:var(--leaf);display:flex;align-items:center;gap:9px}
+.ask-pending i{width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;flex:none}
+@media(prefers-reduced-motion:no-preference){
+ .ask-pending i{animation:ask-wait 1.1s infinite linear}
+ @keyframes ask-wait{to{transform:rotate(360deg)}}
+}
+.ask-turn{margin:15px 0}
+.ask-turn+.ask-turn,.ask-form{border-top:1px solid var(--line);padding-top:15px}
+.ask-bubble{background:var(--quiet);color:var(--ink);white-space:pre-wrap;border-radius:15px 15px 4px 15px;max-width:92%;width:fit-content;margin:0 0 17px auto;padding:10px 14px;line-height:1.7;font-size:.95rem}
+.ask-by{margin:0 0 8px}
+.ask-by b{font-size:.87rem}
+.ask-by svg{width:17px}
+.ask-answer{line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem}
+#ask-panel .ask-cite{display:inline-block;text-decoration:none;font-weight:700;background:var(--cool);color:var(--ask-accent);font-size:.83rem;line-height:1.65;margin-inline:2px;padding:1px 6px;border-radius:7px}
+.ask-sr{position:absolute;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.ask-sources,.ask-uncited{margin:15px 0 0}
+.ask-sources strong{display:block;font-size:.88rem;color:var(--dim);margin:0 0 5px}
+#ask-panel a.ask-source{display:grid;grid-template-columns:23px minmax(0,1fr) 17px;align-items:start;gap:9px;text-decoration:none;padding:10px;background:color-mix(in srgb,var(--cool) 42%,var(--page));border-radius:12px;margin-top:6px;font-size:.88rem;color:var(--ask-accent);line-height:1.55}
+.ask-source b{font-weight:600}
+.ask-source i{font-weight:650;font-style:normal;background:var(--cool);line-height:23px;text-align:center;border-radius:8px}
+.ask-source small{margin-top:3px}
+#ask-panel .ask-sources details{background:none;border:none;margin:6px 0 0;padding:0}
+#ask-panel .ask-sources summary{font-size:.86rem;line-height:1.6;color:var(--ask-accent);padding:9px 2px}
+.ask-form label{font-size:.95rem;font-weight:650;margin:0}
+#ask-panel #ask-follow{display:block;width:100%;min-height:84px;font-weight:400;font-size:1rem;margin:7px 0 10px;line-height:1.6;resize:vertical;background:var(--field,var(--page));color:var(--ink)}
+.ask-submit{flex:none}
+@media(max-width:365px){.ask-by{flex-wrap:wrap;gap:4px}.ask-by small{font-size:.73rem}.ask-answer{font-size:.95rem}.ask-source small{font-size:.74rem}}
+.ask-info{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ask-panel .ask-jump{flex:none;font-size:.83rem;min-height:36px;padding:3px 0}
+.ce-research[hidden]{display:none}
+.ce-research{margin-top:10px}
+.ce-research small{display:block;color:var(--dim);font-size:.76rem;line-height:1.55;margin-top:8px}
+.ask-answer .ask-section{color:var(--ask-accent);font-size:1.02em;font-weight:720}
+.iq-view .iq-research{margin-bottom:14px}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -1592,7 +1642,7 @@ function display(y=0){
  $('nav').innerHTML=tabs.map((t,i)=>btn(Skins.symbol(i)+t,'jump('+i+')','',i===tab?'aria-current="page"':'')).join('');
  const pageFn={circle:Circle.page,thread:Circle.thread,money:Money.page,opportunity:Money.detail,industry:Field.money,caseStudy:Field.study,story:Desk.story,news:Weekly.page,today:home,plan:plan,lesson:lesson,books:shelf,book:bookView,essay:essayView,questions:questionList,question:questionView,lab:laboratory,growth:growth}[page];
  document.body.dataset.route=page;
- $('#main').innerHTML=(page==='today'?back():'')+Field.banner(page)+pageFn()+'<div class="stamp">'+icon('lock',14)+'<span data-sync-label></span>'+'</div>';window.scrollTo(0,y);Sync.paint();
+ $('#main').innerHTML=(page==='today'?back():'')+Field.banner(page)+pageFn()+'<div class="stamp">'+icon('lock',14)+'<span data-sync-label></span>'+'</div>';window.scrollTo(0,y);Sync.paint();Ask.mount();
 }
 const readingStep=[0,1,0,0,2,0,1,1,0,1,0,2];
 const mainB=[0,0,2,1,0,3,4,7,6,6,9,8],mainQ=[16,18,13,4,1,11,5,7,12,10,17,14];
@@ -2882,6 +2932,7 @@ const Inquiry=(()=>{
    const i=index,q=qs[i];
    return '<div class="widecol iq-view"><div class="spread">'+back()+fav(i)+'</div>'+
      '<div class="kicker">'+topics[category(i)]+'　/　问题 '+num(i+1)+'</div><h1>'+esc(q.title)+'</h1>'+
+     btn('联网问 AI · 查真实案例','CircleEditor.fromQuestion('+i+')','soft iq-research')+
      model(i)+evidence(i)+writing(i)+section('继续研究')+
      panel([...new Set([...q.refs,mainB[q.week-1]])].map(oneBook).join('')+
        item('第 '+q.week+' 周 · '+course[q.week-1][0],course[q.week-1][2],'cal',"switchPage(\'lesson\',"+(q.week-1)+")"))+'</div>'
@@ -4353,7 +4404,11 @@ const CircleEditor=(()=>{
      temporary.set(slot,draft);return false
    }
  }
- function write(kind,parent=null){
+ function fromQuestion(i){
+   const q=qs[i];if(!Number.isInteger(i)||!q)return;
+   write('ask',null,{id:'question-'+i,title:q.title,body:'请结合近期真实案例分析。'+q.probes[0],tag:i>=15?'AI 实践':i>=10?'独立生意':'决策练习'})
+ }
+ function write(kind,parent=null,seed=null){
    if(!Account.enabled()||document.querySelector('dialog[open]')||!Object.hasOwn(labels,kind))return;
    const reply=kind==='reply';
    if(reply&&(!parentId(parent?.id)||!tags.includes(parent.tag)||!text(parent.title,80)||!parent.title.trim()))return;
@@ -4372,14 +4427,20 @@ const CircleEditor=(()=>{
        <span>${icon('lock',14)} 仅自己可见</span>
      </div>
      <div class="ce-status" role="status"></div>
+     <div class="ce-research" hidden><button type="submit" class="primary full" name="research" value="yes">保存并联网问 AI</button>
+       <small>只发送本题，检索词会交给公开搜索服务。请勿填写敏感信息。</small></div>
     </form>`;
    document.body.append(d);
    const form=d.querySelector('form'),{title,body,tag}=form.elements;
    const status=d.querySelector('.ce-status'),modes=d.querySelectorAll('[data-kind]');
-   const draftKey=()=>key+':circle-draft:'+(reply?parent.id:kind);
+   const draftKey=()=>key+':circle-draft:'+(reply?parent.id:kind==='ask'&&seed?seed.id:kind);
    function setMode(type){
      kind=type;
-     const draft=loadDraft(draftKey());
+     const research=d.querySelector('.ce-research');
+     if(research)research.hidden=kind!=='ask';
+     let draft=loadDraft(draftKey());
+     const initial=kind==='ask'&&seed&&!draft.title&&!draft.body;
+     if(initial)draft=seed;
      for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
      if(reply)d.querySelector('.ce-parent').textContent=parent.title;
      else{
@@ -4388,10 +4449,10 @@ const CircleEditor=(()=>{
      }
      body.value=draft.body;body.required=kind!=='ask';
      body.placeholder=reply?'后来发生了什么？哪条证据改变了你的想法？':kind==='ask'?
-       '补充背景（选填）\n比如你想卖什么、已经试过什么、准备用多少时间和钱。':
+       '补充背景（选填）\n比如目标、预算和已经试过的办法。':
        '写下刚发现的线索，或记录一次尝试的结果…';
      status.textContent=temporary.has(draftKey())?'草稿仅在本页保留，刷新前请先复制':
-       draft.title||draft.body?'已接着上次的草稿':'草稿自动保存在本机'
+       initial?'已带入原题，可编辑后再发送':draft.title||draft.body?'已接着上次的草稿':'草稿自动保存在本机'
    }
    const read=()=>reply?{title:parent.title,tag:parent.tag,body:body.value}:{title:title.value,body:body.value,tag:tag.value};
    form.oninput=()=>{
@@ -4418,6 +4479,7 @@ const CircleEditor=(()=>{
        db.log.shift();status.textContent='未能保存，请先复制文字再重试';return
      }
      const cleared=saveDraft(draftKey(),null);
+     if(kind==='ask'&&e.submitter?.name==='research')Ask.prepare(id);
      d.close();Circle.posted(reply?parent.id:id);
      if(!cleared)msg('已保存，旧草稿未能从本机移除')
    };
@@ -4426,7 +4488,227 @@ const CircleEditor=(()=>{
  function threadFor(record){
    const r=parse(record);return r?.parent||r?.id
  }
- return Object.freeze({write,entries,feature,threadFor})
+ return Object.freeze({write,entries,feature,threadFor,fromQuestion})
+})();
+
+// Private conversations are fetched separately from the study notebook.
+// A view request only identifies the thread. Sending its text requires a tap.
+const Ask=(()=>{
+ const states=new Map(),limit=4200;
+ let active=null,record=null,timer,listening=false,sendOnOpen='';
+ const spark='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z" fill="currentColor" fill-opacity=".18"/><path d="M19 2v6m-3-3h6"/></svg>';
+ const refreshIcon='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2.2 7"/></svg>';
+ const messages={busy:'本题已有一轮在处理，请刷新查看。',limit:'已达到提问上限，请稍后再试。',too_long:'请缩短问题后再发送。',invalid:'问题内容无法提交，请检查后再试。',forbidden:'请重新登录知行录。'};
+ const plain=x=>typeof x==='string'?x.trim():'';
+ const waiting=x=>x?.status==='queued'||x?.status==='working';
+ function source(value,i){
+   if(!value||typeof value.url!=='string'||value.url.length>4096||/[\u0000-\u001f\\]/.test(value.url))return null;
+   try{
+     const u=new URL(value.url),host=u.hostname.replace(/\.$/,'');
+     if(!['https:','http:'].includes(u.protocol)||u.username||u.password||!host.includes('.')||
+       /(?:^|\.)(?:localhost|local|internal)$|^(?:0|10|127|169\.254|192\.168|172\.(?:1[6-9]|2\d|3[01]))\./i.test(host))return null;
+     const name=plain(value.source),date=plain(value.date).slice(0,10);
+     return {num:i+1,href:esc(u.href),title:esc(plain(value.title)||host),
+       info:esc([name&&name!==host?name:'',host,/^\d{4}-\d\d-\d\d$/.test(date)?date:''].filter(Boolean).join(' · '))}
+   }catch{return null}
+ }
+ const link=(r,cl,label)=>`<a class="${cl}" href="${r.href}" title="${r.title}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${label}</a>`;
+ function answer(t){
+   // Keep the original numbering when a malformed URL is omitted.
+   const refs=Array.isArray(t.sources)?t.sources.map(source):[];
+   const text=esc(t.answer).replace(/\[([1-9]\d{0,2})\]/g,(match,n)=>{
+     const r=refs[n-1];
+     return r?link(r,'ask-cite','<span class="ask-sr">来源</span>'+match):match
+   });
+   const links=refs.filter(Boolean).map(r=>link(r,'ask-source',`<i>${r.num}</i><span><b>${r.title}</b><small>${r.info}</small></span><span aria-hidden="true">↗</span>`));
+   const formatted=text.replace(/^(网页依据|AI 建议)$/gm,'<strong class="ask-section">$1</strong>');
+   return `<div class="ask-answer">${formatted}</div>`+(links.length?
+     `<div class="ask-sources"><strong>参考来源 · ${links.length}</strong>${links.slice(0,3).join('')}
+     ${links.length>3?'<details><summary>再看 '+(links.length-3)+' 条来源</summary>'+links.slice(3).join('')+'</details>':''}</div>`:
+     '<small class="ask-uncited">本轮没有可用的网页引用，请核实关键事实。</small>')
+ }
+ function turn(t,i,first){
+   const question=i===0&&t.question===first?'':`<div class="ask-bubble">${esc(t.question)}</div>`;
+   const stamp=Date.parse(t.created_at)+28800000;
+   const at=Number.isFinite(stamp)&&Math.abs(stamp)<8640000000000000?new Date(stamp).toISOString().slice(0,16).replace('T',' '):'';
+   const content=t.status==='done'?answer(t):t.status==='error'?
+      '<div class="ask-error">'+esc(plain(t.error)||'这一轮暂时没有得到回答。')+'</div>':
+      '<div class="ask-pending"><i></i>'+(t.status==='queued'?'已排队，等待处理':'正在检索资料并分析')+'</div>';
+   return `<article class="ask-turn" data-status="${t.status}">${question}<div class="ask-by"><b>${spark}AI 回答</b><small>${at}</small></div>${content}</article>`
+ }
+ function panel(r){
+   if(!r||!/^u-[0-9a-f]{32}$/.test(r.id)||!plain(r.title))return '';
+   record={id:r.id,first:[plain(r.title),plain(r.body)].filter(Boolean).join('\n\n')};
+   return `<section id="ask-panel" class="cr-panel" aria-labelledby="ask-heading" data-thread="${r.id}">
+    <div class="ask-head"><h2 id="ask-heading">${spark}AI 联网问答</h2>
+     <button type="button" class="flat ask-refresh" onclick="Ask.refresh()">${refreshIcon}刷新</button></div>
+    <div class="ask-info"><small class="ask-engine"></small><button type="button" class="flat ask-jump" onclick="Ask.latest()" hidden>最新一轮 ↓</button></div>
+    <div class="ask-history"></div>
+    <div class="ask-status" role="status"></div>
+    <div class="ask-first"><p>查找近期资料和真实案例，结合你的情况给出建议。</p>
+     <button type="button" class="primary ask-start" onclick="Ask.send()" disabled>${spark}联网问 AI</button></div>
+    <button type="button" class="soft ask-retry" onclick="Ask.retry()" hidden>重试本轮</button>
+    <form class="ask-form" autocomplete="off" onsubmit="event.preventDefault();Ask.follow()" hidden>
+     <label for="ask-follow">继续追问</label>
+     <textarea id="ask-follow" rows="3" maxlength="${limit}" placeholder="比如，预算只有 500 元，第一步该怎么做？" required></textarea>
+     <div><small class="ask-save"></small><button type="submit" class="primary ask-submit">发送追问</button></div>
+    </form>
+    <small class="ask-privacy">仅用本题和本对话。公开搜索服务会收到检索词。回答基于网页摘要和模型推断，关键事实请点来源核对。AI 对话单独保存在账号中。</small>
+   </section>`
+ }
+ function read(slot){
+   let draft='';
+   try{
+     const data=JSON.parse(localStorage.getItem(slot));
+     draft=typeof data?.draft==='string'?data.draft.slice(0,limit):'';
+     const p=data?.attempt;
+     if(p&&typeof p.id==='string'&&/^[\da-f-]{36}$/i.test(p.id)&&plain(p.prompt)&&p.prompt.length<=limit&&['first','follow','retry'].includes(p.kind))
+       return {draft,attempt:p}
+   }catch{}
+   return {draft,attempt:null}
+ }
+ function store(s){
+   try{
+     if(s.draft||s.attempt)localStorage.setItem(s.slot,JSON.stringify({draft:s.draft,attempt:s.attempt}));
+     else localStorage.removeItem(s.slot);
+     s.local=true
+   }catch{s.local=false}
+ }
+ function accepted(s){
+   if(!s.attempt||!s.view.turns.some(t=>t.id===s.attempt.id))return;
+   if(s.attempt.kind==='follow'&&s.draft.trim()===s.attempt.prompt)s.draft='';
+   s.attempt=null;store(s)
+ }
+ function attached(s){
+   return !!s&&s===active&&s.root?.isConnected&&Account.enabled()&&Account.owner()===s.owner
+ }
+ function draftHint(s){
+   const get=q=>s.root.querySelector(q);
+   get('.ask-save').textContent=s.draft?(s.local?'草稿已存本机':'仅保留在本页，请及时复制'):'';
+   get('.ask-submit').disabled=s.busy||!s.draft.trim()||waiting(s.view?.turns.at(-1))
+ }
+ function paint(s){
+   if(!attached(s))return;
+   const get=q=>s.root.querySelector(q),v=s.view,turns=v?.turns||[],last=turns.at(-1),pending=waiting(last);
+   const offline=navigator.onLine===false;
+   get('.ask-refresh').disabled=s.busy;
+   get('.ask-jump').hidden=turns.length<2;
+   get('.ask-engine').textContent=v?[v.engine,v.online?'在线':'离线',turns.length>=30?'最近 30 轮':''].filter(Boolean).join(' · '):'';
+   const history=get('.ask-history');
+   if(history!==s.history||s.rendered!==turns){
+     history.innerHTML=turns.map((t,i)=>turn(t,i,s.first)).join('');
+     s.history=history;s.rendered=turns
+   }
+   get('.ask-status').textContent=s.sending?'正在提交问题…':offline?'设备已离线，联网后可刷新对话。':s.error||
+     (!v?'正在读取对话…':!v.online?(pending?'已排队。电脑上的问答服务暂时离线，恢复后会继续处理。':'电脑上的问答服务暂时离线，可以先排队。'):
+       pending?'可以先离开，稍后回来查看回答。':'');
+   get('.ask-first').hidden=!!last;
+   const start=get('.ask-start');
+   start.disabled=s.busy||!v||offline;
+   start.innerHTML=spark+(s.attempt?.kind==='first'?'重试发送':'联网问 AI');
+   const retry=get('.ask-retry');
+   retry.hidden=last?.status!=='error';retry.disabled=s.busy||offline;
+   get('.ask-form').hidden=!last||pending;
+   const input=get('#ask-follow');
+   if(input.value!==s.draft)input.value=s.draft;
+   input.readOnly=!!s.sending;draftHint(s)
+ }
+ function valid(data){
+   return typeof data?.online==='boolean'&&typeof data.engine==='string'&&Array.isArray(data.turns)&&data.turns.every(t=>
+     t&&plain(t.id)&&plain(t.question)&&['queued','working','done','error'].includes(t.status)&&
+     (t.status!=='done'||plain(t.answer))&&(!t.sources||Array.isArray(t.sources)))
+ }
+ function schedule(s){
+   if(!attached(s))return;
+   clearTimeout(timer);
+   if(document.hidden||navigator.onLine===false)return;
+   const queued=waiting(s.view?.turns.at(-1));
+   if(queued||s.error===messages.busy)
+     timer=setTimeout(()=>request(s),s.error||!s.view?.online?12000:3500)
+ }
+ async function request(s,attempt=null){
+   if(!attached(s)||s.busy)return;
+   if(navigator.onLine===false){paint(s);return}
+   clearTimeout(timer);
+   const body={thread_id:s.id};
+   if(attempt){
+     s.attempt=attempt;store(s);
+     body.request_id=attempt.id;body.prompt=attempt.prompt
+   }
+   s.busy=true;s.sending=!!attempt;s.error='';paint(s);
+   try{
+     const res=await Account.api('/rest/v1/rpc/zx_ask_'+(attempt?'send':'view'),{method:'POST',body});
+     const data=await res.json();
+     if(!Account.enabled()||Account.owner()!==s.owner)return;
+     if(!res.ok){
+       if(Object.hasOwn(messages,data?.message)){
+         s.error=messages[data.message];
+         if(attempt){s.attempt=null;store(s)}
+         return
+       }
+       throw Error('request')
+     }
+     if(!valid(data)||(attempt&&!data.turns.some(t=>t.id===attempt.id)))throw Error('invalid');
+     if(JSON.stringify(s.view)!==JSON.stringify(data))s.view=data;
+     accepted(s)
+   }catch{
+     s.error=attempt?'暂时无法确认是否送达，请刷新或重试。':'暂时无法读取对话，请检查网络后刷新。'
+   }finally{
+     s.busy=false;s.sending=false;
+     if(attached(s)){paint(s);schedule(s)}
+     else if(s.local)states.delete(s.slot)
+   }
+ }
+ function submit(kind){
+   const s=active;
+   if(!attached(s)||s.busy||!s.view)return;
+   const last=s.view.turns.at(-1);
+   if(waiting(last)||kind==='retry'&&last?.status!=='error'||(kind==='first')!==!last)return;
+   const prompt=kind==='first'?s.first:kind==='retry'?last.question:s.draft.trim();
+   if(!prompt||prompt.length>limit){s.error=prompt?messages.too_long:'请先填写追问。';paint(s);return}
+   // A timed-out POST may already have reached the server. Reuse its UUID.
+   const attempt=s.attempt?.prompt===prompt&&s.attempt.kind===kind?s.attempt:{id:crypto.randomUUID(),kind,prompt};
+   return request(s,attempt)
+ }
+ function latest(){
+   if(attached(active))active.root.querySelector('.ask-turn:last-child')?.scrollIntoView({block:'start'})
+ }
+ const refresh=()=>request(active);
+ function resume(){
+   if(document.hidden){clearTimeout(timer);return}
+   if(attached(active))refresh()
+ }
+ function mount(){
+   clearTimeout(timer);
+   const root=$('#ask-panel'),previous=active;
+   active=null;
+   if(previous){
+     previous.root=previous.history=null;
+     if(!previous.busy&&previous.local&&previous.id!==root?.dataset.thread)states.delete(previous.slot)
+   }
+   if(!root||!Account.enabled()||root.dataset.thread!==record?.id)return;
+   const slot=key+':ask:'+record.id,owner=Account.owner();
+   const s=states.get(slot)||{...read(slot),slot,owner,local:true};
+   if(owner!==s.owner)return;
+   Object.assign(s,record,{root});states.set(slot,s);active=s;
+   const input=s.root.querySelector('#ask-follow');
+   input.oninput=()=>{
+     if(!attached(s)||input!==s.root.querySelector('#ask-follow'))return;
+     s.draft=input.value;store(s);draftHint(s)
+   };
+   if(!listening){
+     listening=true;
+     document.addEventListener('visibilitychange',resume);
+     window.addEventListener('online',resume);
+     window.addEventListener('offline',resume)
+   }
+   const firstSend=sendOnOpen===s.id;
+   sendOnOpen='';
+   paint(s);
+   if(!firstSend)return refresh();
+   return request(s).then(()=>{if(attached(s)&&s.view&&!s.view.turns.length)return submit('first')})
+ }
+ return Object.freeze({panel,mount,refresh,latest,prepare(id){sendOnOpen=id},send:()=>submit('first'),retry:()=>submit('retry'),follow:()=>submit('follow')})
 })();
 
 // The circle is private. Only an explicit save in the editor changes study data.
@@ -4630,7 +4912,7 @@ const Circle=(()=>{
      <div class="cr-task"><b>${icon('flag',17)} 今天可以试试</b><p>${esc(s.task)}</p>${use}</div>`:'';
    return `<div class="cr-thread widecol"><div class="spread">${back()}${story?'':btn(star(r.featured)+(r.featured?'移出精华':'设为精华'),'Circle.starOwn()','flat','aria-pressed="'+r.featured+'"')}</div>
     <article class="cr-panel">${meta(r)}<h1>${esc(r.title)}</h1>${r.body?'<p class="copy">'+esc(r.body)+'</p>':''}${detail}</article>
-    ${r.kind==='ask'?related(r,c):''}
+    ${r.kind==='ask'?Ask.panel(r)+related(r,c):''}
     <section class="cr-panel" id="cr-replies"><div class="spread"><h2>我的跟进${list.length?' · '+list.length:''}</h2>
     ${btn(icon('pen',16)+' 写跟进','Circle.reply('+(targets.push(r)-1)+')','primary')}</div>
     ${list.length?list.map(a=>`<div class="cr-entry"><small>${esc(a.at)}</small><p class="copy">${esc(a.body)}</p></div>`).join(''):'<p class="meta">可以先写下猜测。试过以后，把实际结果补在这里。</p>'}</section>
@@ -4680,7 +4962,7 @@ const Circle=(()=>{
      lead=`<div class="cr-hint">${['案例与个人精选','独立生意','AI 实践','学习方法','决策练习','我选的精华','原创导读'][filter]} · ${list.length} 篇</div>`;
      empty='打开自己写的主题或提问，点「设为精华」就能收进来。'
    }else if(section===2){
-     lead=`<div class="cr-ask"><div><b>${filter?filters[2][filter]:'最近在琢磨什么？'}</b><small>写下问题，匹配相关案例和导读。</small></div>${btn('提问题',"CircleEditor.write('ask')",'primary')}</div>`;
+     lead=`<div class="cr-ask"><div><b>${filter?filters[2][filter]:'最近在琢磨什么？'}</b><small>写下问题，可联网问 AI 并继续追问。</small></div>${btn('提问题',"CircleEditor.write('ask')",'primary')}</div>`;
      empty='暂时没有这类问题。'
    }else if(section===3){
      empty=['写个想法，或记下一个想测试的问题。','在案例或自己的主题下写跟进，就能在这里回看。','在报道上点「稍后读」，或在问题库点收藏。','随手记下一个观察，之后可以在这里找到。'][filter];

@@ -4,7 +4,7 @@ const base = new URL('./', self.registration.scope).href;
 const local = file => new URL(file, base).href;
 const index = local('./index.html');
 const prefix = 'zhixinglu-shell:' + encodeURIComponent(base) + ':';
-const version = prefix + '0eb230abfb1f59';
+const version = prefix + 'ee921ccc28e604';
 const marker = '<meta name="app-id" content="zhixinglu">';
 const manifest = local('./manifest.webmanifest');
 const launchers = [local('./icon-180.png'), local('./icon-192.png'), local('./icon-512.png')];
