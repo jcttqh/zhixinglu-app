@@ -1206,6 +1206,189 @@ body .jn>.jn-head,body .wb-lab>.spread:first-of-type{flex-direction:row;flex-wra
 .op-product-card .op-buyer{line-height:1.65}
 .op-detail #op-total{line-height:1.65}
 .op-detail .op-offer p{line-height:1.75}
+
+/* Personal circle. The daily desk and the reading view keep their own layouts. */
+.cr-wrap{display:grid;grid-template-columns:minmax(0,1fr) 332px;grid-template-areas:"hero hero" "main side";align-items:start;gap:16px 24px}
+.cr-head,.cr-side,.cr-panel,.cr-card,.cr-directory,.cr-note{background:var(--page);border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.cr-head{grid-area:hero;overflow:hidden;display:grid;grid-template-columns:1.4fr 1fr;align-items:stretch}
+.cr-main{grid-area:main}
+.cr-side{grid-area:side;padding:20px;display:grid;gap:13px}
+.cr-side>h2,.cr-panel h2{font-size:1.1rem;margin:0}
+.cr-side button.continue-book{margin:0}
+.cr-side .today-plan{margin:0}
+.cr-pin{border:none;display:grid;text-align:left;justify-content:start;background:var(--quiet);padding:15px}
+.cr-pin small{color:var(--leaf)}
+.cr-cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:183px;background:#61557a var(--scene) 76% 55% /cover;color:white;padding:20px 28px}
+.cr-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191a47bd,#24204462 48%,#24143200 80%);z-index:-1}
+.cr-cover h1{font-size:1.75rem;color:#fff;margin:0;font-weight:800;letter-spacing:.05em;line-height:1.45;text-shadow:0 1px 7px #1b153959}
+.cr-cover small{display:flex;align-items:center;gap:5px;font-size:.81rem;padding:3px 0 13px;color:white;text-shadow:0 1px 4px #100e2a}
+button.cr-compose{border-radius:50px;border:none;background:#fff;color:#342942;font-weight:700;min-height:36px;padding:6px 17px;font-size:.88rem;box-shadow:0 3px 12px #1807242c}
+.cr-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);padding:10px;align-content:center}
+.cr-shortcut{width:100%;background:none;flex-direction:column;border:none;color:var(--ink);font-weight:600;gap:6px;padding:12px 0;font-size:.89rem}
+.cr-shortcut svg{width:44px;height:44px;filter:drop-shadow(0 3px 4px #28174710)}
+.cr-tabs,.cr-find{display:flex;align-items:center;gap:27px;min-height:53px;margin:0 2px 9px}
+.cr-tab,.cr-search,.cr-comment,.cr-core,.cr-tag,.cr-line{border:none;background:transparent;border-radius:0;padding:0}
+.cr-tab{font-size:1.07rem;font-weight:500;position:relative;color:var(--dim);min-height:49px}
+.cr-tab[aria-pressed=true]{color:var(--ink);font-weight:750;font-size:1.2rem}
+.cr-tab[aria-pressed=true]:after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:1px;background:var(--leaf);border-radius:8px;width:23px;height:4px}
+.cr-search{margin-inline-start:auto;width:43px;border-radius:50%;color:var(--ink)}
+.cr-find{margin:4px 0 10px;padding-inline:14px;gap:8px;background:var(--page);border:1px solid var(--line);border-radius:16px;color:var(--dim)}
+.cr-find input#cr-query{background:transparent;box-shadow:none;border:0;outline:0;flex:1;font-size:1rem;margin:0;padding:6px 0;color:var(--ink)}
+.cr-find:focus-within{border-color:var(--leaf)}
+.cr-filters{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:4px 3px;margin:0 -3px 10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cr-filter{flex:none;background:var(--page);font-size:.88rem;border-radius:24px;color:var(--dim);min-height:36px;padding:5px 13px;font-weight:500}
+.cr-filter[aria-pressed=true]{color:var(--leaf);background:var(--quiet);border-color:color-mix(in srgb,var(--leaf) 35%,transparent);font-weight:650}
+.cr-due{background:var(--warm);color:var(--red);width:100%;margin:0 0 10px;border:none}
+.cr-card{padding:22px 24px 6px;margin-bottom:14px;overflow-wrap:anywhere}
+.cr-meta{display:flex;align-items:center;gap:10px}
+.cr-meta>div{flex:1;line-height:1.5}
+.cr-meta small,.cr-panel small,.cr-card footer small,.cr-ask small,.cr-line small{display:block;font-size:.78rem;color:var(--dim);font-weight:400}
+.cr-meta b{font-size:.97rem;font-weight:700}
+.cr-face{width:42px;height:42px;flex:none;border-radius:50%;background:var(--cool);color:var(--second);display:grid;place-items:center}
+.cr-author{background:var(--app-icon) center/cover}
+.cr-me{background:var(--quiet) url(./icon-180.png) center/cover}
+.cr-face.cr-business{background:var(--warm);color:var(--red)}
+.cr-face.cr-question{background:var(--quiet);color:var(--leaf)}
+.cr-badge{font-size:.8rem;color:var(--red);display:flex;gap:4px;align-items:center}
+.cr-tag{color:var(--leaf);font-size:.84rem;font-weight:600}
+button.cr-core{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:15px;padding:12px 0 14px;line-height:1.74;color:var(--ink);font-size:1rem;font-weight:400}
+.cr-core strong{display:block;line-height:1.54;font-size:1.18rem;font-weight:720}
+.cr-core>span>span:not(.cover){display:block;margin-top:6px;white-space:pre-line}
+.cr-art{flex:0 0 88px;aspect-ratio:1;display:grid;overflow:hidden;border-radius:14px}
+.cr-art svg{height:100%;width:100%}
+.cr-core .mini,.cr-line .mini{flex:none}
+.cr-poll{margin:0 0 15px}
+.cr-poll [role=group]{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.cr-option{padding:9px;min-height:47px;color:var(--leaf);font-size:.93rem;border:1px solid color-mix(in srgb,var(--leaf) 24%,var(--page));background:color-mix(in srgb,var(--quiet) 63%,var(--page));font-weight:600}
+.cr-option i{display:inline-grid;place-items:center;border:1px solid currentColor;font:600 .76rem/1 system-ui;width:20px;height:20px;border-radius:50%;flex:none}
+.cr-option[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:var(--onLeaf,#fff)}
+.cr-poll [role=status]:not(:empty),.cr-clue,.cr-last{margin:11px 0 0;padding:12px 15px;border:0;border-radius:12px;font-size:.92rem;color:var(--ink);background:var(--quiet);line-height:1.75}
+.cr-clue,.cr-last{margin:0 0 12px;background:color-mix(in srgb,var(--cream) 80%,var(--line));width:100%;text-align:left;display:block;font-weight:400}
+.cr-last b{margin-right:9px;color:var(--leaf)}
+.cr-card footer{padding:3px 0;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.cr-comment,.cr-card footer button.dk-save{font-size:.88rem;color:var(--dim);gap:6px;background:none;border:0;padding:4px 3px;font-weight:500;min-height:43px}
+.cr-card footer [aria-pressed=true]{color:var(--leaf)}
+button.cr-more{font-size:.9rem;gap:3px;font-weight:600}
+.cr-end,.cr-empty,.cr-next{padding:12px;margin:0 auto;text-align:center;font-size:.9rem;color:var(--dim)}
+.cr-empty{padding-block:42px}
+.cr-next{width:100%;border-radius:14px;color:var(--leaf)}
+.cr-directory{padding:0 21px}
+.cr-line{width:100%;text-align:left;justify-content:space-between;padding:16px 0;gap:16px;font-weight:400}
+.cr-line>span:not(.mini){flex:1;overflow-wrap:anywhere}
+.cr-line strong{font-size:1rem;font-weight:650;display:block;line-height:1.65;margin-top:4px}
+.cr-line svg:not(.art){color:var(--dim)}
+.cr-line+.cr-line,.cr-entry{border-top:1px solid var(--line)}
+.cr-excerpt{display:block;font-size:.88rem;color:var(--dim);margin-top:5px}
+.cr-hint{font-size:.85rem;color:var(--dim);margin:12px 4px}
+.cr-ask{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 17px}
+.cr-ask button{flex:none}
+.cr-ask small{margin-top:3px}
+.cr-panel{margin:10px 0 15px;padding:22px;overflow-wrap:anywhere}
+.cr-thread .cr-panel h1{font-size:1.52rem;line-height:1.45;margin:16px 0 9px}
+.cr-panel p,.cr-note p{line-height:1.85;margin:8px 0 16px}
+.cr-panel p:last-child{margin-bottom:0}
+.cr-panel .cr-poll{margin:20px 0}
+.cr-analysis{border-top:1px solid var(--line);padding:20px 0}
+.cr-analysis a{font-size:.87rem}
+.cr-task{background:var(--quiet);padding:16px 18px;border-radius:15px}
+.cr-task p{margin-bottom:0}
+.cr-task b{color:var(--leaf);display:flex;gap:7px;align-items:center}
+.cr-task button{padding:5px 0}
+.cr-clues p.meta{margin-bottom:0}
+.cr-clues .cr-line:last-child{padding-bottom:0}
+.cr-entry{padding:13px 0 0;margin-top:13px}
+.cr-entry p{margin:4px 0 0}
+.cr-note{width:min(92vw,580px);max-height:82dvh;padding:20px;color:var(--ink);overflow-wrap:anywhere}
+.cr-note::backdrop{background:#17133588}
+@media(max-width:960px){
+ .cr-wrap{grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+ .cr-head{grid-template-columns:1fr 1fr}
+ .cr-shortcut{font-size:.82rem}
+ .cr-card{padding:16px 17px 2px}
+ .cr-side{padding:14px}
+}
+@media(max-width:800px){
+ .cr-wrap{display:block;max-width:650px;margin:auto}
+ .cr-side{display:none}
+ .cr-head{display:block;border-radius:18px;margin-bottom:7px}
+ .cr-cover{min-height:132px;padding:15px 20px}
+ .cr-cover h1{font-size:1.45rem}
+ .cr-cover small{font-size:.76rem;padding:3px 0 11px}
+ .cr-compose{min-height:35px}
+ .cr-shortcuts{padding:5px 3px 6px}
+ .cr-shortcut{padding:4px 0;gap:2px;font-size:.8rem}
+ .cr-shortcut svg{height:35px;width:35px}
+ .cr-tabs{gap:clamp(15px,6vw,32px);margin:0 2px 8px;min-height:47px}
+ .cr-tab{min-height:45px;font-size:1.02rem}
+ .cr-tab[aria-pressed=true]{font-size:1.12rem}
+ .cr-tab[aria-pressed=true]:after{height:3px}
+ .cr-search{width:35px}
+ .cr-card,.cr-panel,.cr-directory{border-radius:17px}
+ .cr-card{padding:15px 15px 1px;margin-bottom:12px}
+ .cr-meta{gap:9px}
+ .cr-meta b{font-size:.9rem}
+ .cr-meta small{font-size:.76rem}
+ .cr-face{height:38px;width:38px}
+ .cr-tag{font-size:.81rem}
+ button.cr-core{padding:9px 0 12px;font-size:.95rem;line-height:1.76;gap:10px}
+ .cr-core strong{font-size:1.09rem}
+ .cr-poll{margin-bottom:13px}
+ .cr-poll [role=group]{gap:8px}
+ button.cr-option{padding:8px 4px;min-height:45px;font-size:.86rem;gap:6px}
+ .cr-option i{height:18px;width:18px;font-size:.71rem}
+ .cr-card footer{padding:1px 0}
+ .cr-comment,.cr-card footer button.dk-save,button.cr-more{font-size:.85rem}
+ .cr-art{flex:0 0 73px}
+ .cr-directory{padding:0 15px}
+ .cr-line{padding:13px 0;gap:11px}
+ .cr-line strong{font-size:.96rem}
+ .cr-panel{padding:16px;margin:7px 0 12px}
+ .cr-thread .cr-panel h1{font-size:1.3rem;margin:13px 0 9px}
+ .cr-task{padding:13px}
+ .cr-filters{gap:6px;scrollbar-width:none}
+ .cr-filter{font-size:.82rem;padding:4px 12px;min-height:35px}
+}
+@media(max-width:365px){
+ .cr-card{padding-inline:13px}
+ .cr-shortcut{font-size:.74rem}
+ .cr-ask button{padding-inline:11px}
+ .cr-option i{display:none}
+ .cr-badge{font-size:0}
+ .cr-cover{padding:13px 15px}
+}
+@media(hover:hover){.cr-tab:hover,.cr-line:hover strong,.cr-shortcut:hover,.cr-core:hover strong,.cr-search:hover{color:var(--leaf)}}
+
+dialog.circle-editor{
+  margin:auto;padding:16px 22px;width:min(94vw,535px);max-height:88dvh;overscroll-behavior:contain;
+  border:1px solid var(--line);border-radius:22px;background:var(--page);color:var(--ink);
+  box-shadow:0 18px 75px #20183038
+}
+dialog.circle-editor::backdrop{background:#160e2f7d;backdrop-filter:blur(4px)}
+.ce-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:5px;margin-bottom:12px}
+.ce-head .ce-close{justify-self:start;color:var(--dim);font-weight:500}
+.ce-head button.primary{justify-self:end;border-radius:22px;min-height:39px;padding:6px 15px}
+.ce-switch{display:flex;gap:3px}
+.ce-switch button{background:none;color:var(--dim);font-size:1rem;padding:4px 11px;border:0;position:relative}
+.ce-switch button[aria-pressed=true]{font-weight:750;color:var(--ink)}
+.ce-switch button[aria-pressed=true]::after{
+  content:"";position:absolute;bottom:0;left:50%;width:20px;height:3px;
+  border-radius:4px;background:var(--leaf);transform:translateX(-50%)
+}
+dialog.circle-editor :is(input,textarea){width:100%;margin:0;padding:10px 5px;border:0;background:transparent;border-radius:4px;font-size:1rem}
+dialog.circle-editor :is(input,textarea):focus{outline:2px solid var(--line);outline-offset:1px}
+dialog.circle-editor input{font-size:1.12rem;font-weight:650;margin-bottom:8px}
+dialog.circle-editor textarea{line-height:1.75;max-height:36dvh;min-height:100px}
+.ce-parent{border-left:3px solid var(--leaf);background:var(--quiet);padding:9px 12px;font-size:.92rem;line-height:1.6;margin:0 0 12px;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
+.ce-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;margin-top:10px;border-top:1px solid var(--line)}
+.ce-foot span{display:flex;gap:5px;align-items:center}
+.ce-foot,.ce-status{color:var(--dim);font-size:.81rem;line-height:1.55}
+.ce-status{margin:9px 0 0}
+dialog.circle-editor select{width:auto;margin:0;min-height:40px;padding:5px 10px;appearance:auto;background:var(--quiet);color:var(--leaf);border-color:transparent;border-radius:14px;font-size:1rem}
+@media(max-width:535px){
+  dialog.circle-editor{padding:10px 15px 15px;margin:min(10dvh,74px) auto auto}
+  .ce-switch button{padding:3px 8px}
+  .ce-head button.primary{padding:6px 12px}
+}
 </style></head><body class="locked"><section id="access" aria-labelledby="welcome">
  <div class="gate">
  <section class="mast welcome">
@@ -1339,6 +1522,7 @@ function reconcile(base,local,remote){
  return {value:conflicts.length?null:value,conflicts};
 }
 
+const circleStories=[{"id":"first-batch","tag":"独立生意","title":"印得越多越便宜，首批该印几套？","lead":"假设你有 12 套衣柜贴的自提预订，每套卖 15 元。印厂给两种报价，按需印每套 8 元，或一次印 50 套、每套 4 元。你会怎么下单？","options":[["按需印 12 套","先付 96 元。12 套全取走，扣掉印费还剩 84 元，手里没有尾货。"],["直接印 50 套","先付 200 元。眼下就算收齐 180 元，现金还差 20 元才能回本，还得给 38 套找买家。"]],"body":["有两个不同的门槛。整批印出后卖掉 14 套，就能收回 200 元印费。但同样卖 14 套，按需印只花 112 元。光看回本，很容易错过这笔差价。","用美国小企业管理局的盈亏平衡思路，先分清一次投入和每多卖一套的成本。这里卖到 25 套，两种印法才恰好都花 200 元。第 26 套起，整批印才省钱。这里只比较印费，没算设计工时、包材和损耗。"],"task":"给两家印店发同一份尺寸和材质要求，问清起印量、补印费和运费。把真实报价换进去，算算卖到第几套，批量印才更便宜。","link":["idea",0,"看衣柜分区贴怎么试卖"],"source":["美国小企业管理局 · 盈亏平衡","https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/"]},{"id":"hidden-misses","tag":"AI 实践","title":"准确率 98%，能让 AI 自动删货号吗？","lead":"试想一张进货表里有 100 行，人工核对过，只有 2 行是多录的。AI 标注后有 98 行判断正确，能直接按它的标记删行吗？","options":[["先看标了哪几行","如果 AI 一行也没标，它也能答对 98 行，却漏掉了全部重复项。"],["在副本上试删","对照原表检查少了哪些行。AI 也可能找对了 2 行，却多删了 2 个正常货号，准确率照样有 98%。"]],"body":["谷歌的机器学习课程把这件事拆成两个问题。它标出的行里，有多少真的该删？所有该删的行里，它又找到了多少？前者叫精确率，后者叫召回率。","若把重复行全找出，却误标了 2 行，精确率就只有 2 ÷ 4，也就是 50%。让工具列出疑似重复的两行、差在哪一格，再由人确认，比直接交付一张删过的表更容易追查。"],"task":"用虚构货号做一张小表，放进完全重复、前导零不同和同款不同色三种情况。先写下该保留哪些行，再让 AI 找错。","link":["idea",16,"试做进货清单防重表"],"source":["谷歌 · 准确率和召回率","https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=zh-cn"]},{"id":"returning-readers","tag":"决策练习","title":"海报换了，报名翻倍，旧版该扔吗？","lead":"假设书店试了两版读书会海报，各给 100 人看。旧版有 10 人报名，新版有 20 人报名。下次活动只能印一版，你还想看什么？","options":[["新版多了谁","新版发给了 80 位老读者，旧版只发给 20 位。两组起点差得很远。"],["旧版吸引了谁","看老读者，旧版 20 人里有 6 人报名，新版 80 人里有 20 人报名。旧版反而高了 5 个百分点。"]],"body":["再看新读者。旧版 80 人里有 4 人报名，新版 20 人里无人报名。分开看，旧版两组都领先。合在一起却输了，因为新版接触了更多本来就容易报名的老读者。","下次按英国政府 A/B 测试指南的随机分组思路，在新老读者中分别随机分发两版，保持活动、时间和渠道一致。小样本容易波动，这次还不足以判定哪个设计更好。"],"task":"回想一次换封面后阅读量上涨的经历。写下当时还变了什么，再挑一项下回能保持不变的条件。","link":["essay",5,"读《怎样让两种解释分出胜负》"],"source":["英国政府 · A/B 测试指南","https://www.gov.uk/guidance/ab-testing-comparative-studies"]},{"id":"phone-card","tag":"独立生意","title":"三步就能发照片，大字卡漏了哪一步？","lead":"假设你做了 3 张教长辈发照片的大字卡。试用时，长辈一眼认出了所有图标，却在打开聊天框后停住。下一版先改哪里？","options":[["放大按钮截图","如果能看清却找不到，把截图印大只能放大已有的线索。先看看手机上的按钮还在不在原位。"],["看手机停在哪屏","试着让长辈按平常的习惯再走一遍。你可能发现，屏幕弹出了键盘，卡片却从键盘收起的画面讲起。"]],"body":["英国政府的用户研究指南建议在熟悉的环境里观察人们用自己的设备完成任务。试做卡片时，可以请长辈把你当成坐在旁边的家人，哪一步犹豫就指给你看。","保留一张主卡，再给常见岔路加一张小卡，写上「如果屏幕和图上不一样」。先确认目标机型和应用版本，换一位同版本的使用者独立试走。能走通以后，再问家里谁愿意为整套付钱。"],"task":"征得同意后，在测试群里试发一张风景照。只记下第一次停顿前后的动作，别拍下私人消息。","link":["idea",1,"看大字卡组的试卖方案"],"source":["英国政府 · 现场观察方法","https://www.gov.uk/service-manual/user-research/contextual-research-and-observation"]},{"id":"close-the-book","tag":"学习方法","title":"看懂了机会成本，合上书还能算吗？","lead":"试一道假设题。你有空闲的 2 小时，修旧椅能省 80 元，做饭能省 30 元，自己洗车能省 50 元。每件事都要 2 小时，选修椅，放弃了多少钱？","options":[["放弃了 50 元","在其余条件相同、只比省钱的前提下，能选的最佳替代是自己洗车。"],["放弃了 80 元","把 30 元和 50 元相加，等于假设你有 4 小时。先在日历上画出你真正能用的那一格。"]],"body":["换个条件。洗车可以推到明天，明天刚好有一段原本闲置的时间。今天家里的菜再不做就要坏了。这时，修椅真正挤掉的就只剩今天做饭省下的 30 元。","美国教育科学研究所的学习指南建议主动回忆、隔一段时间再练。读完一页，把其中一个数字或限制换掉，合上书解释答案为什么变了，往往就能找到自己卡住的那一步。"],"task":"现在给明天的自己留一道变式题，写清时间限制，先别写答案。明天先凭记忆算一遍，再回来核对。","link":["essay",0,"读《周六的四小时究竟值什么》"],"source":["美国教育科学研究所 · 学习指南","https://ies.ed.gov/ncee/WWC/PracticeGuide/1/Published"]},{"id":"caption-check","tag":"AI 实践","title":"字幕只错一个字，教程还能发吗？","lead":"假设一段纸艺课字幕有 500 个字，AI 只错了 1 个，把「剪到十厘米」写成了「剪掉十厘米」。你想花 10 分钟改进下一次验收，先做什么？","options":[["再抽查一段","随机抽查能发现常见错字。遇到影响成品尺寸的动词，再给它们单独留一轮检查。"],["专门找易混词","先挑「剪到」和「剪掉」各一句，再放一句两者都没有的原声，看看工具会不会矫枉过正。"]],"body":["OpenAI 的评估指南建议把常规样本和容易出错的边界情况一起纳入测试。对手工课来说，尺寸、单位、先后顺序和否定词都值得单列。","做一张三列表，左边放时间点，中间写听到的原话，右边写照着字幕做会有什么后果。换工具时拿同一段录音比较，记下漏错数和复核用时。即使通过小样，正式交付前仍要对照原声检查关键步骤。"],"task":"用手机自录三句，只改动「到」「掉」「不要」这几个词。把其中一句留到改完提示词后再测，看看新句子能否过关。","link":["lab",1,"算算验收吃掉了多少时间"],"source":["OpenAI · 评估方法","https://developers.openai.com/api/docs/guides/evaluation-best-practices"]},{"id":"short-walk","tag":"独立生意","title":"一小时后要到车站，选哪张散步卡？","lead":"假设民宿离车站步行 15 分钟，住客还剩 60 分钟就得赶到车站。你想卖给民宿一套散步卡，打样时先画 10 家好店，还是只画 1 条路线？","options":[["列 10 家好店","清单适合自己挑店的人。试着让住客从中选两家，观察他们还要回地图软件查几次。"],["画 1 条路线","从最晚到站时间往回算。把「最晚几点离店」和「赶时间怎么抄近路」写进样张，看住客还会问什么。"]],"body":["借用英国政府服务设计手册的原型测试方法，先拿纸画两个版本，请人用同一个出发时间排路线。手绘就能试出方向和时间有没有说清，用不着先印一整盒。","使用者和付款人各有一笔账。住客想少绕路，民宿也许更在意前台能少解释几遍。若店主愿意试放，约好一周后核对取卡数、重复问路次数，再谈一套卡和后续更新怎么收费。"],"task":"从附近一家店走到车站，记下两个最容易走错的路口。画一张只标这两处的草图，请朋友指出从哪儿转弯。","link":["idea",8,"看民宿散步卡怎么报价"],"source":["英国政府 · 制作和测试原型","https://www.gov.uk/service-manual/design/making-prototypes"]},{"id":"second-order","tag":"决策练习","title":"三家店又来拿材料，都算复购吗？","lead":"假设你预测 7 天内有 3 家手作店复购纸艺材料包。到第 7 天，一家付了全款，一家领了免费样品，一家付了款又全额退款。你给自己记几家？","options":[["记 1 家","你把留下来的付费订单当作复购。还要补一句，若第 8 天才退款，这一笔怎么算？"],["记 3 家","三家都回来过，说明有再次接触。若要据此决定是否继续投入，再单列实际留下付款的店数。"]],"body":["一次预测只能回答一个清楚的问题。要判断付费意愿，可以只数这 7 天里再次付款、并且截至第 7 天结束没有全额退款的不同门店。按这个口径，例子中有 1 家。","Metaculus 的出题指南建议事先想好边界情况。若同一店分两次补货，仍只算一家。若订单记录丢失，应该标成无法核实。规则写在结果出现之前，复盘时就少了一次给自己改分的机会。"],"task":"给手头一个想法写下截止时刻、核对凭据和一个容易扯皮的例外。再问自己，什么结果会让我停下来？","link":["essay",27,"写一张预测判定单"],"source":["Metaculus · 预测题设计","https://www.metaculus.com/question-writing/"]}];
 const businessRules={"exclude":"招聘|直招|招募|招人|求职|兼职|实习|全职|全日制|小时工|临时工|日结|入职|工作岗位|职位|应聘|投递|简历|面试|招一|诚聘|雇员|坐班|倒班|到岗|考勤|驻场|值班|轮班|排班|打卡|出勤|底薪|提成|薪酬|薪资|工资|薪水|年薪|月薪|周薪|日薪|时薪|按小时|按天|每小时|每天|包月|劳务派遣|助理|专员|客服|标注|打字员|录入员|日付|学徒|雇佣|代发|代收|代充|返利|跑分|刷单|垫资|押金|保证金|包赚|赌博|加密货币|币圈|博彩|刷量|挂机|佣金|拉新|问卷|接码|日赚|人头费|每人|合伙人|招代理|hiring|recruit|staffing|assistant|internship|full[ -]?time|part[ -]?time|employee|salary|hourly|per hour|[元￥¥$]/(日|天|时|小时|周|月|年)|[0-9]+[kK](/月|[-–~至][0-9])","deliver":"短视频|剪辑|视频制作|成片|产品图|海报|包装|宣传册|画册|插画|图标|原画|贴纸|摆件|封面|矢量|配音|字幕|翻译|译稿|图文|图稿|样品|成品|样册|脚本|文案|短剧|剧本|手册|文创|商标|品牌设计|网页设计|平面设计|界面设计|店铺装修|设计稿|模板|课件|小程序|配件|礼品|招牌|定制|印刷|供货|批发|采购清单|报价表|logo|PPT|illustration|packaging|video editing","priced":"^(预算[0-9][0-9,.–—~～至-]*元|￥?[0-9][0-9,.–—~～至-]*[kK万]?元?/(套|张|件|篇|条|页|幅|份|个|期|千字))$","request":"采购|求购|定制|询价|征集|招标|急需|求报价|按套|按件|整包|外包项目|项目外包|批量订|供货|供应商"};
 const ideas=[{"id":"local-1","group":"local","name":"换季衣柜分区贴套装","model":"定制套装","offer":"一柜分区图、12 枚可移标签和一张换季卡","buyer":"没时间换季的双职工家庭","need":"薄厚衣服混在一起，早晨总得翻半天。","channel":"在获准发帖的邻里群展示自家衣柜前后对照，接同小区预订。","tools":"已有手机、卷尺和排版工具，沿用家中收纳盒。可移标签 3–8 元，印图和卡片 2–4 元，同小区自取。","budget":[5,12],"hours":[3,5],"place":"线下","steps":["用自家衣柜做样板，先问邻居最难找到哪类衣物，请对方只画柜子轮廓。","按常穿、换季、待定分区，确认尺寸后印标签，附一张下季调换顺序卡。","当面试贴一枚，确认取放方便再交全套。问清另一柜是否需要同款标签。"],"pitch":"您最常找不到哪类衣服？给我柜子的尺寸就能先看分区草图。标签带回去贴，下季照卡片调换就行。","charge":"按柜卖一套，交样核对尺寸后收款。第二柜另算，日后可单买替换贴。","priceTest":"试算每套 68 元，第二柜加 38 元。先让五户选单柜或双柜，再按订单印贴纸。","example":[68,8,1.5,0.5],"asset":"复用自绘柜型和分类图标。只记录尺寸与分类，交付后删掉客户草图。","risk":"请先在不显眼处试贴，贵重饰面改用挂牌。不上门翻衣、不代扔，也不要求发室内照片。","stop":"7 天内给 5 户看过样套，没人愿为一柜下单，就暂停印制。","tags":["家政服务","整理收纳","社区服务","家居消费","生活服务"],"ref":["北京东城公布整理收纳岗位及工作内容","https://www.bjdch.gov.cn/zwgk/zdlygk/wgjyzdly/qyzp/202604/t20260430_4630118.html"]},{"id":"local-2","group":"local","name":"长辈手机大字卡组","model":"按套印制","offer":"同一机型 4 张大字步骤卡和可重印电子版","buyer":"想教父母用手机却常年在外的子女","need":"视频教过一遍，长辈换个页面又找不到按钮。","channel":"向熟人家庭展示一张免费样卡，在社区允许展示的区域收集预订。","tools":"已有手机和排版工具，同小区自取。厚纸 1–3 元，打印 1–5 元。","budget":[2,8],"hours":[3,4],"place":"线下","steps":["用自己的手机演示调大字体，请一位子女选定同版本手机上常用的四个普通功能。","用大字和箭头标出每一步，在样卡注明系统版本，请长辈同意后试用。","按长辈意见改一次，交纸卡和电子版。下次系统改版可换单张。"],"pitch":"先给您一张调大字体的样卡。家里长辈看得清、能照着做，再挑另外三项。附近有免费课也可先去试。","charge":"按一套四张收款，试读确认后交印件和电子稿。新功能和系统改版按补充包卖。","priceTest":"试算四张 49 元，另加两张 16 元。让子女勾选具体功能，收到确认再印。","example":[49,4,1,1],"asset":"按系统版本存自绘示意图和排版，不截取真实账号画面。只发该家庭使用的版本。","risk":"只选调字体、看天气等普通功能。由长辈自己操作，不碰支付、验证码、账号或远程控制。","stop":"7 天内向 5 位子女试发样卡，没人愿为定制版下单，就停印。","tags":["银发经济","适老化","智慧助老","数字素养","社区养老"],"ref":["武汉市政府介绍蔡甸老年智能手机公益课堂","https://www.wuhan.gov.cn/whyw/gqdt/202609/t20260910_2845847.shtml"]},{"id":"local-3","group":"local","name":"假期绿植交接签","model":"预订套件","offer":"3 枚盆签、一张三天交接表和一份异常记录卡","buyer":"出游前请邻居轮流照看绿植的家庭","need":"几个人轮流照看，常记不清哪盆已经浇过水，也容易弄混各盆的习惯。","channel":"在邻里园艺群获准后征集假期互助家庭，展示自家阳台的样套。","tools":"已有手机和粗笔，按单备料。三枚盆签 2–6 元，交接卡和记录卡 1–2 元，同小区自取。","budget":[3,8],"hours":[3,5],"place":"线下","steps":["拿三盆普通绿植做样签，找准备请邻居帮忙的家庭，核对盆数与摆放条件。","让主人写明自己用过的养护习惯，按盆号排出三天交接表，留异常勾选栏。","请主人对照盆签核对一次，确认后带走。下次旅行可单买空白记录卡。"],"pitch":"出门请邻居帮忙时，哪盆最容易被浇两遍？三枚盆签配一张交接表，照看的人勾一下，下一位就知道了。","charge":"收的是三盆标记套件费用，核对实物后付款。多盆加购，记录卡可单补。","priceTest":"试算三盆套装 39 元，六盆套装 59 元。先收预订，比较有几户愿买成套标记。","example":[39,5,1,1],"asset":"按光照位置和确认栏复用空白卡版。只写编号，不打印住址、联系方式或出行日期。","risk":"约定只做标记和记录，不托管、不收钥匙。养护方式由主人确认，临时异常请照看人直接联系主人。","stop":"7 天内问过 5 户假期互助家庭，没人愿付费买套件就不再备料。","tags":["社区服务","花卉园艺","家庭园艺","绿植养护","假日消费"],"ref":["上海长宁北新泾社区的植物寄养实践","https://www.shcn.gov.cn/col7583/20250211/1278140.html"]},{"id":"local-4","group":"local","name":"人宠四季纪念卡","model":"主题套系","offer":"5 张散步合照、手机壁纸和当季纪念卡各 1 张","buyer":"平时独自遛狗的成年宠物主人","need":"相册里全是狗，自己牵着它散步的照片却很少。","channel":"在获准发帖的养宠群展示自家或有展示授权的样卡，只开放可步行到达的预约点。","tools":"自有能连拍的手机和离线修图工具。只在步行可达且允许拍摄的场地接单，新增支出 0 元。","budget":[0,0],"hours":[3,5],"place":"线下","steps":["选一处允许拍摄的步道，用有授权的示例展示当季主题，确认犬只状态再接预约。","主人全程牵绳，保持距离抓拍 20 分钟，现场挑五张，核对宠物名和日期。","私发五张成片、壁纸和当季电子卡。由主人选是否再订生日版或下季同地点拍摄。"],"pitch":"您牵着它照常散步，我把你们一起走路的样子做成当季纪念卡。下次来同一个地方，还能拼成四季对照。","charge":"按单季套系收费，私发小样确认后收款交图。生日版或下季新拍单独下单。","priceTest":"试算单季 69 元，另加独立生日版 19 元。用两张样卡看哪种有人预约，不预收全年费。","example":[69,0,1.5,0.5],"asset":"复用自制四季边框、取景表和宠物名版式。客户照片只用于本单，按约删除。","risk":"先核实场地允许商业拍摄。避开路人，不碰犬、不投喂、不用闪光灯，出现应激立即停拍。","stop":"7 天内给 5 位有意向的主人看样卡，没人愿付费预约就不添置镜头。","tags":["宠物经济","宠物服务","宠物摄影","宠物友好","摄影服务","宠物","毛孩子","它经济"],"ref":["上海宝山萌宠游园会征集宠物实拍作品","https://www.shanghai.gov.cn/nw17239/20261105/f717b71cf8b04814a8214791525e0450.html"]},{"id":"reuse-1","group":"reuse","name":"搬家闲置上架工具包","model":"电子模板","offer":"5 个拍摄角度示例、3 张可填商品卡和一页瑕疵检查表","buyer":"搬家前想转手小件家居用品的人","need":"嫌逐件拍细节、量尺寸、回答成色问题太费时间。","channel":"经同意在社区搬家群展示自家旧物的成色卡，提供一张预览。","tools":"已有手机、卷尺和免费排版工具，用自家旧物示范，交电子文件，新增支出 0 元。","budget":[0,0],"hours":[3,5],"place":"线上","steps":["用自家收纳架示范正面、背面、尺寸、接口和磨损五个机位，向正搬家的熟人试发一页。","把尺寸、使用年限、缺件和瑕疵做成可填栏，买家用自己的手机试填一个物品。","核对描述能否复制到发布页，交空白套件。按需求另出厨具、灯具等分类补充页。"],"pitch":"您自己定价上架。这张卡会提示拍哪几面、哪些磕碰要写明，填好就能复制描述，下一箱也能用。","charge":"通用版按家庭收一次，确认预览和文件格式后收款交副本。细分类目或专属样卡另购。","priceTest":"试算通用包 29 元，定制一张家居示范卡加 20 元。先问哪款愿付费，再做增购。","example":[29,0,1.5,0.5],"asset":"复用自拍机位图和自写字段。每位买家拿空白副本，自己的票据、实物照片只保存在自己手机里。","risk":"不修掉瑕疵，不代登账号、不经手货款、不保证售出。示范图提醒遮住地址、票据和个人标识。","stop":"7 天内让 5 位清闲置的人试填样卡，若没人愿付费买整套，就暂停新增分类。","tags":["二手交易","闲置交易","循环经济","二手电商","商品摄影","二手商品","闲置物品"],"ref":["江苏检察网刊载二手交易货不对板案例","https://www.jsjc.gov.cn/yaowen/202602/t20260225_1310296.shtml"]},{"id":"reuse-2","group":"reuse","name":"家庭老照片年代册","model":"定制纪念册","offer":"20 张电子照片、一份年代索引和 6 页可打印家庭小册","buyer":"想为父母留一份电子相册的家庭","need":"老照片只有一套，家人想分享又担心送出去会丢。","channel":"请熟人转介绍想为长辈做纪念册的家庭，用自己有权展示的照片做样页。","tools":"自有手机、支架及离线裁图工具。无酸隔纸 3–8 元，往返交通 0–12 元。","budget":[3,20],"hours":[5,7],"place":"线下","steps":["用自家相册演示翻拍效果，确定一本的照片数量，先当面试拍一张。","关云同步，当面翻拍、裁边并按家人确认的年份编号，用四张一页的方式排五页，另加封面。","本地交齐电子原图、索引和小册，确认备份后清理副本。家人可按另一年代续订。"],"pitch":"原照留在您手里。我们把二十张照片按年代排成一本小册，家里人能自己打印，想找原图也有编号。","charge":"每 20 张成一册，核对小样和年份后收款交电子文件。续册和不同封面另计，印刷由家庭自行安排。","priceTest":"试算一本电子册 159 元，加一版纪念日封面 29 元。先让家庭挑封面和版本，再约到场。","example":[159,9,3,1],"asset":"复用自绘时间轴、版式和编号规则。客户照片不进样本库，关闭云同步，验收后清理工作副本和最近删除。","risk":"只收有权使用的普通家庭照，拒绝证件和私密照片，不撕粘连原片。无法确认的年份留空。","stop":"7 天内给 5 户看过样册，没人接受手机翻拍效果和总价，就暂停，不买扫描仪。","tags":["家庭影像","照片数字化","老照片","影像服务","数字化服务"],"ref":["北京房山档案馆老照片数字化公益体验","https://www.bjfsh.gov.cn/zhxw/fsdt/202606/t20260605_40114418.shtml"]},{"id":"reuse-3","group":"reuse","name":"旧衬衫纪念抽绳袋","model":"来料定制","offer":"一只约 15×20 厘米抽绳袋、一张保留花纹的裁剪示意图","buyer":"想保留旧衣图案的手作爱好者","need":"衣服穿不下了，舍不得丢掉喜欢的花纹。","channel":"在允许展示作品的手作群上架两种取花位置的自制样袋，只约同小区交接。","tools":"已会基础缝纫，自有针线、布剪和尺子。同小区交接，抽绳 2–5 元，衬布 3–10 元。","budget":[5,15],"hours":[4,6],"place":"线下","steps":["用自己的棉衬衫做样，约一位想保留花纹的顾客，先让对方选保留口袋还是印花的位置。","摆纸样拍给物主，收到书面确认后再裁切。按固定袋型缝好，试拉抽绳。","交袋和示意图，归还余料。若布料足够，顾客可另订同款小袋。"],"pitch":"您最想保留的是胸前口袋还是一块花纹？我把两种裁法摆给您看，确认后再下剪。","charge":"每只按固定尺寸报价，含辅料，验收缝边和抽绳后收款。小号配套袋另计。","priceTest":"试算单袋 69 元，有足量余布时配套小袋加 29 元。按顾客选择先核材料再裁。","example":[69,9,2,1],"asset":"复用自己画的袋型纸样和缝制顺序。只用本单来料，不翻印花纹，未经同意不公开纪念图案。","risk":"裁剪不可逆，保留确认记录。只收洗净的普通棉布，拒收贵重或唯一纪念衣物，不做儿童用品或承重包。","stop":"7 天内给 5 位有旧衣的顾客看过样品，没人愿按尺寸和价格下单，就停买辅料。","tags":["旧衣改造","废旧纺织品","循环利用","手工制作","绿色消费"],"ref":["深圳龙华上芬社区的旧衣改包实践","https://www.szlhq.gov.cn/lhmzjdb/gkmlpt/content/12/12917/post_12917520.html"]},{"id":"reuse-4","group":"reuse","name":"搬家书箱索引表","model":"数字工具","offer":"一张可筛选藏书表、重复提示和一页可打印箱签","buyer":"要搬家或腾书架的藏书家庭","need":"成套书散在不同箱子里，分不清哪些重复、哪些值得留下。","channel":"获准后在读书群发五本虚构藏书的试填页，找近期搬家或腾书架的人。","tools":"已有电脑和免费表格软件，客户自行录入，交电子文件，新增支出 0 元。","budget":[0,0],"hours":[3,5],"place":"线上","steps":["用自家五本书示范同名异版和缺册，找一位准备打包的人试填。","设计书名、版次、册号、箱号和去向栏，按书名与版次标疑似重复，做可打印箱签。","让买家按箱号找回一本书，交可复制空表和说明。另可选购按房间区分的箱签版。"],"pitch":"您自己填五本书试试。想找哪一册，筛一下就能看见箱号，也能把重复书单列出来。","charge":"按家庭卖一份可重复使用的模板，试填确认后收款交可编辑版。专属箱签另计。","priceTest":"试算家庭版 39 元，定制一页分类箱签加 15 元。记录试填后有几户愿意买正式版。","example":[39,0,1.5,0.5],"asset":"复用自己编写的表格公式和箱号规则。只用虚构书目演示，家庭藏书和去向记录留在客户本地。","risk":"同名不等于同版，疑似重复须由物主复核。箱签只印箱号，不代售、不估价，不承诺有人回收。","stop":"7 天内请 5 位书友试填，若都只想找上门回收就停止扩充模板。","tags":["旧书回收","二手书","旧书流通","全民阅读","图书零售"],"ref":["上海徐汇介绍书店定期开展旧书收购","https://www.xuhui.gov.cn/xwzx_zwxx/20260303/570205.html"]},{"id":"trip-1","group":"trip","name":"民宿一小时散步卡","model":"单店授权","offer":"1 条实走环线、3 个停靠点、手机长图和前台打印稿","buyer":"常被住客问附近去哪逛的民宿店主","need":"住客退房前只剩一小时，网上攻略太长，前台反复解释也费时间。","channel":"走访同一街区的独立民宿，带一张自绘街区样卡，让前台指出最常被问的地点。","tools":"自有手机和排版工具。实走路线的往返交通 0–16 元，样张打印 2–4 元。","budget":[2,20],"hours":[4,7],"place":"线下","steps":["选一条步行可达的街区路线，问前台住客最常打听的三个地点。","从店门口实走一圈，记录步行用时、休息处和提前返回走法，附开放信息来源和核对日。","让前台核对起点和折返点，交两种尺寸。换季前向已同意联系的店主询问更新需求。"],"pitch":"客人只剩一小时时，前台能直接发一张从您门口出发的散步图。手机看、店内印都有，换季可以单独更新。","charge":"一店一条路线，前台核对小样后收款，交手机图和打印稿，允许本店发给住客。分店版、换季复核另计。","priceTest":"试算一店一线 129 元，下季复核并换版 49 元。先问是否愿买单线，再问是否愿续更新。","example":[129,10,2,1],"asset":"复用自己核过的公共路段说明和版式。每店单独验证起点，专属店标不共用，不复制地图截图。","risk":"只用公开信息和原创示意图，避开施工路段，注明时间为实测参考，出发前提醒核对现场情况。不带团、不代订。","stop":"7 天内让 5 家民宿看过样卡，若没有一家愿订单店版，就停止新增踩点。","tags":["城市漫步","文旅消费","民宿","城市微旅行","住宿业","自驾游","游客"],"ref":["北京文旅局发布多条城市微旅行路线","https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202604/t20260429_4622306.html"]},{"id":"trip-2","group":"trip","name":"旅行视频明信片","model":"定制影像包","offer":"30 秒竖屏影像、同款电子封面和一页下次出行拍摄卡","buyer":"旅行回来积了很多片段的成年游客","need":"想把旅行发给亲友看，零碎素材太多，一直没动手。","channel":"在允许分享作品的旅行社群发布自己的城市样片，让刚旅行回来的人选主题。","tools":"已有能离线剪辑的电脑和可商用的免费软件，使用客户授权素材和原声，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"线上","steps":["用自家旅行片段做一版城市明信片，让客户选定主题、地名和纪念日期。","客户挑最多 12 段且合计不超 5 分钟的自有素材，依模板编排，保留有权使用的原声。","发预览，集中改一次，交短片、封面和拍摄卡。下趟旅行可订同款续集。"],"pitch":"把十二段喜欢的风景做成半分钟视频明信片，另送同款封面和下次拍摄清单。同行者想换片头也可以单订。","charge":"按一座城市一套收费，预览确认后付款交高清文件。同行版片头和下一座城市分别计费。","priceTest":"试算一座城市 99 元，同行者专属片头另加 25 元。先确认多少人愿为第二版付费。","example":[99,0,2,1],"asset":"自制路线字幕、封面版式和镜头顺序表，按城市换色。只复用空项目，客户的片段和声音交付后按约删除。","risk":"只收有权使用的片段，避开未授权人脸、音乐和实时住址。私密传输，未经同意不用作展示。","stop":"7 天内给 5 位游客看过样片，没人愿按限定素材量买一套，就不再制作新主题。","tags":["旅行影像","旅游消费","旅拍","短视频制作","视频剪辑","旅游业","旅行消费"],"ref":["营口市政府公布风景短视频征集及素材授权要求","https://www.yingkou.gov.cn/govxxgk/ykszf/2026-10-30/fd089f21-ff96-4a3b-879b-fa0ef25644ae.html"]},{"id":"trip-3","group":"trip","name":"市集可换价签套版","model":"可印模板","offer":"一页可裁的 10 张价签、整摊价目表和空白替换页","buyer":"周末摆摊的手作摊主","need":"顾客一多就没空反复报价格，临时换品也来不及重新排版。","channel":"在本地市集允许展示作品的摊主群发一页可试印样张，接下场开市前的订单。","tools":"已有电脑和可商用字体，摊主自行打印，线上交电子稿，新增支出 0 元。","budget":[0,0],"hours":[3,5],"place":"线上","steps":["用虚拟品名做一页样张，问摊主哪些商品经常换价。","按十款商品预留品名、规格、单位和价格位置，做成 A4 裁切版和整摊表。","请买家试印一页，确认后交可编辑模板。按季节推出不同配色供另购。"],"pitch":"您下次换品只要改品名和价格，一张纸就能裁出十张价签，还能印整摊价目表。","charge":"按单摊授权卖一套，试印确认后收款交源文件，允许自用重印。节日配色、加店标另计。","priceTest":"试算基础版 59 元，带摊位标识的专属版 89 元。先问五位摊主会选哪套，再做付费版。","example":[59,0,1,1],"asset":"复用自制裁切线和品名版式，提供通用占位图。店标只放单店版，字体须允许相应用途。","risk":"提醒摊主核对规格、金额和单位，先试印再批量印。只用授权图案，不代写虚假折扣或功效。","stop":"7 天内给 5 位摊主试印样稿，没人愿买整套文件，就不扩充主题。","tags":["文创市集","市集经济","手工艺品","非遗文创","创意设计","文创","市集"],"ref":["怀化市政府报道非遗手作集市的展销场景","https://www.huaihua.gov.cn/huaihua/c101115/202612/777d328a080e4e5d96c3c0d68df8d0af.shtml"]},{"id":"trip-4","group":"trip","name":"纸艺体验课开课包","model":"单场套件","offer":"一套原创纸艺样品、20 份用量表、分桌卡和补料清单","buyer":"周末开体验课的手作店主","need":"一场十几人，开课才发现个别桌缺纸片或贴纸，老师得中途补发。","channel":"找已排期的手作店或书店，带一个自制纸艺样品和一页用量表谈单场试用。","tools":"已有手机和排版工具。样品用纸及试印 2–6 元，往返交通 0–14 元。正式活动材料由店主按需采购。","budget":[2,20],"hours":[4,6],"place":"线下","steps":["用自己设计的折纸书签做样品，问店主下一场人数和分桌方式。","试做一份，按 20 人算出材料用量和备用量，配可打印分桌卡、步骤图与补料表。","请店主按图试做一份，再交印刷文件和样品。复开可续购场次或换主题。"],"pitch":"您打算开几桌？我有一套折纸书签课，二十份要备多少、每桌拿什么、缺料怎么补都写好了，您按表备料即可。","charge":"按单场使用权收费，样品和用量验收后收款交文件。店主自己备料，复开或换主题另计。","priceTest":"试算单场 99 元，同一主题三场授权 199 元。先验证单场有人买，再做多场版。","example":[99,10,2,1],"asset":"复用自绘纸样、人数换算表和分桌规则。用原创图案，店标留在本单，单场版不含转售权。","risk":"只做普通纸艺，不配刀具、热熔胶或化学品。约好人数、授权场次和安全安排，店方负责现场教学和看护。","stop":"7 天内向 5 家有排期的店展示样品，没有一家愿购单场版，就不买整批材料。","tags":["手作体验","亲子活动","文旅活动","研学旅行","文化创意","研学","手作"],"ref":["广州荔湾区介绍亲子手作活动的材料与现场安排","https://www.lw.gov.cn/zzzs/jddt/content/post_10692178.html"]},{"id":"shop-1","group":"shop","name":"饰品店上新拍摄包","model":"单店套装","offer":"三款共 9 张商品图、一张布光图和一页后续自拍卡","buyer":"准备上新的手作饰品店主","need":"顾客看不清耳饰大小和背扣，店主每次都要另拍细节图。","channel":"带自家饰品的样图去本地市集，找准备上新的小店，先展示正反面对照。","tools":"已有手机和窗边自然光，白卡纸 3～10 元，往返交通 0～20 元。","budget":[3,30],"hours":[4,6],"place":"线下","steps":["问摊主哪款最常被追问尺寸，用自有样图演示三张照片能说明什么。","店主摆放，按同一机位拍三款，每款正面、背面和带尺对照各一张，画下布光位置。","确认实物颜色后，交图片和自拍卡。店主按卡补拍，新系列可另订背景版。"],"pitch":"您的新品能不能自己拍出同样的角度？我交九张成片，也把手机放哪、光从哪来画在一张卡上。","charge":"按三款套装计费，店主确认缩略图后收款交原图及拍摄卡。系列海报和新背景包另计。","priceTest":"试算三款一套 138 元，另加一张同款系列海报 39 元。先让店主选择是否增购。","example":[138,15,2,1],"asset":"复用自己绘制的布光图、机位表和构图网格。各家商品图与店标分开保存，不将未上市产品做样片。","risk":"饰品容易划伤或偏色。让店主摆放，现场比对实物，保留原色和瑕疵。事先确认图片可用范围。","stop":"7 天内给 6 位摊主看过样套，仍无人付费预订，就不添拍摄道具。","tags":["首饰","珠宝","电商","摄影","手作","饰品"],"ref":["Shopify 中国的商品摄影布景指南","https://www.shopify.com/zh/blog/12206313-the-ultimate-diy-guide-to-beautiful-product-photography"]},{"id":"shop-2","group":"shop","name":"服饰上新自检表","model":"数字工具","offer":"20 行规格录入页、重复货号提醒、缺图清单和导入示例","buyer":"同款有多种尺码和颜色的服饰卖家","need":"规格、库存和图片分散在几个文件里，批量上架时容易把同款不同色的货号弄混。","channel":"在允许展示工具的服饰商家群送两行样表，邀请近期上新的人拿虚构数据试填。","tools":"已有电脑、网络和免费表格软件，用虚构数据及店主空表适配，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"线上","steps":["用一款两色三码做演示，把颜色、尺码和图片编号拆开，展示缺图与重号提醒。","对照店主空表做一份 20 行可复制模板，不接触库存后台，先让店主试填两个新品。","试填无误后交空表、示例和使用说明。平台格式变化时可另买对应改版。"],"pitch":"下次上新，您自己填好颜色尺码，重复货号和缺图的行就会标出来。先试两行看合不合您的格式。","charge":"按一店一套模板收款，店主验证两行后交可编辑版，店内可重复使用。第二平台或新版格式另计。","priceTest":"试算单店基础版 128 元，增加第二种导入格式 49 元。记录哪种格式会带来付费增购。","example":[128,0,2,1],"asset":"复用自行设计的字段映射、查重公式和示例库存。只对接店主提供的空表，不传播平台模板或真实进货数据。","risk":"导入可能覆盖旧库存。提醒店主先备份、拿新品测试，核对前导零，不代登账号或代导入。","stop":"7 天内让 5 位正在上新的卖家试填，没人愿为正式版付款就停止拓展格式。","tags":["服装","服饰","纺织","跨境电商","服装零售"],"ref":["有赞帮助中心的商品批量导入说明","https://help.youzan.com/displaylist/detail_4_4-1-15306"]},{"id":"shop-3","group":"shop","name":"快餐店双版套餐菜单","model":"商家印刷包","offer":"8 个套餐、一页桌面打印稿、一张手机图和改价底稿","buyer":"近期换过套餐的快餐店老板","need":"主食、加料和升级选项挤在一起，顾客容易把加价项当成套餐标配。","channel":"避开饭点，向附近刚换套餐的快餐店展示一张虚构的标配与加价对照样张。","tools":"已有电脑、免费排版软件，试印一页 1～5 元，往返交通 0～15 元。","budget":[1,20],"hours":[4,6],"place":"线下","steps":["问店主哪套最容易被点错，用样张示意主食、加料和升级项三栏。","把店主核定的八个套餐排入两种尺寸，保留可编辑价格栏，让店员照着试点两单。","店主核价后交打印稿、手机图和改价底稿。换季可另订节日版或新品页。"],"pitch":"顾客最常追问哪道菜得另外加钱？我做一张柜台能印、手机能看的双版菜单，以后改价格您自己就能换。","charge":"按一店一套出售，试印签样后收款交电子文件。批量印刷由店主安排，加料立牌或新品页另计。","priceTest":"试算一套 108 元，另配一张柜台加料立牌稿 29 元。请店主按真实使用位置选版本。","example":[108,8,2,1],"asset":"复用原创分栏版式、价格校对表和试点流程。每店单独配色，不跨店使用菜品照、商标和原稿。","risk":"价格和配料抄错会引发纠纷。请店主逐项书面核对，注明版本日期，上架和印刷前再复核。","stop":"7 天内走访 5 家改过套餐的店，没人愿买双版套装就暂停跑店。","tags":["餐饮","外卖","快餐","本地生活","餐饮服务","餐馆"],"ref":["美团外卖的商品信息发布规范","https://i.waimai.meituan.com/c/rules/%E7%BE%8E%E5%9B%A2%E5%A4%96%E5%8D%96%E5%B9%B3%E5%8F%B0%E4%BF%A1%E6%81%AF%E5%8F%91%E5%B8%83%E7%AE%A1%E7%90%86%E8%A7%84%E8%8C%83.html"]},{"id":"shop-4","group":"shop","name":"花店节日接单话术包","model":"店用模板","offer":"10 组快捷回复、节日截止时间表和人工确认清单","buyer":"独自打理网店和自提点的花店店主","need":"打包时反复回复自提、改时间和包装问题，容易漏掉截止时间。","channel":"在允许展示工具的花艺交流区发布一张虚构自提示例，邀请独立花店试用。","tools":"已有手机、网络和免费文档工具，新增支出 0 元。","budget":[0,0],"hours":[3,5],"place":"均可","steps":["向花店问最近最常重复回复的三个问题，展示一条可替换日期的样例。","把店主核定的规则填进十组模板，标明截止日和需要店主决定的情况。","请店主模拟两次咨询，收款后交可复制文件。下个节日前可预售当季场景包。"],"pitch":"包装花束时，您要反复说明几次最晚自提时间？我把十种常见问题做成一套，您节前换一下日期就能用。","charge":"按一店一套，试用核准后收款交文档和日期表。常用版可反复改，节日扩展包另购。","priceTest":"试算单店基础包 88 元，节日前新增五组当季问答 29 元。让店主先挑最常用的三种场景。","example":[88,0,1,1],"asset":"复用自写的自提、改期和包装场景，店规用可替换字段。只收公开规则，不留客户聊天与电话。","risk":"过期回复可能误导顾客。标明有效期，争议和退款须由店主亲自判断，不代收款、不接触账号。","stop":"7 天内问过 5 位花店主，没人愿买正式版，就不再做节日扩展。","tags":["鲜花","花卉","电商","客服","即时零售"],"ref":["有赞帮助中心的客服快捷回复教程","https://help.youzan.com/displaylist/detail_13_13-2-40742"]},{"id":"desk-1","group":"desk","name":"进货清单防重表","model":"数字工具","offer":"300 行导入区、疑似重复提示、原行号对照和测试样表","buyer":"要合并多份进货清单的文具店采购员","need":"几份表里同一个货号有时带空格，有时少了前导零，直接删除重名行又会误伤不同规格。","channel":"在文具采购同行群获准后发十行试用版，用同名不同规格演示误删风险。","tools":"已有电脑和免费表格软件，用虚构数据搭建，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"线上","steps":["用虚构的十行数据演示空格、前导零和同名异规格，找到愿意试用的采购员。","约定货号与规格的匹配规则，做能保留原始行号的提示表，把模糊项单列。","请买家核对五组测试结果，交正式空表和使用说明。新增供应商可另买格式适配。"],"pitch":"您把进货表粘贴进来，就能看到哪些行疑似重复和原始行号。原表一行不删，下一批货还能接着用。","charge":"按单店授权收款，测试确认后交 300 行可重复使用的表。不同格式或扩容另购。","priceTest":"试算单店版 108 元，第二套供应商格式加 39 元。先请采购员用新旧两份表测试再决定。","example":[108,0,2,1],"asset":"复用自己写的查重公式和虚构货号。真实表格留在采购方本地，排查问题只收脱敏样例。","risk":"同款分批进货可能都是有效记录。只提示疑点，不自动删行。使用副本验证货号和数量，再由采购员决定。","stop":"7 天内展示给 5 位采购员，没人愿为完整工具付费就停止增加规则。","tags":["文具","办公用品","批发市场","进货","供应链管理"],"ref":["微软支持的 Excel 重复项检查指南","https://support.microsoft.com/zh-cn/excel/find-and-remove-duplicates"]},{"id":"desk-2","group":"desk","name":"手作课投屏母版包","model":"课件模板","offer":"标题、材料、步骤三种母版，12 页示例和打印版","buyer":"每月开新课的手工课老师","need":"多次拼接的课件字号和图片大小不一，投屏时后排看不清步骤。","channel":"用自己拍的手作步骤做一页前后对照，找公开招收新班的工作室谈授权。","tools":"已有电脑、免费演示软件和可商用字体，新增支出 0 元。","budget":[0,0],"hours":[5,7],"place":"线上","steps":["问老师后排最难看清哪一步，拿自制示例在其常用投屏尺寸下试排。","做三种可替换图片和文字的母版，配十二页示例，标出字号与放图范围。","请老师现场替换一页并试播，交可编辑母版和 PDF。新课程可另购不同主题。"],"pitch":"您下次开新课，换照片和步骤就能复用这套课件。可以先在教室试投一页，看后排能不能读清。","charge":"按单师或工作室授权出售，试播确认后收款交母版和示例。新主题和额外使用人数另计。","priceTest":"试算单师版 158 元，同一家工作室三位老师共用版 238 元。试播后看有多少人需要共用。","example":[158,0,3,1],"asset":"复用原创版式和有权分发的样图。老师的教案、图案和学员照片不进入通用包，不打包转售字体。","risk":"换设备可能丢字体或跑版。提前确认软件版本和素材许可，提供 PDF 备用，教学内容由老师自行核对。","stop":"7 天内联系 5 家有新课的工作室，没人愿买母版包，就暂停增加主题。","tags":["手工课","职业教育","手工艺","艺术教育","文创"],"ref":["微软支持的幻灯片母版说明","https://support.microsoft.com/zh-cn/powerpoint/training/customize-a-slide-master"]},{"id":"desk-3","group":"desk","name":"门店培训手册模板","model":"单店授权","offer":"两级可更新目录、开闭店示例、改版记录和 PDF 导出说明","buyer":"培训新人的连锁门店负责人","need":"旧手册越改越长，目录页码对不上，员工找不到开店和闭店流程。","channel":"通过门店培训负责人转介绍，用虚构流程演示点目录查找与新增章节。","tools":"已有电脑和免费文字处理软件，用虚构开闭店流程示范，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"线上","steps":["做一份虚构门店手册，演示怎样用目录找到闭店步骤，再插入一页更新目录。","按门店惯用软件做两级标题、开闭店空栏和修订表，导出示例 PDF。","请负责人亲手添加一节并刷新目录，验收后交模板与说明。分店可按需扩展授权。"],"pitch":"您改完流程不用重写页码。先插一页试试，目录能直接更新，店里可以一直拿这套做新人手册。","charge":"按一店授权收费，试用确认后付款交可编辑模板和示例。分店使用、个性化封面另计。","priceTest":"试算一店 118 元，第二家分店加 49 元。先让负责人选单店或多店范围，再做专属封面。","example":[118,0,2,1],"asset":"复用自建标题样式、页码和版本规则。每店保留自己的正文，通用版不含门禁、顾客资料或内部制度。","risk":"目录更新后须检查段落与页码是否匹配。只收脱敏样段，模板不预填真实门锁密码或内部制度。","stop":"7 天内演示给 4 位负责人，没人愿意为可更新模板付费，就停止做分店版。","tags":["连锁经营","连锁门店","连锁店","餐饮","酒店","员工培训"],"ref":["微软支持的 Word 自动目录说明","https://support.microsoft.com/zh-cn/word/training/insert-a-table-of-contents"]},{"id":"desk-4","group":"desk","name":"市集摊主补货看板","model":"数字工具","offer":"200 行周记录、场次与款式汇总、退货列和补货单","buyer":"轮流参加几个市集的摊主","need":"每天记了卖出多少件，但补货前还得手算每个市集哪种款式卖得多。","channel":"获准后在本地市集摊主群发两场虚构销售记录的样表，邀记账摊主试用。","tools":"已有电脑和免费表格软件，使用自制样例数据，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"均可","steps":["先问摊主下一场最难决定带多少的款式，展示两个场次的虚构数据。","搭好日期、场次、款式、件数和退货录入区，自动分组汇总，留手填备货栏。","让摊主新增一行并核对总数，交可复制空表。多摊对照或新分类单独增购。"],"pitch":"场次和款式填进去就能看到各卖了几件，退货另列。每周复制一份，下一场带多少由您决定。","charge":"按一摊一份可复制模板收款，试填确认后交正式版。多摊位对照版和新分类另计。","priceTest":"试算单摊版 98 元，多摊位对照版 148 元。看试填者愿意为哪张对照表付款。","example":[98,0,2,1],"asset":"复用自制分类汇总公式和匿名演示数据。每位摊主独立保存自己的销量，不索取顾客身份或真实流水。","risk":"退货和赠品要分开记录，空值标待补。历史销量无法保证下场需求，别按表格自动下单囤货。","stop":"7 天内找 5 位有记账习惯的摊主试用，没人愿为看板付费就停止加功能。","tags":["文创","市集","手工艺","摆摊","集市","摊主"],"ref":["微软支持的 Excel 分类汇总指南","https://support.microsoft.com/zh-cn/excel/insert-subtotals-in-a-list-of-data-in-a-worksheet"]},{"id":"media-1","group":"media","name":"手工教程字幕检查包","model":"数字工具","offer":"20 个术语对照、数字单位核查表、SRT 样例和自检卡","buyer":"定期发教程的手工博主","need":"自动字幕经常把工具名、尺寸和步骤编号听错，观众照着做容易失误。","channel":"在允许分享工具的创作者社区发布自录教程的字幕对照页，找同类手工博主试用。","tools":"已有电脑、耳机和免费字幕编辑器，使用自录演示片，新增支出 0 元。","budget":[0,0],"hours":[3,5],"place":"线上","steps":["用自录的二十秒教程展示尺寸和工具名的误识别，请手工博主挑最常错的词。","整理二十个术语和常见误写，配数字单位核对表、断句示例与字幕时间点检查卡。","让买家拿自己的短片核对一处错词，确认后交可编辑包。细分工艺词表可另购。"],"pitch":"您每期都要改同几个工具名吗？这套词表能配合字幕编辑器逐项查找，数字和单位也有单独的检查卡。","charge":"按一个创作者一套收费，试用确认后交可编辑文件。新工艺词表和作者专用词表分开卖。","priceTest":"试算基础包 78 元，新增一套专属 10 词对照表 29 元。先看博主会买通用版还是定制版。","example":[78,0,1,1],"asset":"自写通用术语和数字核对表，复用自录样片。作者专用词表不跨客户分享，不上传未发布内容。","risk":"同音词可能含义不同，不建议一键替换。涉及尺寸和安全的步骤必须由作者对听原声后确认。","stop":"7 天内给 6 位手工博主试用，没人愿买完整检查包，就暂停扩展词表。","tags":["短视频","在线教育","知识付费","视频制作","自媒体","数字内容"],"ref":["微软支持的自动字幕编辑与下载说明","https://support.microsoft.com/zh-cn/clipchamp/how-to-use-autocaptions-in-clipchamp"]},{"id":"media-2","group":"media","name":"家居演示竖屏模板包","model":"单店模板","offer":"30 秒演示样片、三段分镜卡、竖屏取景框和空白工程","buyer":"有长版演示片的家居用品商家","need":"把横片直接裁到手机竖屏，手部动作和产品边缘常被切掉。","channel":"用自录的收纳动作展示横片直接裁切与重新取景的区别，联系正上新的家居店。","tools":"已有电脑、手机和免费剪辑软件，演示用自有或获授权素材，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"线上","steps":["用自录样片展示边缘裁切，问店主新款最关键的一步动作和常用剪辑软件。","从五分钟内的授权原片取一个完整动作，配三段分镜、取景边界和三十秒竖屏示范。","让店主换入一段素材试播，确认后交成片和空白工程。新产品类别可加购分镜卡。"],"pitch":"我先用一个动作给您做样片，拍摄位置和字幕边界都留在模板里。下款新品换素材就能继续用。","charge":"按一店一套收款，水印样片与软件兼容性核准后交 MP4 和工程。新动作模板另购。","priceTest":"试算单店套件 128 元，新品增加一种分镜版式 49 元。先让商家选择是否需要第二种演示动作。","example":[128,0,2,1],"asset":"复用自画取景框和操作分镜。通用工程清空商家画面、配乐和品牌标志，不打包未获分发权的插件。","risk":"保留关键限制和安全提示。核实跨平台使用授权，先用手机检查手部、字幕和产品边缘是否被挡。","stop":"7 天内展示给 5 家有横片的店，没有一家愿为整套模板付款就停做扩展。","tags":["家居用品","家居电商","家装","内容电商","视频制作"],"ref":["微软支持的视频画面比例调整指南","https://support.microsoft.com/zh-cn/clipchamp/how-to-change-the-aspect-ratio-of-a-video"]},{"id":"media-3","group":"media","name":"播客主播录音预设包","model":"定制工具包","offer":"一份人声处理预设、20 秒试听对照和一张录前检查卡","buyer":"自己录音的单人播客主播","need":"风扇声和长停顿影响试听，主播希望发布前有人戴耳机完整听一遍。","channel":"在允许分享工具的播客社群发自录降噪对比，邀请录音环境相对固定的主播试听。","tools":"已有电脑、耳机和免费音频编辑器，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"线上","steps":["用自录片段展示风扇底噪处理，问清主播设备、录音环境和软件版本。","由主播提供有权使用的二十秒样音，做轻度降噪参数与前后对照，写清撤销步骤。","让主播在新录的片段上自行套用并试听，交预设和录前检查卡。换设备时可另购适配。"],"pitch":"您每周都在同一个地方录吗？把合适的降噪设置留成一份预设，您下次可以直接试用，也能随时恢复原音。","charge":"按一套设备和一个环境计费，试听确认后收款交预设及参数表。换麦克风或房间另计。","priceTest":"试算一套 118 元，第二个录音环境加 49 元。让主播按实际常用地点选一处或两处。","example":[118,0,2,1],"asset":"复用自己制作的检查卡和参数记录框架。主播声样只在本机试听，按约删除，不克隆声音或跨客户复用。","risk":"降噪太强会失真，保留原音并先试短片段。环境改变需重新试听，严重爆音或多人重叠不接。","stop":"7 天内给 5 位主播演示，没人认可试听效果并愿意付费，就停做其他软件版本。","tags":["播客","音频","有声书","数字出版","网络视听","自媒体"],"ref":["微软支持的录音噪声抑制说明","https://support.microsoft.com/zh-cn/clipchamp/how-to-use-noise-suppression"]},{"id":"media-4","group":"media","name":"书店读书会海报套版","model":"商家印刷包","offer":"群聊、图文封面、店内竖版各一套底稿，另有尺寸表","buyer":"要在多个渠道招募读者的独立书店","need":"同一张海报发到群聊、图文封面和店内竖屏，日期或地址容易被裁掉。","channel":"拿一场虚构读书会做三张样图，向已公布活动日历的独立书店展示。","tools":"已有电脑和免费排版软件，使用自绘或获许可素材，店方自行试印，新增支出 0 元。","budget":[0,0],"hours":[4,6],"place":"均可","steps":["问清书店三个发布位置的尺寸和常换字段，用虚构活动演示替换日期。","制作三套可替换标题、日期、地点的底稿，店内竖版另导出打印样稿。","请店员改成下一场并试放，交可编辑版、预览图和尺寸表。节日主题或分店版可另买。"],"pitch":"下次读书会只换书名和日期，三个尺寸都留好了位置。群里能发，店内也能按样稿印。","charge":"按单店一套，试放确认后付款交三份底稿和打印样稿，书店自行印刷。分店使用和节日版另计。","priceTest":"试算单店三版 108 元，加节日主题配色 29 元。让店员试改一次日期后再选是否买主题。","example":[108,0,2,1],"asset":"复用自绘版式网格和标题边距。只放有权限提供给买家的素材，书店标志独立存放，书封未经许可用占位图。","risk":"核对字体、插画的改编和分发许可。店主复核日期、地址与二维码，先小样试印再批量印。","stop":"7 天内问过 5 家有活动的书店，没人愿意买可编辑版，就不扩展其他尺寸。","tags":["书店","图书","全民阅读","文化活动","读书会","设计服务"],"ref":["微软支持的演示页面尺寸与方向设置","https://support.microsoft.com/zh-cn/powerpoint/change-the-size-of-your-powerpoint-slides"]}];
 const moments=[{"id":"copycat","question":"玩法被抄了，周末这 6 小时怎么花？","scene":"对手抢先上线，画面也更好。你的试玩群只剩 8 个人，其中 3 个却连续两晚约着打。","options":[["打磨最爽的那十秒","短视频可能更抓人。前提是试玩的人玩得开心，只是路过的人还看不出来。"],["陪那三个人打一晚","你能看见他们为什么回来，也可能发现，留住他们的只是彼此的交情。"],["用旧素材试个新玩法","六小时后你会多一个可玩的方向，代价是这批老玩家又要多等一周。"]],"follow":["你翻了两晚的聊天记录。三人中有两人是老朋友，每次先喊组队的却是刚认识的第三个人。","两位老朋友有现成的默契。更值得追问的是，第三个人第一次进队时，哪一刻觉得自己插得上手？"]},{"id":"noodle","question":"面馆天天排队，还该接外卖吗？","scene":"午市一小时最多出六十碗，堂食已卖五十八碗。外卖每碗少赚四元，下午两点后厨房却很闲。","options":[["只在午市后接单","闲着的厨房能多做几笔生意，前提是下午还有人愿意点面。"],["午市也接，给外卖加价","每单能补回一部分差价，但顾客可能转去隔壁那家免配送费的店。"],["只卖出餐快的拌面","同一小时或许能多做几碗。如果最慢的是打包，简化菜品就帮不上忙。"]],"follow":["收银机的记录显示，午市那五十八碗里，有四十五碗都挤在前半小时下单。","按整小时算还空两碗，按半小时算却可能排起长队。外卖单约几点取餐，能改变这笔账。"]},{"id":"ai-hours","question":"AI 省下的两天，谁说了算？","scene":"关卡白盒从三天缩到一天，测试仍要两天。周五就要定下个月的排期，老板还不知道这次提速。","options":[["承诺多做一关","新内容更容易争取资源。若测试已经排满，新关卡只会在队尾等着。"],["拿两天打磨旧关卡","老关卡有机会变得更好。你得先和团队约定，什么变化才算值得。"],["帮测试做一套检查工具","本月少交一个看得见的成果。只有同类问题反复出现，工具才会回本。"]],"follow":["测试组算了算，两天里有半天都在等策划确认某个异常是不是有意设计的。","多交一关也会多交一批疑问。提前写清三种容易误判的情况，可能比加快跑图更省时间。"]},{"id":"court","question":"二十个人反对，球场就得关灯？","scene":"临近球场的二十户联名要求晚八点关灯。群里有三百名球友，议事会却只来了你一个。","options":[["当场谈一个折中时段","今晚就可能谈妥。可如果球友不认你这个代表，明天还得重谈。"],["请每支球队推一位代表","下次开会有人到场，但偶尔来打球的散客可能没人代言。"],["提议试行两周静音时段","有了试行数据就能讨论哪段时间最吵，前提是有人愿意值班并记录。"]],"follow":["回访联名的二十户，十二户说最吵的十分钟发生在关灯以后。","如果噪声来自散场时的聊天和挪车，提前关灯只会把这十分钟往前挪。还得听听另外八户的说法。"]},{"id":"course","question":"教程都免费了，还值得买课吗？","scene":"你收藏了十二套免费教程，一个原型也没做完。新课今晚截止报名，卖点是每周一次作品点评。","options":[["先看一次往期点评","你能分辨老师给的是客套话还是具体修改意见，代价是可能错过这期名额。"],["约同行互评一次","几乎不花钱就能试出反馈有没有用，前提是双方都敢指出真问题。"],["关掉教程，先交个半成品","你能找出究竟卡在哪一步，但如果一直重复同一个错误，还是需要外部反馈。"]],"follow":["往期学员发来点评规则，老师每次只看九十秒试玩录像，看不到工程文件。","节奏拖沓在录像里就能看见，输入偶尔失灵却很难查。你上次卡住的地方，能在九十秒内演出来吗？"]},{"id":"rival","question":"对手突然半价，你跟吗？","scene":"你的联机游戏匹配更快，却比竞品贵一倍。周末两款游戏同时上推荐位，周一推荐就结束。","options":[["周末也降到半价","新玩家可能让匹配更快。若对手每次都跟着降，双方都会越来越难恢复原价。"],["原价附送好友体验券","多进来一个队友，组队就容易一点。独自买游戏的玩家却未必觉得划算。"],["开放两小时免费试玩","玩家能亲自比较等待时间。前提是他们在试玩时段也能很快排到人。"]],"follow":["把匹配时间按段位拆开看，你的速度优势大多来自老玩家常去的高段位。","老玩家口中的秒进，首日买家未必体验得到。周末涌入的新人能否互相匹配，会影响这次促销的口碑。"]},{"id":"studio","question":"园区免租两年，工作室搬不搬？","scene":"邻市给六人工作室两年免租，条件是全员到岗。两位主程通勤会多一小时，现址半年后到期。","options":[["先问两位主程的打算","你可能提前发现离职风险，也可能让大家误以为搬迁已经定了。"],["拿优惠去谈现址续租","房东若怕空置，也许会让价。要是附近不缺租客，你就得准备第二个方案。"],["争取按新增岗位换优惠","老员工不用搬家。园区若更看重立刻到岗的人数，可能会收回这份报价。"]],"follow":["合同样本里有一行小字，任一季度到岗人数低于六人，就要补交该季度全部租金。","第六个岗位一空，招聘和补租两笔开支会同时到来。用空缺一个季度的情形再算一次搬迁预算。"]},{"id":"platform","question":"首页推荐，值得换半年独家吗？","scene":"一个平台愿意给你的游戏三天首页推荐，条件是半年独家。合同写了展示天数，没写展示位置和次数。","options":[["先换一条最低展示承诺","推荐价值更容易估算，但平台可能只肯保证曝光，没人保证玩家会点开。"],["把独家期缩到首月","首发热度过后还能去别处卖。平台也可能因此只给你次一级的位置。"],["放弃推荐，多平台首发","少了被单个平台卡住的风险，但同一周要处理几套版本和客服。"]],"follow":["平台给了上款同类游戏的推荐数据，同一个玩家平均刷到那张首页卡片八次。","八万次展示可能只触达一万人。重复出现有助于记住游戏，但谈条件时最好把人数和次数分开。"]},{"id":"repeat","question":"同一个问题，第五次还要免费答吗？","scene":"这周第五位同行来问你怎么调翻滚手感。每次讲解要四十分钟，来问的人用着不同的游戏引擎。","options":[["录一段通用对比视频","下次能直接演示差异，但引擎里的具体参数仍得各自摸索。"],["约一次小组调试","几个人能互相发现问题，前提是他们愿意当着同行展示还很粗糙的作品。"],["把单独调试改成收费","能看出有多少人愿意付钱，也可能失去随手交流时听到的新案例。"]],"follow":["五人陆续发来录像，其中四人说的手感差，都出现在翻滚后接第一刀的瞬间。","他们的参数未必能通用，却可以共用一把尺子。把按键和出刀的画面逐帧对齐，再看差异出在哪。"]},{"id":"signoff","question":"改一行字，为什么要等四个人签字？","scene":"一次版本事故后，所有改动都要四人签字。现在改错别字也要等两天，谁都嫌慢，却没人愿意先放权。","options":[["低风险改动先试行抽检","队列会变短，前提是团队能事先说清哪类文案会影响付费或玩法。"],["保留签字，改成同时审核","不动各方的审批权也能省时间，但最晚读消息的人仍决定上线时间。"],["让当周值班人最终拍板","责任容易追清。若值班人只担风险、没有退回权限，他可能变得更谨慎。"]],"follow":["翻出上次事故的记录，四人签过字的文件是对的，最后上传的却是另一个版本。","再添一双眼睛也未必看得到签字之后的变化。谁来确认上线的文件就是审过的那一份？"]},{"id":"sale","question":"越降价越没人买，还要再降吗？","scene":"你的素材店连降三周，收藏增加，订单减少。群里有人问下周几折，也有人抱怨新版引擎用不了。","options":[["提前公布一个月固定价","如果顾客只是在等更低价，订单可能回升。兼容性存疑的人仍会犹豫。"],["先给新版引擎做个样例","买家能自己验证能否使用。若收藏者根本没打算近期开发，样例也难催单。"],["给收藏者一份免费小样","能观察多少人真正下载使用，但愿意领免费素材的人未必愿意付费。"]],"follow":["把订单按引擎版本分组，旧版用户的购买率也在下降，降幅约为新版用户的一半。","旧版用户提供了一组参照。兼容问题或许能解释一部分差距，两组一起下滑的原因还得另找。"]},{"id":"night-market","question":"夜市只有十个摊位，名额怎么分？","scene":"三十户报名，十个位置。街坊想保留熟悉的小吃，新摊主说每次都轮不到自己。你负责拟一条规则。","options":[["每月全部抽签","新人每月都有机会。老摊主如果随时会失去位置，可能不愿再添设备。"],["六席续约，四席轮换","顾客还能找到老摊。谁有资格续约，又成了下一轮最有争议的问题。"],["把一周拆成不同场次","能容纳更多人，但周六晚上和周一晚上客流不同，分到一天未必同样划算。"]],"follow":["街口拦访了五十位顾客，二十一位说自己是专程来买同一家馄饨的。","抽走一个热门摊位，可能连邻摊的客流也带走。看看这二十一位顾客里，有几位还买了别家的东西。"]},{"id":"bonus","question":"公司营收翻倍，你会怎么谈加薪？","scene":"新游戏大卖，团队人数也翻了倍。老板提到明年有项目奖金，却没说怎么算。你有十分钟单独聊。","options":[["先谈固定工资","收入更稳定，但要让对方相信你承担的职责在下一款游戏里仍然重要。"],["问清奖金的计算方式","你能判断项目成功时自己能分多少。若成本口径随时可改，比例再高也难估算。"],["先争取独立负责一个模块","下一次更容易说清自己的贡献，但可能先接下责任，回报仍要等。"]],"follow":["人事补充，去年的项目奖金按发放当天所在的项目组分，调走的人没拿到原项目那份。","接手新模块可能同时放弃旧项目的回报。先问今年是否沿用旧规，再估算换岗的代价。"]},{"id":"voice","question":"一段配音能用十年，该怎么付钱？","scene":"工作室想用演员授权的声音生成后续台词。首作预算紧，续作没立项，演员担心以后再也接不到这个角色。","options":[["只谈首作，续作另议","双方都能先看市场反应。角色一旦走红，续作谈判时换声的代价也会更大。"],["保底加按新增台词付费","演员能分享后续用量的收益，前提是双方都能核对哪些台词实际用了。"],["按年授权，约定使用范围","工作室容易估算年度成本。若更新很少，闲置的月份也要付钱。"]],"follow":["编剧发来一条新需求，角色要在欢迎语里念出每位玩家自己取的名字。","剧本里只有一句欢迎语，实际可能生成上万段声音。按剧本行数、生成次数或播放次数算，差别会很大。"]}];
@@ -1374,10 +1558,10 @@ function cover(i){const [bg,fg,ink]=colors[i],b=books[i];let motifs=[
  ];return `<span class="cover" aria-hidden="true" style="--bg:${bg};--fg:${fg};--papertext:${ink}"><strong class="${b.title.length>6?'long':''}">${(['经济学原理','牛奶可乐<br>经济学','博弈论<br>与生活','政治学','集体行动<br>的逻辑','国家为什么<br>会失败','竞争战略','置身事内','思考，<br>快与慢','超预测'])[i]}</strong><small>知行录　/　${num(i+1)}</small><svg class="art" viewBox="0 0 100 84" fill="none" stroke="currentColor" stroke-width=".85">${motifs[i]()}</svg></span>`}
 
 let key;
-const tabs=['今日','书架','问题库','实验室','成长'],icons=['home','shelf','questions','lab','growth'],topics=['财富与经济','权力与政治','商业与竞争','AI 与未来社会'],states=['待读','在读','已读','重读'];
+const tabs=['研习圈','书架','问题库','实验室','成长'],icons=['home','shelf','questions','lab','growth'],topics=['财富与经济','权力与政治','商业与竞争','AI 与未来社会'],states=['待读','在读','已读','重读'];
 const init=()=>({...fresh(),booknotes:Array(10).fill(''),states:Array(10).fill(0),read:Array(10).fill(0),fav:[],answers:Array(20).fill(''),history:Array.from({length:20},()=>[]),studied:Array(12).fill(false),log:[],pin:18,reflection:"",progress:Array(10).fill(0),locations:Array(10).fill(null),daily:[null,null],moments:[],openedAt:Array(10).fill(0)});
-let db=init(),page='today',index=0,tab=0,timer,filter=0,group=-1,search='',queue=[],mode=0,problemSource=null,storage=true;
-const locations=['today','books','questions','lab','growth'];
+let db=init(),page='circle',index=0,tab=0,timer,filter=0,group=-1,search='',queue=[],mode=0,problemSource=null,storage=true;
+const locations=['circle','books','questions','lab','growth'];
 function showAlert(t){$('#alert').hidden=false;$('#alert').textContent=t}
 function loadStudy(){try{const cached=localStorage.getItem(key);if(cached){const result=JSON.parse(cached);if(valid(result))db={...init(),...result};else throw Error()}}catch{storage=false;showAlert('浏览器未能读取记录，当前为临时模式。离开前请在「成长」页导出备份。')}}
 function msg(s){$('#flash').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#flash').textContent='',2300)}
@@ -1397,18 +1581,18 @@ const detail=(a,t)=>`<span class="content"><span class="entry">${a}</span><span 
 const item=(t,sub,ico,fn,end='',k=0)=>btn(`<span class="medal tint${k}">${icons.includes(ico)||paths[ico]?icon(ico):ico}</span>${detail(t,sub)}${end}`,fn,'item');
 const noteArea=(s,i,title,placeholder)=>`<label>${title}<textarea rows="4" oninput="db.${s}[${i}]=this.value;this.parentElement.nextElementSibling.textContent=save()?'已暂存于本机':'临时草稿'" placeholder="${placeholder}">${esc(db[s][i])}</textarea></label><div class="meta">${db[s][i]?'已有本机记录':'输入后自动暂存'}</div>`;
 const back=()=>btn('返回'+(queue.at(-1)?.label||''),'prevPage()','flat pageback');
-const labels={money:'钱流向哪里',opportunity:'试单详情',industry:'行业案例',caseStudy:'案例',story:'报道',news:'每周要闻',today:'今日',books:'书架',plan:'学习计划',lesson:'课程',questions:'问题库',question:'问题',essay:'导读',book:'书籍详情',growth:'成长',lab:'实验室'};
+const labels={circle:'研习圈',thread:'主题',money:'钱流向哪里',opportunity:'试单详情',industry:'行业案例',caseStudy:'案例',story:'报道',news:'每周要闻',today:'今日',books:'书架',plan:'学习计划',lesson:'课程',questions:'问题库',question:'问题',essay:'导读',book:'书籍详情',growth:'成长',lab:'实验室'};
 function switchPage(p,n=0){if(p===page&&n===index){window.scrollTo(0,0);return}queue.push({p:page,n:index,label:labels[page],top:scrollY,tab,mode});if(queue.length>40)queue.shift();page=p;index=n;display()}
 function prevPage(){const old=queue.pop();if(!old)return jump(0);page=old.p;index=old.n;mode=old.mode;tab=old.tab;display(old.top)}
-function jump(n){tab=n;page=locations[n];index=0;queue=[];if(n===1)filter=0;if(n===2){group=-1;search=''}if(n===3)mode=0;display()}
+function jump(n){tab=n;page=locations[n];index=0;queue=[];if(n===0)Circle.reset();if(n===1)filter=0;if(n===2){group=-1;search=''}if(n===3)mode=0;display()}
 function go(i){if(page!=='lab'){queue.push({p:page,n:index,label:labels[page],top:scrollY,tab,mode});if(queue.length>40)queue.shift()}tab=3;page='lab';mode=i;display()}
 function redraw(){display(scrollY)}
 function display(y=0){
- if(page==='question'||page==='questions')tab=2;else if(page==='essay'||page==='book'||page==='books')tab=1;else if(page==='lesson'||page==='plan'||page==='today')tab=0;
+ if(page==='question'||page==='questions')tab=2;else if(page==='essay'||page==='book'||page==='books')tab=1;else if(page==='lesson'||page==='plan'||page==='today'||page==='circle'||page==='thread')tab=0;
  $('nav').innerHTML=tabs.map((t,i)=>btn(Skins.symbol(i)+t,'jump('+i+')','',i===tab?'aria-current="page"':'')).join('');
- const pageFn={money:Money.page,opportunity:Money.detail,industry:Field.money,caseStudy:Field.study,story:Desk.story,news:Weekly.page,today:home,plan:plan,lesson:lesson,books:shelf,book:bookView,essay:essayView,questions:questionList,question:questionView,lab:laboratory,growth:growth}[page];
+ const pageFn={circle:Circle.page,thread:Circle.thread,money:Money.page,opportunity:Money.detail,industry:Field.money,caseStudy:Field.study,story:Desk.story,news:Weekly.page,today:home,plan:plan,lesson:lesson,books:shelf,book:bookView,essay:essayView,questions:questionList,question:questionView,lab:laboratory,growth:growth}[page];
  document.body.dataset.route=page;
- $('#main').innerHTML=Field.banner(page)+pageFn()+'<div class="stamp">'+icon('lock',14)+'<span data-sync-label></span>'+'</div>';window.scrollTo(0,y);Sync.paint();
+ $('#main').innerHTML=(page==='today'?back():'')+Field.banner(page)+pageFn()+'<div class="stamp">'+icon('lock',14)+'<span data-sync-label></span>'+'</div>';window.scrollTo(0,y);Sync.paint();
 }
 const readingStep=[0,1,0,0,2,0,1,1,0,1,0,2];
 const mainB=[0,0,2,1,0,3,4,7,6,6,9,8],mainQ=[16,18,13,4,1,11,5,7,12,10,17,14];
@@ -1907,7 +2091,7 @@ const Desk=(()=>{
  }
  function repaint(reset=false){
    if(reset){rowRef=null;batch=0}
-   if(page==='today'||page==='news')Weekly.paint();
+   if(page==='circle'||page==='today'||page==='news')Weekly.paint();
    if(page==='story'&&current)redraw()
  }
  function top(){repaint();window.scrollTo(0,0)}
@@ -1930,8 +2114,9 @@ const Desk=(()=>{
  function turn(step){batch=step?Math.max(0,Math.min(groups.length-1,batch+step)):0;undo=null;top()}
  function open(i){
    const r=view[i];if(!r)return;
-   current=r;Feed.mark(r.a);switchPage('story')
+   openArticle(r.a,r.reason)
  }
+ function openArticle(a,reason){current={a,reason};Feed.mark(a);switchPage('story')}
  function keep(i){
    const a=i==null?current?.a:view[i]?.a;
    return Feed.saveStory(a,added=>{repaint();msg(added?'已加入稍后读':'已移出稍后读')})
@@ -2019,7 +2204,7 @@ const Desk=(()=>{
    d.querySelector('button').onclick=()=>d.close();
    d.onclose=()=>d.remove();d.showModal()
  }
- return {render,begin,end,sidebar,open,story,keep,note,edit,down,restore,tab,turn,repaint,saveButton}
+ return {openArticle,render,begin,end,sidebar,open,story,keep,note,edit,down,restore,tab,turn,repaint,saveButton}
 })();
 
 // Publisher material is untrusted. Only signed-in owners fetch weekly snapshots.
@@ -2105,7 +2290,8 @@ const Weekly=(()=>{
    if(a)a.outerHTML=teaser();
    const side=$('#dk-insight');
    if(side)side.outerHTML=Desk.sidebar();
-   if(b)b.outerHTML=screen()
+   if(b)b.outerHTML=screen();
+   if($('#cr-results'))Circle.update()
  }
  function pauseInfo(){
    if(failed)return '暂时无法更新'+(weeks.length?'，保留上次读取的周报。':'，请检查网络后重试。');
@@ -2259,7 +2445,7 @@ const Today=(()=>{
      status.textContent=save()?'草稿已存本机':'临时草稿，请先复制'
    };
    d.querySelector('.quick-cancel').onclick=()=>d.close();
-   d.onclose=()=>{d.remove();if(page==='today'||page==='growth'||page==='story'||page==='news')redraw();Sync.run()};
+   d.onclose=()=>{d.remove();if(page==='circle'||page==='thread'||page==='today'||page==='growth'||page==='story'||page==='news')redraw();Sync.run()};
    d.querySelector('form').onsubmit=e=>{
      e.preventDefault();const note=input.value.trim();if(!canSave()||!Account.enabled())return;
      const before=db.reflection;db.log.unshift({at:now(),note});db.reflection='';
@@ -2287,7 +2473,7 @@ const Today=(()=>{
       </div>
     </aside></div>${DailyLife.panel()}</div>`
  }
- return Object.freeze({panel:renderHome,history,resume,notes,write})
+ return Object.freeze({panel:renderHome,reader,planCard,history,resume,notes,write})
 })();
 
 function examples(){const data=[163,193,209,206,183,205];return '<div class="hero"><div class="tag">实地材料　/　从规则到结果</div><h1>读懂一条政策，做一次可检验的预测</h1><p>第一个案例练习决策，第二个练习判断。这里的试算不计分，载入草稿后可另行登记。</p></div><div class="two"><article class="box"><div class="tag">01　/　政策与商业</div><h2>活动能拿补贴，是否值得做？</h2><p>深圳 2026 年数字创意产业扶持规程第八条要求，申报单位须为主办方或有承办权，项目须在深圳举办，并在申报通知发布前一个年度内完成。另有规模、类别等条件。</p>'+links('rule apply notice')+'<div class="call"><b>先读第八条，再做预算</b><p>假设全部支出符合资助范围，且其余条件均满足。输入活动投入，比较资助上限和活动前需要准备的现金。</p><label>假设投入（万元）<input id="cost" type="number" min="0" max="1000000" step="any" value="200" oninput="calc()"></label><div id="answer" aria-live="polite">'+costs(200)+'</div></div><p>仅按“不超过投入的 30%、最高 500 万元”计算上限。若没有其他资金来源且费用均需预付，举办时仍须准备全部投入。此为历史规则练习。</p><details><summary>政策、商业和经济各问一次</summary><p>谁有权申报，谁被门槛挡在外面？没有资助时，门票和赞助能否覆盖成本？如果没有这项政策，活动本来会不会举办？</p><p>申报通知证明申报环节，拟资助公示证明拟资助阶段。要说政策创造了额外活动，还需找条件相近、未受支持项目对照，并考虑入选差异。</p></details><button class="primary" onclick="go(3)">用这个思路写一条决策</button></article><article class="box"><div class="tag">02　/　预测与核验</div><h2>回看 2026 年 12 月，国产游戏审批会达到 200 条吗？</h2><p>先看 2026 年 6 至 11 月的国产网络游戏审批名单，点击月份可逐一核对。只数该月官方国产名单的条目，进口和变更等其他栏目不计入。</p><table><thead><tr><th>2026 年</th><th>名单条目</th><th>达到 200 条</th></tr></thead><tbody>'+data.map((v,i)=>'<tr><td><a href="'+rootURL+monthly[i]+'" target="_blank" rel="noopener noreferrer">'+(i+6)+' 月</a></td><td>'+v+'</td><td>'+(v>=200?'是':'否')+'</td></tr>').join('')+'</tbody></table><div class="call"><b>朴素基准　3 / 6 = 50%</b><p>预先固定 6 个月的窗口。若只取最近 3 个月，结果会变成 2 / 3。选择窗口的理由必须写在看到结果之前。</p></div><p>以国家新闻出版署对应月份首次公示为准。未发布时保持待定。条目数无法告诉你申请总量、实际发行量或政策松紧。</p>'+links('nppa')+'<button class="primary" onclick="sample()">预测下个月的游戏审批</button><p class="quiet spacer">这组数据只作回看。点击上方按钮可预测下个月，请用最近 6 个已公布月份重算基准。</p></article></div>'}
@@ -2687,7 +2873,7 @@ const Inquiry=(()=>{
      btn('转为预测','Workbench.fromQuestion('+i+')','soft')+'</div>'+
      '<p class="meta spacer">转为预测会在实验室打开可编辑的草稿。</p>'+
      '<div class="spread"><span class="meta">'+hist.length+' 个历史版本</span>'+
-     (i===db.pin?badge('已固定在今日'):btn('固定为长期追问','pinQuestion('+i+')'))+'</div>'+
+     (i===db.pin?badge('已固定在今日研习'):btn('固定为长期追问','pinQuestion('+i+')'))+'</div>'+
      (hist.length&&i===mainQ[db.week]?btn('写下本周结论',"switchPage(\'lesson\',"+db.week+")",'soft full spacer'):'')+
      (hist.length?'<div class="history">'+hist.map((r,n)=>'<div class="hist"><span class="meta">第 '+(hist.length-n)+' 版　'+esc(r.at)+'</span><p class="copy">'+esc(r.text)+'</p></div>').join('')+'</div>':'')+
      '<details class="iq-credit"><summary>思考方法的出处</summary><a href="https://pz.harvard.edu/resources/claim-support-question" target="_blank" rel="noopener noreferrer">哈佛大学教育研究生院 Project Zero 开发的 Claim, Support, Question ↗</a></details></section>'
@@ -3108,7 +3294,8 @@ const Journey=(()=>{
    if(target.getBoundingClientRect().top<70)target.scrollIntoView({block:'start'})
  }
  function entries(){
-   return db.log.map(x=>'<hr class="softline"><small>'+esc(x.at)+'</small><p class="copy">'+esc(x.note)+'</p>').join('')
+   return db.log.map((x,i)=>'<hr class="softline"><small>'+esc(x.at)+'</small><p class="copy">'+esc(x.note)+'</p>'+
+     (x.circle&&CircleEditor.threadFor(x)?btn('回到研习圈主题 ›','Circle.fromJournal('+i+')','soft'):'')).join('')
  }
  function archive(){
    const written=db.history.map((h,i)=>h.length||db.answers[i].trim()?oneQ(i):'').join('');
@@ -3315,7 +3502,7 @@ const Field=(()=>{
     <p class="quiet">四种钱，四种含义。先看谁在付钱，再看自己能做哪一单。这期选读按上方日期整理，金额口径不同，不能直接比较。</p>
     <div id="fd-pick">${picker()}</div>${calculator()}<div id="fd-news">${current()}</div></div>`
  }
- return Object.freeze({banner,study,money,pick,draft,note,next,update,calculate,current,news:i=>Weekly.enter(i)})
+ return Object.freeze({get cases(){return stories.map(({title,name,lead,tryIt})=>({title,name,lead,tryIt}))},banner,study,money,pick,draft,note,next,update,calculate,current,news:i=>Weekly.enter(i)})
 })();
 
 // A public title selects a business idea. Supply and pricing proposals are ours.
@@ -3877,7 +4064,8 @@ const Money=(()=>{
  const advice=()=>`<aside class="op-warning">凡是让你先垫钱刷单、交保证金抢单或付费解锁提现的，立即停止转账。${link('https://www.jsxishan.gov.cn/doc/2024/07/02/4343365.shtml','看防骗案例')}</aside>`;
  function paint(){
    const root=$('#op-issues');
-   if(root)root.innerHTML=list()
+   if(root)root.innerHTML=list();
+   if($('#cr-results'))Circle.update()
  }
  async function refresh(){
    if(!Account.enabled()||busy)return;
@@ -4038,11 +4226,524 @@ const Money=(()=>{
     ${ref}
     ${back()}</div>`
  }
- return Object.freeze({start,expand,page:pageView,detail:detailView,issue,filter,reset,refresh,update,restoreQuote,copyPitch,draft,calculate})
+ return Object.freeze({get latest(){return byWeek.values().next().value?.local||[]},start,expand,page:pageView,detail:detailView,issue,filter,reset,refresh,update,restoreQuote,copyPitch,draft,calculate})
+})();
+
+// Search is literal. Only suggested reading expands a question into related terms.
+const CircleMatch=(()=>{
+ const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\u200b\ufeff]/g,'');
+ const fields=r=>[r.title,r.tag,r.body,r.extra].map(norm);
+ function rank(rows,score){
+   return rows.map(row=>({row,n:score(fields(row))})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n)
+ }
+ function search(rows,query){
+   const words=[...new Set(norm(query).split(/[\s#]+/u).filter(Boolean))];
+   if(!words.length)return rows.slice();
+   return rank(rows,parts=>{
+     let n=0;
+     for(const word of words){
+       const i=parts.findIndex(s=>s.includes(word));
+       if(i<0)return 0;
+       n+=[8,4,2,1][i]
+     }
+     return n
+   }).map(x=>x.row)
+ }
+ const groups=[
+   '生意 创业 副业 独立经营 试卖 开店 赚钱 挣钱 摆摊',
+   '获客 引流 揽客 拉新 买家 找客户 找到客户 获取客户 找客源 客源 第一批客户 新客 第一单 第一位客户 首单',
+   '留客 回头客 复购 老客 续费',
+   '备货 囤货 库存 首批 进货 起订量',
+   '预售 预订 预定 预付款',
+   '摄影 拍摄 拍照',
+   '提价 定价 调价 报价 降价 打折 售价 单价',
+   '成本 开销 费用 花费 预算 降本',
+   '退款 退货 退单 售后 退费',
+   'ai aigc chatgpt 人工智能 大模型',
+   '效率 生产力 提效 提速 省时 节省时间 省时间 返工',
+   '学习 自学 复习 记忆 记住 读书 阅读 看书 合上书 回忆 课程 教育',
+ ].map(s=>s.split(' '));
+ const aliases=new Map(groups.flatMap(g=>g.map(w=>[w,g])));
+ const known=new RegExp('[a-z][a-z0-9]*|'+[...aliases.keys()].sort((a,b)=>b.length-a.length).join('|'),'gu');
+ const stop=/为什么|怎么办|怎么样|有没有|能不能|哪些|什么|多少|怎样|怎么|如何|哪里|为何|是否|可以|需要|如果|想要|我想|自己|独立|一个|一些|方法|问题|建议|请问|大家|办法|应该|才能|之后|之前|时候|推荐|方向|找到|开始|现在|[我你他她的了吗呢和与]/gu;
+ const whole=t=>/^[a-z]/.test(t)?' '+t+' ':t;
+ function terms(query){
+   const words=new Set();
+   const rest=norm(query).replace(known,w=>{
+     if(w.length>1)words.add(w);
+     return ' '
+   });
+   for(const run of rest.replace(stop,' ').match(/\p{Script=Han}{2,}/gu)||[]){
+     const chars=Array.from(run);
+     for(let i=1;i<chars.length;i++)words.add(chars[i-1]+chars[i])
+   }
+   return [...words].slice(0,48).map(w=>[whole(w),(aliases.get(w)||[]).map(whole)])
+ }
+ function related(rows,query,limit=3){
+   const clues=terms(query);
+   if(!clues.length||limit<1)return [];
+   const hits=rank(rows,parts=>{
+     // Match AI as a word, not the middle of e.g. "retail".
+     const text=parts.map(s=>s.replace(/[a-z0-9]+/g,' $& '));
+     let n=0;
+     for(const [word,group] of clues){
+       // A shared broad category is not enough to suggest an unrelated post.
+       let best=0;
+       for(const i of [0,2,3,1]){
+         if(text[i].includes(word)){best=Math.max(best,[6,1,4,2][i]);break}
+         if(!best&&i!==1&&group.some(t=>text[i].includes(t)))best=[3,0,2,1][i]
+       }
+       n+=best
+     }
+     return n
+   });
+   return hits.slice(0,limit).filter(x=>x.n>=Math.max(2,hits[0].n*.6)).map(x=>x.row)
+ }
+ return Object.freeze({search,related})
+})();
+
+// A topic and each follow-up are separate journal entries. Older clients read
+// the note as plain text. Drafts stay on this device, apart from quick notes.
+const CircleEditor=(()=>{
+ const tags=['独立生意','AI 实践','学习方法','决策练习','生活观察'];
+ const labels={post:'主题',ask:'提问',reply:'跟进'};
+ const personal=/^u-[a-f0-9]{32}$/,story=/^s-[a-z0-9][a-z0-9-]{0,119}$/;
+ const parentId=id=>typeof id==='string'&&(personal.test(id)||story.test(id));
+ const text=(s,n)=>typeof s==='string'&&s.length<=n;
+ const fields=c=>c&&tags.includes(c.tag)&&text(c.title,80)&&text(c.body,4000);
+ function parse(record){
+   const c=record?.circle;
+   if(!fields(c)||typeof record.note!=='string'||typeof record.at!=='string'||
+      typeof c.id!=='string'||!personal.test(c.id)||!['post','ask','reply'].includes(c.kind)||
+      !c.title.trim()||(c.kind!=='ask'&&!c.body.trim())||
+      (c.kind==='reply'?(!parentId(c.parent)||c.parent===c.id):c.parent!==''))return;
+   const {id,kind,title,body,tag,parent}=c;
+   return {id,kind,title,body,tag,parent,at:record.at,featured:kind!=='reply'&&c.featured===true}
+ }
+ function entries(){
+   const out=[],seen=new Set();
+   for(const r of db.log){
+     const item=parse(r);
+     if(!item||seen.has(item.id))continue;
+     seen.add(item.id);out.push(item)
+   }
+   return out
+ }
+ function feature(id){
+   if(!Account.enabled())return false;
+   const record=db.log.find(r=>r.circle?.id===id&&parse(r));
+   if(!record||record.circle.kind==='reply')return false;
+   const previous=record.circle;
+   record.circle={...previous,featured:previous.featured!==true};
+   if(save())return true;
+   record.circle=previous;msg('精华设置未保存，请重试');return false
+ }
+ const temporary=new Map();
+ function loadDraft(slot){
+   let draft;
+   try{draft=temporary.has(slot)?temporary.get(slot):JSON.parse(localStorage.getItem(slot))}catch{}
+   return fields(draft)?draft:{title:'',body:'',tag:tags[0]}
+ }
+ function saveDraft(slot,draft){
+   try{
+     if(draft)localStorage.setItem(slot,JSON.stringify(draft));
+     else localStorage.removeItem(slot);
+     temporary.delete(slot);return true
+   }catch{
+     temporary.set(slot,draft);return false
+   }
+ }
+ function write(kind,parent=null){
+   if(!Account.enabled()||document.querySelector('dialog[open]')||!Object.hasOwn(labels,kind))return;
+   const reply=kind==='reply';
+   if(reply&&(!parentId(parent?.id)||!tags.includes(parent.tag)||!text(parent.title,80)||!parent.title.trim()))return;
+   const d=document.createElement('dialog');
+   d.className='circle-editor';
+   d.setAttribute('aria-label',reply?'写跟进':'写主题或提问');
+   const bar=reply?'<strong>写跟进</strong>':
+    '<div class="ce-switch" role="group" aria-label="记录类型"><button type="button" data-kind="post">主题</button><button type="button" data-kind="ask">提问</button></div>';
+   d.innerHTML=`<form autocomplete="off">
+     <div class="ce-head"><button class="flat ce-close" type="button">收起</button>${bar}
+      <button class="primary" type="submit">保存</button></div>
+     ${reply?'<div class="ce-parent"></div>':'<input name="title" type="text" maxlength="80" required aria-label="标题">'}
+     <textarea name="body" aria-label="正文" rows="5" maxlength="4000"></textarea>
+     <div class="ce-foot">
+       ${reply?'':'<select name="tag" aria-label="主题标签">'+tags.map(tag=>'<option value="'+tag+'"># '+tag+'</option>').join('')+'</select>'}
+       <span>${icon('lock',14)} 仅自己可见</span>
+     </div>
+     <div class="ce-status" role="status"></div>
+    </form>`;
+   document.body.append(d);
+   const form=d.querySelector('form'),{title,body,tag}=form.elements;
+   const status=d.querySelector('.ce-status'),modes=d.querySelectorAll('[data-kind]');
+   const draftKey=()=>key+':circle-draft:'+(reply?parent.id:kind);
+   function setMode(type){
+     kind=type;
+     const draft=loadDraft(draftKey());
+     for(const b of modes)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+     if(reply)d.querySelector('.ce-parent').textContent=parent.title;
+     else{
+       title.value=draft.title;tag.value=draft.tag;
+       title.placeholder=kind==='ask'?'你正卡在哪一步？':'给这个想法起个标题';
+     }
+     body.value=draft.body;body.required=kind!=='ask';
+     body.placeholder=reply?'后来发生了什么？哪条证据改变了你的想法？':kind==='ask'?
+       '补充背景（选填）\n比如你想卖什么、已经试过什么、准备用多少时间和钱。':
+       '写下刚发现的线索，或记录一次尝试的结果…';
+     status.textContent=temporary.has(draftKey())?'草稿仅在本页保留，刷新前请先复制':
+       draft.title||draft.body?'已接着上次的草稿':'草稿自动保存在本机'
+   }
+   const read=()=>reply?{title:parent.title,tag:parent.tag,body:body.value}:{title:title.value,body:body.value,tag:tag.value};
+   form.oninput=()=>{
+     const v=read(),keep=!!(v.body||(!reply&&v.title));
+     const ok=saveDraft(draftKey(),keep?v:null);
+     status.textContent=!ok?'草稿仅在本页保留，刷新前请先复制':keep?'草稿已存本机':'草稿自动保存在本机'
+   };
+   for(const b of modes)b.onclick=()=>{if(b.dataset.kind!==kind)setMode(b.dataset.kind)};
+   d.querySelector('.ce-close').onclick=()=>d.close();
+   d.onclose=()=>{d.remove();Sync.run()};
+   form.onsubmit=e=>{
+     e.preventDefault();
+     if(!Account.enabled()||!d.open)return;
+     const v=read();
+     v.title=v.title.trim();v.body=v.body.trim();
+     if(!fields(v)){status.textContent='请检查标题、正文和标签';return}
+     if(!v.title){status.textContent=kind==='ask'?'请先写下问题':'请填一个标题';title.focus();return}
+     if(!v.body&&kind!=='ask'){status.textContent='请先写下内容';body.focus();return}
+     const id='u-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+     const circle={id,kind,...v,parent:reply?parent.id:''};
+     const note=labels[kind]+' · '+v.title+'\n#'+v.tag+(v.body?'\n'+v.body:'');
+     db.log.unshift({at:now(),note,circle});
+     if(!save()){
+       db.log.shift();status.textContent='未能保存，请先复制文字再重试';return
+     }
+     const cleared=saveDraft(draftKey(),null);
+     d.close();Circle.posted(reply?parent.id:id);
+     if(!cleared)msg('已保存，旧草稿未能从本机移除')
+   };
+   setMode(kind);d.showModal();(reply?body:title).focus()
+ }
+ function threadFor(record){
+   const r=parse(record);return r?.parent||r?.id
+ }
+ return Object.freeze({write,entries,feature,threadFor})
+})();
+
+// The circle is private. Only an explicit save in the editor changes study data.
+// Navigation uses an index into this render's targets, never interpolated owner text.
+const Circle=(()=>{
+ const labels=['动态','精华','问答','我的'];
+ const filters=[[],['全部','独立生意','AI 实践','学习方法','决策练习','我选的','读书导读'],['全部','我的提问','待跟进','已跟进'],['我的主题','跟进','收藏','随记']];
+ const choices=new Map();
+ let ranked;
+ let section=0,filter=0,limit=6,query='',searching=false,targets=[];
+ const day=()=>Math.floor(Date.parse(date())/86400000);
+ const rotate=(rows,n=day())=>rows.length?rows.slice(n%rows.length).concat(rows.slice(0,n%rows.length)):[];
+ const clip=(s,n)=>s.length<=n?s:Array.from(s).slice(0,n).join('')+'…';
+ function reset(){ranked=null;section=filter=0;limit=6;searching=false;query=''}
+ const svg=(d,n=18,fill='none')=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+ const magnify=svg('M16.5 16.5 21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',21);
+ const star=on=>svg('m12 2 3.1 6.3 7 1-5.1 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5.1-5 7-1z',17,on?'currentColor':'none');
+ const comment=svg('M20.5 11.3a8.5 8.5 0 0 1-8.5 8.2c-1.1 0-2.3-.2-3.3-.6L3 20.5l1.6-5A8.5 8.5 0 1 1 20.5 11.3ZM8.2 11.3h.1m3.6 0h.1m3.6 0h.1');
+ const arrow=svg('m9 5 7 7-7 7',15);
+ const targetsFor=r=>'Circle.open('+(targets.push(r)-1)+')';
+ const topicsForQuestion=n=>topics[Math.floor(n/5)];
+ function catalog(){
+   const own=CircleEditor.entries(),replies=new Map();
+   for(const x of own)if(x.kind==='reply'){
+     if(!replies.has(x.parent))replies.set(x.parent,[]);
+     replies.get(x.parent).push(x)
+   }
+   const topics=own.filter(x=>x.kind!=='reply');
+   const stories=circleStories.map((s,n)=>({id:'s-'+s.id,kind:'story',n,tag:s.tag,title:s.title,body:s.lead,extra:[...s.body,...s.options.flat(),s.task].join(' ')}));
+   const questions=qs.map((q,n)=>({id:'q-'+n,kind:'question',n,tag:topicsForQuestion(n),title:Inquiry.hook(n),body:q.title,extra:[...q.probes,q.action,db.answers[n]].join(' ')}));
+   const essays=chapters.flat().map((ch,n)=>({id:'e-'+n,kind:'essay',n,tag:'读书导读',title:ch.title,body:ch.text,extra:books[Math.floor(n/3)].title}));
+   const business=p=>({id:'b-'+p.id,kind:'business',p,tag:'独立生意',title:p.name,body:p.offer,extra:[p.buyer,p.channel,p.need,p.model,p.charge,p.priceTest,p.tools,p.risk,p.stop,...(p.steps||[]),...(p.tags||[])].join(' ')});
+   const market=Money.latest.map(business);
+   const newsRow=a=>({id:'n-'+a.url,kind:'news',a,tag:Feed.labels[a.category],title:a.title,body:a.brief,extra:a.source});
+   // Opening or saving a story must not move the card beneath the reader's finger.
+   const issue=Weekly.latest,prefs=JSON.stringify(Feed.prefs);
+   if(ranked?.issue!==issue||ranked.prefs!==prefs)
+     ranked={issue,prefs,items:Feed.ranking(issue).flat().map(({a})=>newsRow(a))};
+   const news=ranked.items;
+   const savedNews=Feed.saved.map(x=>newsRow(x.story));
+   const cases=Field.cases.map((a,n)=>({id:'c-'+n,kind:'caseStudy',n,tag:a.name,title:a.title,body:a.lead,extra:a.tryIt}));
+   const library=[...stories,...market,...news,...cases,...questions,...essays,...ideas.map(business)];
+   const ownIds=new Set(own.map(r=>r.id));
+   const journal=db.log.flatMap((x,i)=>x.circle&&ownIds.has(x.circle.id)?[]:[{id:'j-'+i,kind:'journal',n:i,tag:'随记',at:x.at,title:clip(x.note.split('\n')[0],45),body:x.note}]);
+   return {topics,stories,questions,essays,market,news,library,own,replies,savedNews,journal}
+ }
+ function rows(c){
+   const {topics,stories,questions,essays,market,news,library,own,replies,savedNews,journal}=c;
+   if(searching){
+     const seen=new Set();
+     const candidates=[...own,...library,...savedNews,...journal].filter(r=>!seen.has(r.id)&&seen.add(r.id));
+     const normalized=t=>t.normalize('NFKC').trim().toLowerCase();
+     const term=normalized(query);
+     if(term.startsWith('#')&&term.length>1)return candidates.filter(r=>normalized(r.tag)===term.slice(1).trim());
+     const indexed=candidates.map(r=>r.kind==='business'?{...r,extra:r.extra+' 小生意 获客 定价 风险'}:r);
+     return CircleMatch.search(indexed,query)
+   }
+   if(section===1){
+     const featured=topics.filter(r=>r.featured);
+     if(filter===5)return featured;
+     if(filter===6)return essays;
+     return [...featured,...stories].filter(x=>!filter||x.tag===filters[1][filter])
+   }
+   if(section===2){
+     const mine=topics.filter(x=>x.kind==='ask');
+     if(filter===1)return mine;
+     const all=[...mine,...questions];
+     return filter<2?all:all.filter(r=>(r.kind==='ask'?replies.has(r.id):!!db.history[r.n].length)===(filter===3))
+   }
+   if(section===3){
+     return [topics,own.filter(x=>x.kind==='reply'),[...savedNews,...db.fav.map(n=>questions[n])],journal][filter]
+   }
+   // Alternate sources, keeping the lead case stable throughout the day.
+   const deck=rotate(stories,day()-Math.floor(Date.UTC(2026,11,31)/86400000)),biz=rotate(market),q=rotate(questions),guides=rotate(essays);
+   const recent=topics.filter(r=>r.at.slice(0,10)>=date(-6)).slice(0,4);
+   const mixed=recent.slice(0,1);
+   for(let i=0;i<Math.max(deck.length,news.length,biz.length);i++){
+     mixed.push(deck[i],biz[i],news[i],recent[i+1]);
+     if(i<4)mixed.push(i%2?guides[(i-1)/2]:q[i/2])
+   }
+   return mixed.filter(Boolean)
+ }
+ function open(i){
+   const r=targets[i];if(!r)return;
+   switch(r.kind){
+     case 'news':return Desk.openArticle(r.a,Feed.has(r.a)?'稍后读':'研习圈');
+     case 'business':return switchPage('opportunity',r.p.id);
+     case 'essay':case 'question':case 'caseStudy':return switchPage(r.kind,r.n);
+     case 'journal':return inspect(r);
+     case 'reply':return switchPage('thread',r.parent);
+     default:return switchPage('thread',r.id)
+   }
+ }
+ function inspect(r){
+   if(document.querySelector('dialog[open]'))return;
+   const d=document.createElement('dialog');d.className='cr-note';
+   d.setAttribute('aria-label','随记');
+   d.innerHTML=`<div class="spread"><b>${esc(r.at)}</b><button type="button" class="flat">关闭</button></div><p class="copy">${esc(r.body)}</p>`;
+   document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
+ }
+ function published(s){
+   const [kind,n,label]=s.link;
+   const action=kind==='lab'?'Workbench.open('+n+')':kind==='idea'?"switchPage('opportunity',ideas["+n+"].id)":"switchPage('"+kind+"',"+n+")";
+   return btn(esc(label)+arrow,action,'flat cr-apply')
+ }
+ function poll(r){
+   const s=circleStories[r.n],pick=choices.get(r.id);
+   return `<div class="cr-poll" id="cr-vote-${r.n}"><div role="group" aria-label="试选一种做法">${s.options.map(([label],i)=>
+     btn(`<i>${pick===i?icon('check',14):i?'B':'A'}</i>${esc(label)}`,`Circle.choose(${r.n},${i})`,'cr-option',`aria-pressed="${pick===i}"`)).join('')}</div>
+     <div role="status">${pick===undefined?'':esc(s.options[pick][1])}</div></div>`
+ }
+ function choose(n,i){
+   const s=circleStories[n],root=$('#cr-vote-'+n);
+   if(!s?.options[i]||!root)return;
+   const id='s-'+s.id;choices.set(id,i);
+   root.outerHTML=poll({id,n});$('#cr-vote-'+n).querySelector('[aria-pressed="true"]').focus({preventScroll:true})
+ }
+
+ const descriptions={story:'知行专栏',caseStudy:'真实案例',question:'问题库',business:'生意周报',news:'每周要闻',essay:'读书导读',ask:'我的提问',post:'我的主题',reply:'我的跟进',journal:'随手记'};
+ function origin(r){
+   switch(r.kind){
+     case 'news':return r.a.source+' · '+r.a.published;
+     case 'story':return '互动案例';
+     case 'caseStudy':return r.tag;
+     case 'question':return db.history[r.n].length?'已记录 '+db.history[r.n].length+' 版':'可动手试算';
+     case 'essay':return '《'+r.extra+'》';
+     case 'business':return r.p.week?r.p.week+' 期 · 经营设想':'常备方案';
+     default:return r.at
+   }
+ }
+ function clue(r){
+   if(r.kind==='business')return r.p.channel;
+   if(r.kind==='question')return qs[r.n].action;
+   if(r.kind==='story')return circleStories[r.n].task;
+   if(r.kind==='caseStudy')return r.extra;
+   return r.body.split('\n')[0]
+ }
+ function line(r,withClue=false){
+   const name=r.kind==='business'&&!r.p.week?'独立生意':r.kind==='story'||r.kind==='essay'?r.tag:descriptions[r.kind];
+   const preview=withClue===true?clue(r):['reply','journal','ask'].includes(r.kind)?r.body:'';
+   const lead=r.kind==='essay'?'<span class="mini">'+cover(Math.floor(r.n/3))+'</span>':'';
+   return btn(`${lead}<span><small>${esc(name)}　·　${esc(origin(r))}</small><strong>${esc(r.title)}</strong>${preview?'<span class="cr-excerpt">'+esc(clip(preview,88))+'</span>':''}</span>${arrow}`,targetsFor(r),'cr-line')
+ }
+ function avatar(r){
+   if(r.kind==='story')return '<span class="cr-face cr-author" aria-hidden="true"></span>';
+   if(r.kind==='ask'||r.kind==='post')return '<span class="cr-face cr-me" aria-hidden="true"></span>';
+   return `<span class="cr-face cr-${r.kind}">${icon(({question:'questions',essay:'book',news:'log',business:'growth'})[r.kind],22)}</span>`;
+ }
+ function meta(r){
+   const byline=descriptions[r.kind];
+   return `<header class="cr-meta">${avatar(r)}<div><b>${byline}</b><small>${esc(origin(r))}</small></div>
+     ${r.featured?'<span class="cr-badge">'+star(true)+'精华</span>':''}
+     ${btn('# '+esc(r.tag),'Circle.tag('+(targets.push(r)-1)+')','cr-tag')}</header>`
+ }
+ function commentOn(r,c){
+   const count=c.replies.get(r.id)?.length||0;
+   return btn(comment+(count?'跟进 '+count:r.kind==='story'?'记想法':'写跟进'),'Circle.reply('+(targets.push(r)-1)+')','cr-comment')
+ }
+ function article(r,c){
+   const action=targetsFor(r),kind=r.kind,story=kind==='story',personal=kind==='post'||kind==='ask';
+   const teaser=kind==='essay'?r.body.split('\n')[0]:r.body;
+   const tail={ask:'查看线索',post:'查看主题',story:'读拆解',news:'读报道',business:'看经营方案',question:'试算一下',essay:'读导读'}[kind];
+   let foot='',extra='';
+   if(story||personal){
+     foot=commentOn(r,c);
+     if(story)extra=poll(r);
+     const last=c.replies.get(r.id)?.[0];
+     if(last)extra+=btn('<b>我的跟进</b>'+esc(clip(last.body,58)),action,'cr-last')
+   }else if(kind==='news'){
+     foot=Desk.saveButton(r.a,'Circle.keep('+(targets.push(r)-1)+')');
+     extra=`<p class="cr-clue">${esc(Weekly.thought(r.a))}</p>`;
+   }else if(kind==='question'){
+     const on=db.fav.includes(r.n);
+     foot=btn(icon('flag',16)+(on?'已收藏':'收藏问题'),'toggleFav('+r.n+')','cr-comment','aria-pressed="'+on+'"')
+   }else if(kind==='business')foot=`<small>首批试算　${[...new Set(r.p.budget)].join('–')} 元</small>`;
+   else foot='<small>约 2 分钟</small>';
+   const thumb=kind==='news'?'<span class="cr-art">'+pressArt(r.a.category,'cr'+targets.length)+'</span>':kind==='essay'?'<span class="mini">'+cover(Math.floor(r.n/3))+'</span>':'';
+   return `<article class="cr-card" data-kind="${kind}">${meta(r)}
+     <button type="button" class="cr-core" onclick="${action}"><span><strong>${esc(r.title)}</strong>${teaser?'<span>'+esc(clip(teaser,125))+'</span>':''}</span>${thumb}</button>
+     ${extra}<footer>${foot}${btn(tail+arrow,action,'flat cr-more')}</footer></article>`
+ }
+ function starOwn(){
+   if(CircleEditor.feature(index)){
+     redraw();msg(CircleEditor.entries().find(x=>x.id===index)?.featured?'已加入精华':'已移出精华')
+   }
+ }
+ function related(r,c){
+   const links=CircleMatch.related(c.library,r.title+' '+r.body,3);
+   return `<section class="cr-panel cr-clues"><h2>相关线索</h2>${links.length?'<p class="meta">根据问题里的关键词找到，点开可以继续看。</p>'+links.map(x=>line(x,true)).join(''):
+    '<p>还没有找到直接相关的资料。可以把问题改写成一次观察，记下谁在什么情况下做了什么，过几天再来核对。</p>'+btn('去问题库找思路',"switchPage('questions')",'soft')}</section>`
+ }
+ function thread(){
+   targets=[];
+   const c=catalog(),r=[...c.topics,...c.stories].find(x=>x.id===index);
+   if(!r)return '<div class="widecol">'+back()+'<p>没有找到这个主题。请等同步完成后再试。</p></div>';
+   const story=r.kind==='story',s=story?circleStories[r.n]:null;
+   const list=c.replies.get(r.id)||[];
+   const use=story?published(s):'';
+   const detail=story?`${poll(r)}<section class="cr-analysis"><h2>拆开来看</h2>${s.body.map(t=>'<p>'+esc(t)+'</p>').join('')}
+     <a href="${esc(s.source[1])}" rel="noopener noreferrer" target="_blank">${esc(s.source[0])} ↗</a></section>
+     <div class="cr-task"><b>${icon('flag',17)} 今天可以试试</b><p>${esc(s.task)}</p>${use}</div>`:'';
+   return `<div class="cr-thread widecol"><div class="spread">${back()}${story?'':btn(star(r.featured)+(r.featured?'移出精华':'设为精华'),'Circle.starOwn()','flat','aria-pressed="'+r.featured+'"')}</div>
+    <article class="cr-panel">${meta(r)}<h1>${esc(r.title)}</h1>${r.body?'<p class="copy">'+esc(r.body)+'</p>':''}${detail}</article>
+    ${r.kind==='ask'?related(r,c):''}
+    <section class="cr-panel" id="cr-replies"><div class="spread"><h2>我的跟进${list.length?' · '+list.length:''}</h2>
+    ${btn(icon('pen',16)+' 写跟进','Circle.reply('+(targets.push(r)-1)+')','primary')}</div>
+    ${list.length?list.map(a=>`<div class="cr-entry"><small>${esc(a.at)}</small><p class="copy">${esc(a.body)}</p></div>`).join(''):'<p class="meta">可以先写下猜测。试过以后，把实际结果补在这里。</p>'}</section>
+    ${story?'<section class="cr-panel"><h2>下一篇案例</h2>'+line(c.stories[(r.n+1)%c.stories.length])+'</section>':''}
+    </div>`
+ }
+ function posted(id){
+   if(page==='thread'&&index===id){
+     redraw();$('#cr-replies')?.scrollIntoView({block:'center'});msg('已记录这次跟进')
+   }else{
+     switchPage('thread',id);msg('已存入私人研习圈')
+   }
+ }
+ function fromJournal(i){
+   const id=CircleEditor.threadFor(db.log[i]);
+   if(id)switchPage('thread',id)
+ }
+ function reply(i){if(targets[i])CircleEditor.write('reply',targets[i])}
+ function keep(i){
+   const a=targets[i]?.a;
+   if(a)Feed.saveStory(a,added=>{update();msg(added?'已加入稍后读':'已移出稍后读')})
+ }
+ function tag(i){
+   const r=targets[i];if(!r)return;
+   if(page==='thread'){
+     switchPage('circle');queue.at(-1).circleState={query,searching,limit}
+   }
+   searchFor('#'+r.tag)
+ }
+
+ function toolbar(){
+   if(searching)return `<div class="cr-find">${magnify}<input id="cr-query" type="search" maxlength="96" aria-label="搜索圈内内容" placeholder="搜索主题、随记、项目、要闻" value="${esc(query)}" oninput="Circle.query(this.value)" autocomplete="off">${btn('取消','Circle.cancel()','flat')}</div>`;
+   return `<div class="cr-tabs" role="group" aria-label="研习圈栏目">
+    ${labels.map((name,i)=>btn(name,'Circle.select('+i+')','cr-tab','aria-pressed="'+(section===i)+'"')).join('')}
+    ${btn(magnify,'Circle.searchFor()','cr-search','aria-label="搜索圈内内容"')}</div>
+    ${filters[section].length?`<div class="cr-filters" role="group" aria-label="筛选">${filters[section].map((name,i)=>btn(name,'Circle.filter('+i+')','cr-filter','aria-pressed="'+(filter===i)+'"')).join('')}</div>`:''}`
+ }
+ function results(){
+   targets=[];
+   const c=catalog(),list=rows(c),more=list.length>limit;
+   let lead='',empty='',end='';
+   if(searching){
+     lead=query.trim()?`<div class="cr-hint" role="status">找到 ${list.length} 条内容</div>`:
+      `<div class="cr-hint">试试这些关键词</div><div class="cr-filters">${['独立生意','获客','AI','定价','机会成本'].map(t=>btn(t,"Circle.searchFor('"+t+"')",'cr-filter')).join('')}</div>`;
+     empty='没有匹配的内容，换个关键词试试。'
+   }else if(section===1){
+     lead=`<div class="cr-hint">${['案例与个人精选','独立生意','AI 实践','学习方法','决策练习','我选的精华','原创导读'][filter]} · ${list.length} 篇</div>`;
+     empty='打开自己写的主题或提问，点「设为精华」就能收进来。'
+   }else if(section===2){
+     lead=`<div class="cr-ask"><div><b>${filter?filters[2][filter]:'最近在琢磨什么？'}</b><small>写下问题，匹配相关案例和导读。</small></div>${btn('提问题',"CircleEditor.write('ask')",'primary')}</div>`;
+     empty='暂时没有这类问题。'
+   }else if(section===3){
+     empty=['写个想法，或记下一个想测试的问题。','在案例或自己的主题下写跟进，就能在这里回看。','在报道上点「稍后读」，或在问题库点收藏。','随手记下一个观察，之后可以在这里找到。'][filter];
+     lead=`<div class="cr-ask"><div><b>${['我的主题与提问','我写的跟进','稍后读与收藏问题','日常随记与实验'][filter]}</b><small>${list.length} 条 · 仅自己可见</small></div>${filter===0?btn('写主题',"CircleEditor.write('post')",'soft'):filter===3?btn('记一笔','Today.write()','soft'):''}</div>`;
+     if(filter===2&&Feed.failed)lead+='<p class="meta">稍后读暂时无法更新。'+btn('重试','Feed.pull()')+'</p>'
+   }
+   if(more)end=btn('再看 '+Math.min(list.length-limit,6)+' 条','Circle.more()','cr-next');
+   else if(!section&&!searching)end=`<div class="cr-end">今天的动态看完了　${btn('回到顶部 ↑','window.scrollTo(0,0)')}</div>`;
+   if(!list.length)return lead+'<div class="cr-empty">'+empty+'</div>';
+   const view=list.slice(0,limit);
+   const body=!section&&!searching?view.map(r=>article(r,c)).join(''):'<div class="cr-directory">'+view.map(x=>line(x)).join('')+'</div>';
+   return lead+body+end
+ }
+ function update(){
+   const root=$('#cr-results');
+   if(root&&page==='circle')root.innerHTML=results()
+ }
+ function repaint(){
+   const old=$('#cr-toolbar');
+   if(old){old.innerHTML=toolbar();update();if(old.getBoundingClientRect().top<60)old.scrollIntoView({block:'start'})}
+ }
+ function select(n){section=n;filter=0;limit=6;query='';searching=false;repaint()}
+ function filterBy(i){
+   filter=i;limit=6;
+   const b=$('.cr-filters')?.querySelectorAll('button');
+   b?.forEach((node,n)=>node.setAttribute('aria-pressed',i===n));update()
+ }
+ function searchFor(value=''){
+   query=value;searching=true;limit=6;repaint();
+   if(!value)$('#cr-query')?.focus()
+ }
+ function cancel(){
+   const previous=queue.at(-1)?.circleState;
+   if(previous){({query,searching,limit}=previous);prevPage();return}
+   searching=false;query='';limit=6;repaint();$('.cr-search')?.focus({preventScroll:true})}
+ function changeSearch(value){query=value;limit=6;update()}
+ function more(){limit+=6;update()}
+ const drawings=[
+  '<rect x="5" y="8" width="28" height="22" rx="6" fill="#ffdf8c"/><path d="M6 25l8-8 6 4L32 9m-8 0h8v8" stroke="#db6221"/><circle cx="30" cy="28" r="7" fill="#ffaf36" stroke="#fff2c9"/><path d="m28 25 2 3 2-3m-4 4h4m-2 0v2" stroke="#97380d" stroke-width="1.7"/>',
+  '<rect x="4" y="9" width="29" height="23" rx="6" fill="#81b7ff"/><rect x="9" y="5" width="26" height="25" rx="5" fill="#d5eaff" stroke="#5691df"/><path d="M15 12h14M15 18h6m-6 5h6" stroke="#4068bb"/><path fill="#6498ef" d="M24 17h6v7h-6z"/>',
+  '<rect x="7" y="8" width="26" height="26" rx="6" fill="#ffb5ca" stroke="#ec7597"/><path d="M13 5v6M27 5v6" stroke="#b04071"/><path d="M20 12l2.7 6.5 6.8 2.5-6.8 2.5L20 30l-2.7-6.5-6.8-2.5 6.8-2.5Z" fill="#fff7dd" stroke="#fff7dd"/>',
+  '<path d="M4 10q10-4 16 2 6-6 16-2v21q-8-2-16 2-8-4-16-2Z" fill="#75c8b3" stroke="#3da692"/><path d="M20 12v20q6-4 14-3V8q-8-1-14 4" fill="#c2f3d9"/><path d="M10 7v19l4-3 3 3V7" fill="#fff9de"/>'
+ ];
+ function pageView(){
+   const due=db.pred.filter(v=>v.y===null&&v.due<=date()).length+db.dec.filter(v=>!v.closed&&v.due<=date()).length;
+   const shortcuts=[['钱流向哪里',"switchPage('money')"],['每周要闻','Weekly.enter()'],['今日研习',"switchPage('today')"],['继续阅读','Today.resume()']];
+   const intro=`<div class="cr-cover"><div><h1>我的研习圈</h1>
+     <small>${icon('lock',13)} 仅自己可见　·　${db.log.length} 条记录</small>
+     ${btn(icon('pen',16)+'写主题',"CircleEditor.write('post')",'cr-compose')}</div></div>`;
+   return `<div class="cr-wrap"><section class="cr-head">${intro}
+     <div class="cr-shortcuts">${shortcuts.map(([name,action],i)=>btn(`<svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawings[i]}</svg>${name}`,action,'cr-shortcut')).join('')}</div></section>
+     <div class="cr-main"><div id="cr-toolbar">${toolbar()}</div>
+     ${due?btn(icon('clock',17)+due+' 项预测或决定到期，去回看 ›',"switchPage('today')",'cr-due'):''}
+     <section id="cr-results" aria-label="研习圈内容">${results()}</section></div>
+     <aside class="cr-side"><h2>我的研习</h2>${Today.reader()}${Today.planCard()}
+       ${btn(icon('cal',17)+' 12 周计划'+arrow,"switchPage('plan')",'flat')}
+       ${btn('<small>长期追问</small><b>'+esc(qs[db.pin].title)+'</b>',"switchPage('question',"+db.pin+")",'cr-pin')}</aside></div>`
+ }
+ return Object.freeze({page:pageView,thread,fromJournal,reset,posted,reply,starOwn,keep,tag,choose,open,update,more,select,filter:filterBy,searchFor,query:changeSearch,cancel})
 })();
 
 function plan(){return `<div class="widecol">${back()}${head('12 周学习计划','每周约 3 小时。选择任意一周，试读或设为本周。',badge(db.done.length+' / 12'))}<div class="progress"><div style="width:${100*db.done.length/12}%"></div></div>${panel(course.map((c,i)=>item(c[0]+(i===db.week?'　'+badge('本周'):''),c[1]+' · '+c[2],'<span class="num">'+num(i+1)+'</span>',"switchPage('lesson',"+i+")",tick(db.done.includes(i)),Math.floor(i/3)%3)).join(''))}</div>`}
-function setWeek(i){db.week=i;save();jump(0);msg('首页已切换到第 '+(i+1)+' 周')}
+function setWeek(i){db.week=i;save();jump(0);msg('研习计划已切换到第 '+(i+1)+' 周')}
 function complete(i){
  if(db.done.includes(i))db.done=db.done.filter(v=>v!==i);
  else{if(!db.notes[i].trim()){$('#main textarea').focus();return msg('先写一句自己的结论。')}db.done.push(i)}
@@ -5082,14 +5783,17 @@ function startStudy(uid){
  $('#quickOpen').insertAdjacentHTML('afterbegin',icon('pen',18));
  function openSection(){
    if(!Account.enabled())return false;
-   const sectionId=['#today','#shelf','#questions','#lab','#growth'].indexOf(location.hash);
+   const sectionId=['#circle','#shelf','#questions','#lab','#growth'].indexOf(location.hash);
    if(sectionId>=0){jump(sectionId);return true}
+   if(location.hash==='#today'){jump(0);switchPage('today');return true}
+   if(location.hash==='#highlights'){jump(0);Circle.select(1);return true}
+   if(location.hash==='#ask'){jump(0);Circle.select(2);return true}
    if(location.hash==='#money'){jump(0);switchPage('money');return true}
    if(location.hash==='#news'){jump(0);switchPage('news');return true}
-   if(location.hash==='#note'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#note'&&page==='today')Today.write()});return true}
+   if(location.hash==='#note'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#note'&&page==='circle')Today.write()});return true}
    if(location.hash==='#resume'){jump(0);Sync.beforeReading().then(()=>{if(location.hash==='#resume'&&Account.enabled())Today.resume()});return true}
    if(location.hash==='#daily'){
-     jump(0);
+     jump(0);switchPage('today');
      requestAnimationFrame(()=>document.querySelector('.daily-life')?.scrollIntoView({block:'center'}));
      return true
    }
